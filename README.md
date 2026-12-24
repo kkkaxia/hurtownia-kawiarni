@@ -169,7 +169,7 @@ Raport ma pięć stron. Podgląd wszystkich jest w pliku [Kawiarnie_podglad.pdf]
 
 ## Ograniczenia
 
-Sprzedaż i magazyn są syntetyczne, więc analizy odnajdują zależności zapisane wcześniej w generatorze i nie opisują prawdziwych kawiarni. Model prognozy oceniono na jednym kwartale. Marża nie uwzględnia płac, czynszu ani VAT. Założenia generatora są w pliku [docs/zalozenia_generatora.md](docs/zalozenia_generatora.md).
+Sprzedaż i magazyn są syntetyczne, więc analizy odnajdują zależności zapisane wcześniej w generatorze i nie opisują prawdziwych kawiarni. Model prognozy oceniono na jednym kwartale. Marża nie uwzględnia płac, czynszu ani VAT. Wyniki modelu zależą trochę od komputera: na innym, z tymi samymi wersjami bibliotek, średni błąd nadal wynosił 338 zł, ale zmiana strat wyszła -9,3% zamiast -9,6%, a zmiana braków +4,1% zamiast +5,7%. Założenia generatora są w pliku [docs/zalozenia_generatora.md](docs/zalozenia_generatora.md).
 
 <a id="zrodla-danych"></a>
 

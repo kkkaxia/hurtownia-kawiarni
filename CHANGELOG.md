@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), ver
 
 Code, data, the Power BI report and all results are the same as in 1.0.0.
 
+### Added
+
+- README says how much the forecast results change on another computer.
+
 ### Changed
 
 - README, licence, documentation and slides describe the work as a pair project.

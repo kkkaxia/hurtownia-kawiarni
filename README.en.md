@@ -29,6 +29,8 @@ What is inside:
 
 The sales data are synthetic, so these results do not describe real coffee shops. The weather data are real and come from [Open-Meteo](https://open-meteo.com) (CC BY 4.0).
 
+The forecast results depend slightly on the computer. On another one, with the same library versions, the mean error was still 338 zł.
+
 ## How to run
 
 You need Python 3.11+ and PostgreSQL 18+ (local or in Docker).
