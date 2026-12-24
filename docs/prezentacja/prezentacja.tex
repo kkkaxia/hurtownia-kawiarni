@@ -5,11 +5,11 @@
 \setbeamercolor{background canvas}{bg=desk}
 \hyphenpenalty=10000 \exhyphenpenalty=10000
 \input{liczby.tex}
-\hypersetup{pdftitle={Hurtownia danych sieci kawiarni}, pdfauthor={Kateryna Zinchuk, Yelyzaveta Zlydnieva}, pdfsubject={Data Mining, projekt zaliczeniowy, ISI 2.5}}
-\taskbarUstaw{DM}{Zinchuk, Zlydnieva}{ISI 2.5}{12}
+\hypersetup{pdftitle={Hurtownia danych sieci kawiarni}, pdfauthor={Projekt w parze}, pdfsubject={Data Mining, projekt zaliczeniowy, ISI 2.5}}
+\taskbarUstaw{DM}{Projekt w~parze}{ISI 2.5}{12}
 \begin{document}
 
-% 01 Tytuł (KATERYNA)
+% 01 Tytuł
 \begin{frame}[plain]\begin{tikzpicture}[w95]
   \window{44}{36}{940}{936}{Data Mining: projekt zaliczeniowy}
   \window{1006}{36}{870}{936}{MODEL.PNG}
@@ -36,13 +36,13 @@
   \node[txt, font=\sffamily\fpx{26}{32}] at (312,234) {Wydział Elektrotechniki i~Informatyki};
   \node[head, font=\vtfamily\fpx{92}{88}, text width=880\px] (T) at (84,350) {Hurtownia danych\\sieci kawiarni};
   \node[head, font=\vtfamily\fpx{51}{56}, text width=890\px] at ($(T.south west)+(0,34)$) {> Jakie zestawy sprzedawać, gdzie i~kiedy,\\\hphantom{> }żeby nie zabrakło surowców};
-  \node[txt, font=\sffamily\bfseries\fpx{32}{38}] at (84,800) {Kateryna Zinchuk, Yelyzaveta Zlydnieva};
+  \node[txt, font=\sffamily\bfseries\fpx{32}{38}] at (84,800) {Projekt w~parze};
   \node[txt, font=\sffamily\fpx{26}{32}] at (84,850) {mgr inż. Dominika Sulowska};
   \node[small] at (84,896) {Data Mining, ISI 2.5, Lublin, styczeń 2027};
   \taskbar{1}
 \end{tikzpicture}\end{frame}
 
-% 02 Problem (KATERYNA)
+% 02 Problem
 \begin{frame}[plain]\begin{tikzpicture}[w95]
   \window{44}{36}{1832}{936}{Problem}
   \node[head] at (95,122) {Zestaw: kawa i~dodatek w~niższej cenie};
@@ -61,7 +61,7 @@
   \taskbar{2}
 \end{tikzpicture}\end{frame}
 
-% 03 Dane (YELYZAVETA)
+% 03 Dane
 \begin{frame}[plain]\begin{tikzpicture}[w95]
   \window{44}{36}{1832}{936}{Dane 2024-2025}
   \node[head] at (95,122) {Dane syntetyczne, pogoda prawdziwa};
@@ -80,7 +80,7 @@
   \taskbar{3}
 \end{tikzpicture}\end{frame}
 
-% 04 Jakość (KATERYNA)
+% 04 Jakość
 \begin{frame}[plain]\begin{tikzpicture}[w95]
   \leftpanel{Jakość danych}{Błędy przed i~po czyszczeniu}
     {\nRegulyJakosci{} reguł znalazło \nBledyRazem{} błędów}
@@ -92,7 +92,7 @@
   \taskbar{4}
 \end{tikzpicture}\end{frame}
 
-% 05 Model (KATERYNA)
+% 05 Model
 \begin{frame}[plain]\begin{tikzpicture}[w95]
   \window{44}{36}{1832}{936}{Model hurtowni}
   \node[head] at (95,112) {2 tabele faktów, 11 wymiarów};
@@ -119,7 +119,7 @@
   \taskbar{5}
 \end{tikzpicture}\end{frame}
 
-% 06 ETL i SCD2 (KATERYNA)
+% 06 ETL i SCD2
 \begin{frame}[plain]\begin{tikzpicture}[w95]
   \window{44}{36}{1832}{936}{ETL i historia zmian}
   \node[head] at (95,122) {Stara cena zostaje w~historii};
@@ -142,7 +142,7 @@
   \taskbar{6}
 \end{tikzpicture}\end{frame}
 
-% 07 OLAP (YELYZAVETA)
+% 07 OLAP
 \begin{frame}[plain]\begin{tikzpicture}[w95]
   \leftpanel{Zapytania OLAP}{Każdy typ lokalu ma inny rytm}
     {Dworzec: dwa szczyty, o~7 i~o~16}
@@ -154,7 +154,7 @@
   \taskbar{7}
 \end{tikzpicture}\end{frame}
 
-% 08 Reguły (KATERYNA)
+% 08 Reguły
 \begin{frame}[plain]\begin{tikzpicture}[w95]
   \leftpanel{Reguły asocjacyjne}{Rano śniadanie, po południu ciasto}
     {\nRegulyRano{} reguł rano, \nRegulyPopoludnie{} po południu}
@@ -166,7 +166,7 @@
   \taskbar{8}
 \end{tikzpicture}\end{frame}
 
-% 09 Prognoza (KATERYNA)
+% 09 Prognoza
 \begin{frame}[plain]\begin{tikzpicture}[w95]
   \leftpanel{Prognoza utargu}{Średni błąd: \nMaeTest{} na dzień i~lokal}
     {Najlepszy model: las losowy}
@@ -178,7 +178,7 @@
   \taskbar{9}
 \end{tikzpicture}\end{frame}
 
-% 10 Dwa procesy razem (KATERYNA)
+% 10 Dwa procesy razem
 \begin{frame}[plain]\begin{tikzpicture}[w95]
   \leftpanel{Sprzedaż i~magazyn}{Prognoza i~większy zapas}
     {Promocja: braki z~\nPromoBrakiPrzed{} do \nPromoBrakiW{} dni, straty nie rosną}
@@ -190,7 +190,7 @@
   \taskbar{10}
 \end{tikzpicture}\end{frame}
 
-% 11 Power BI (YELYZAVETA)
+% 11 Power BI
 \begin{frame}[plain]\begin{tikzpicture}[w95]
   \window{44}{36}{1832}{936}{Raport Power BI}
   \child{84}{116}{1180}{816}{KIEDY I GDZIE}
@@ -205,7 +205,7 @@
   \taskbar{11}
 \end{tikzpicture}\end{frame}
 
-% 12 Koniec (KATERYNA i YELYZAVETA)
+% 12 Koniec
 \begin{frame}[plain]\begin{tikzpicture}[w95]
   \window{44}{36}{1832}{936}{Koniec}
   \node[head, font=\vtfamily\fpx{140}{124}] (D) at (84,128) {Dziękujemy\\za uwagę!};

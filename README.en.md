@@ -1,6 +1,11 @@
-# Data warehouse and data mining for a coffee shop chain
+<p align="right"><a href="README.md">Polski</a> | <b>English</b></p>
 
-[Wersja polska](README.md)
+<img src="docs/banner.png" alt="Banner with the project title and a table from the Power BI report: revenue by weekday and hour" width="100%">
+
+[![CI](https://img.shields.io/github/actions/workflow/status/kkkaxia/hurtownia-kawiarni/ci.yml?style=for-the-badge&label=CI&color=1e2648)](https://github.com/kkkaxia/hurtownia-kawiarni/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-b5470f?style=for-the-badge)](LICENSE)
+
+# Data warehouse and data mining for a coffee shop chain
 
 A fictional chain of 8 coffee shops in four Polish cities wants to sell promotional bundles: a coffee and a snack at a lower price. This project looks for the right bundles, places and hours, and checks that the shops will not run out of ingredients.
 
@@ -19,10 +24,19 @@ What is inside:
 ## Main results
 
 1. The most frequent pair is not the best bundle. A cappuccino and cheesecake bundle pays off only if 38.1% of coffee-only customers take it. Black coffee with oatmeal, granola or a hummus sandwich needs 2.9% to 3.4%. The gain in this scenario is small: if 10% of coffee-only customers took a bundle, all recommendations together would add about 135 zł per month.
-2. The random forest forecast has a mean error of 338 zł per shop and day. The four-week average has an error of 402 zł. The test period is the last three months of 2025.
-3. Stockouts, not waste, are higher during promotions. The share of days with a missing ingredient grows from 2.4% to 5.5%.
+2. The revenue forecast has a mean error of 338 zł per shop and day, the four-week average 402 zł. The test period is the last three months of 2025. The forecast comes from a random forest, chosen on validation data, where its error was 305 zł and that of linear regression 344 zł. On the test period the gap is small: 338 and 357 zł. Its 95% interval (bootstrap on weekly blocks) goes from -5 to 44 zł, so the test alone does not settle which model is better.
+3. Stockouts, not waste, are higher during promotions. The share of days with a missing ingredient grows from 2.4% to 5.5%. Ordering by the forecast cuts waste by 9.6%, but with the same safety stock it raises shortages by 5.7%, so the safety stock has to go up too. The shortage figure is imprecise, see [Limitations](#limitations).
 
-The sales data are synthetic, so these results do not describe real coffee shops. The weather data are real and come from [Open-Meteo](https://open-meteo.com) (CC BY 4.0).
+The weather data are real and come from [Open-Meteo](https://open-meteo.com) (CC BY 4.0).
+
+## Limitations
+
+- The sales and stock data are synthetic, so the analyses find relations written into the generator and do not describe real coffee shops.
+- The forecast was tested on one quarter. The model gets the actual weather of the day, while in practice only a weather forecast would be known.
+- The change in shortages is imprecise, because it depends on the random seed of the forest. For 11 seeds (2025 and 1 to 10) it was between +3.4% and +6.8%, the change in waste between -8.5% and -10.8%, and the mean forecast error between 335 and 340 zł. In every run waste went down and shortages went up.
+- The result also depends on the computer. With the same seed 2025 and the same library versions, another computer gave a change in waste of -9.3% instead of -9.6%, and in shortages of +4.1% instead of +5.7%.
+- The forecast and the order simulator have no automated tests.
+- The margin leaves out wages, rent and VAT.
 
 ## How to run
 
@@ -35,11 +49,23 @@ bash uruchom.sh               # macOS and Linux
 powershell -ExecutionPolicy Bypass -File uruchom.ps1   # Windows
 ```
 
+The script creates the `.venv` environment. Turn it on before running single steps, such as `python -m kawiarnie olap`, or the tests:
+
+```bash
+source .venv/bin/activate      # macOS and Linux
+.venv\Scripts\activate         # Windows
+pip install -e ".[dev]"
+pytest
+```
+
+The tests cover the generator, the quality rules, the warehouse, the bundle calculations (lift, break-even share, choice of hours), stock batches and order size.
+
 The full documentation is in Polish: [docs/dokumentacja.pdf](docs/dokumentacja.pdf).
 
-## Authors
+## Pair project
 
-- **Kateryna Zinchuk**: coordination, dimensional model, warehouse, ETL, association rules and regression
-- **Yelyzaveta Zlydnieva**: data generator, exploratory analysis, OLAP queries, Power BI report, weather data, documentation
+Data Mining course project made by a pair of students at Lublin University of Technology, 2026/2027.
 
-Data Mining course project, Lublin University of Technology, 2026/2027. An AI assistant was used, see [Zespół.txt](Zespół.txt) (in Polish). Code licence: MIT.
+An AI assistant was used in the project. The synthetic data generator and the database scripts were made with its help. The team is responsible for the content and the results.
+
+Changes between versions are listed in [CHANGELOG.md](CHANGELOG.md). Code licence: [MIT](LICENSE).

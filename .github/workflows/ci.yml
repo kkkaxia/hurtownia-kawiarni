@@ -19,12 +19,12 @@ jobs:
       DB_NAME: kawiarnie
       DB_USER: postgres
       # Baza istnieje tylko w czasie tego zadania, dlatego hasło nie jest tajne.
-      DB_PASSWORD: haslo_tylko_do_testow
+      DB_PASSWORD: postgres
     services:
       postgres:
         image: postgres:19
         env:
-          POSTGRES_PASSWORD: haslo_tylko_do_testow
+          POSTGRES_PASSWORD: postgres
         ports:
           - "5432:5432"
         options: >-

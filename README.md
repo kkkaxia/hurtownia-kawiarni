@@ -1,35 +1,19 @@
 <a id="readme-top"></a>
 
-<div align="center">
+<p align="right"><b>Polski</b> | <a href="README.en.md">English</a></p>
 
-[![CI](https://img.shields.io/github/actions/workflow/status/kkkaxia/hurtownia-kawiarni/ci.yml?style=for-the-badge&label=CI)](https://github.com/kkkaxia/hurtownia-kawiarni/actions/workflows/ci.yml)
-[![Licencja MIT](https://img.shields.io/badge/licencja-MIT-lightgrey?style=for-the-badge)](LICENSE)
-![Data Mining ISI 2.5](https://img.shields.io/badge/Data_Mining-ISI_2.5-1C2F7A?style=for-the-badge)
-![Politechnika Lubelska](https://img.shields.io/badge/Politechnika-Lubelska-2F6F6F?style=for-the-badge)
-[![English](https://img.shields.io/badge/README-English-8A2B0E?style=for-the-badge)](README.en.md)
+<img src="docs/banner.png" alt="Baner z tytułem projektu i tabelą z raportu Power BI: utarg według dnia tygodnia i godziny" width="100%">
 
-</div>
+[![CI](https://img.shields.io/github/actions/workflow/status/kkkaxia/hurtownia-kawiarni/ci.yml?style=for-the-badge&label=CI&color=1e2648)](https://github.com/kkkaxia/hurtownia-kawiarni/actions/workflows/ci.yml)
+![Data Mining ISI 2.5](https://img.shields.io/badge/Data_Mining-ISI_2.5-1e2648?style=for-the-badge)
+![Politechnika Lubelska](https://img.shields.io/badge/Politechnika-Lubelska-1e2648?style=for-the-badge)
+[![Licencja MIT](https://img.shields.io/badge/licencja-MIT-b5470f?style=for-the-badge)](LICENSE)
 
-<br />
-<div align="center">
-  <img src="docs/readme/banner.png" alt="Hurtownia danych i eksploracja danych sieci kawiarni" width="860">
+# Hurtownia danych sieci kawiarni
 
-  <p align="center">
-    <strong>Hurtownia danych dla sieci 8 kawiarni. Pomaga ustalić, jakie zestawy z kawą sprzedawać, gdzie i kiedy, żeby nie zabrakło surowców.</strong>
-    <br />
-    <br />
-    <a href="docs/dokumentacja.pdf"><strong>Dokumentacja PDF »</strong></a>
-    <br />
-    <br />
-    <a href="docs/prezentacja/DM_ISI_2.5_Zinchuk_Zlydnieva_prezentacja.pdf">Prezentacja</a>
-    &nbsp;|&nbsp;
-    <a href="powerbi/Kawiarnie_podglad.pdf">Raport Power BI</a>
-    &nbsp;|&nbsp;
-    <a href="docs/zapytania_olap.md">Zapytania OLAP</a>
-    &nbsp;|&nbsp;
-    <a href="notebooks">Notebooki</a>
-  </p>
-</div>
+Hurtownia danych dla sieci 8 kawiarni. Pomaga ustalić, jakie zestawy z kawą sprzedawać, gdzie i kiedy, żeby nie zabrakło surowców.
+
+[Dokumentacja PDF](docs/dokumentacja.pdf) | [Prezentacja](docs/prezentacja/DM_ISI_2.5_prezentacja.pdf) | [Raport Power BI](powerbi/Kawiarnie_podglad.pdf) | [Zapytania OLAP](docs/zapytania_olap.md) | [Notebooki](notebooks)
 
 <details>
   <summary><strong>Spis treści</strong></summary>
@@ -54,7 +38,7 @@
     <li><a href="#foldery">Foldery</a></li>
     <li><a href="#ograniczenia">Ograniczenia</a></li>
     <li><a href="#zrodla-danych">Źródła danych</a></li>
-    <li><a href="#autorki">Autorki</a></li>
+    <li><a href="#projekt-w-parze">Projekt w parze</a></li>
   </ol>
 </details>
 
@@ -101,9 +85,9 @@ Fikcyjna sieć ma kawiarnie w Lublinie, Warszawie, Krakowie i Gdańsku i chce sp
 
 ![Próg opłacalności zestawów](docs/wykresy/set_breakeven.png)
 
-**Prognoza utargu myli się średnio o 338 zł dziennie na lokal.** Najlepszy okazał się las losowy, a średnia z czterech poprzednich takich samych dni tygodnia myli się o 402 zł. Model sprawdzono na ostatnich trzech miesiącach 2025 roku, których wcześniej nie widział.
+**Prognoza utargu myli się średnio o 338 zł dziennie na lokal.** Średnia z czterech poprzednich takich samych dni tygodnia myli się o 402 zł. Prognozę liczy las losowy, wybrany na walidacji, gdzie mylił się o 305 zł, a regresja liniowa o 344 zł. Oba modele sprawdzono potem na ostatnich trzech miesiącach 2025 roku, których wcześniej nie widziały. Tam różnica jest mała: 338 i 357 zł. Jej 95-procentowy przedział (bootstrap na blokach tygodniowych) sięga od -5 do 44 zł, więc sam test nie rozstrzyga, który model jest lepszy.
 
-**W czasie promocji częściej brakuje surowców, ale strat jest mniej.** Udział dni z brakiem surowca objętego promocją rośnie z 2,4% do 5,5%. Zamawianie według prognozy obniża straty o 9,6%, a przy tym samym zapasie zwiększa braki o 5,7%, dlatego razem z prognozą trzeba podnieść zapas.
+**W czasie promocji częściej brakuje surowców, ale strat jest mniej.** Udział dni z brakiem surowca objętego promocją rośnie z 2,4% do 5,5%. Zamawianie według prognozy obniża straty o 9,6%, a przy tym samym zapasie zwiększa braki o 5,7% (ta druga liczba jest niedokładna, zob. [Ograniczenia](#ograniczenia)), dlatego razem z prognozą trzeba podnieść zapas.
 
 <p align="right">(<a href="#readme-top">powrót na górę</a>)</p>
 
@@ -142,6 +126,13 @@ Szybkie sprawdzenie na 5% paragonów: `uruchom.ps1 --skala 0.05` albo `uruchom.s
 
 ### Pojedyncze kroki
 
+Najpierw trzeba włączyć środowisko utworzone przez skrypt:
+
+```bash
+source .venv/bin/activate      # macOS i Linux
+.venv\Scripts\activate         # Windows
+```
+
 | Polecenie | Co robi |
 |---|---|
 | `python -m kawiarnie pogoda` | sprawdza plik z pogodą, a gdy go nie ma, pobiera dane z Open-Meteo |
@@ -155,11 +146,13 @@ Szybkie sprawdzenie na 5% paragonów: `uruchom.ps1 --skala 0.05` albo `uruchom.s
 ### Testy
 
 ```bash
+source .venv/bin/activate      # macOS i Linux
+.venv\Scripts\activate         # Windows
 pip install -e ".[dev]"
 pytest
 ```
 
-Testy sprawdzają generator, reguły jakości, hurtownię i analizy. Te, które potrzebują bazy, korzystają z danych załadowanych przez skrypt.
+Testy sprawdzają generator, reguły jakości, hurtownię, obliczenia dla zestawów (lift, próg opłacalności, wybór godzin) oraz partie magazynowe i wielkość zamówienia. Prognoza utargu i symulator zamówień testów nie mają. Te testy, które potrzebują bazy, korzystają z danych załadowanych przez skrypt.
 
 <p align="right">(<a href="#readme-top">powrót na górę</a>)</p>
 
@@ -181,11 +174,16 @@ Raport ma pięć stron. Podgląd wszystkich jest w pliku [Kawiarnie_podglad.pdf]
 | `notebooks` | cztery notebooki: EDA, reguły, regresja, rekomendacje |
 | `powerbi` | raport Power BI i podgląd stron |
 | `docs` | dokumentacja, wykresy, diagram, wyniki zapytań, prezentacja |
-| `tests` | testy generatora, ETL, hurtowni i analiz |
+| `tests` | testy generatora, ETL, hurtowni, obliczeń dla zestawów i magazynu |
 
 ## Ograniczenia
 
-Sprzedaż i magazyn są syntetyczne, więc analizy odnajdują zależności zapisane wcześniej w generatorze i nie opisują prawdziwych kawiarni. Model prognozy oceniono na jednym kwartale. Marża nie uwzględnia płac, czynszu ani VAT. Założenia generatora są w pliku [docs/zalozenia_generatora.md](docs/zalozenia_generatora.md).
+- Sprzedaż i magazyn są syntetyczne, więc analizy odnajdują zależności zapisane wcześniej w generatorze i nie opisują prawdziwych kawiarni. Założenia generatora są w pliku [docs/zalozenia_generatora.md](docs/zalozenia_generatora.md).
+- Model prognozy oceniono na jednym kwartale. Dostaje on rzeczywistą pogodę z danego dnia, a w praktyce znana byłaby tylko jej prognoza.
+- Zmiana braków przy zamawianiu według prognozy jest niedokładna, bo zależy od ziarna losowego lasu. Dla 11 ziaren (2025 oraz od 1 do 10) wyniosła od +3,4% do +6,8%, zmiana strat od -8,5% do -10,8%, a średni błąd prognozy od 335 do 340 zł. Za każdym razem strat było mniej, a braków więcej.
+- Wynik zależy też od komputera. Z tym samym ziarnem 2025 i tymi samymi wersjami bibliotek na innym komputerze zmiana strat wyszła -9,3% zamiast -9,6%, a zmiana braków +4,1% zamiast +5,7%.
+- Prognoza i symulator zamówień nie mają testów automatycznych.
+- Marża nie uwzględnia płac, czynszu ani VAT.
 
 <a id="zrodla-danych"></a>
 
@@ -194,11 +192,12 @@ Sprzedaż i magazyn są syntetyczne, więc analizy odnajdują zależności zapis
 - Pogoda: [Open-Meteo](https://open-meteo.com), dane historyczne z lat 2024-2025, licencja CC BY 4.0.
 - Sprzedaż, klienci i magazyn: generator z tego repozytorium ze stałym ziarnem losowym.
 
-## Autorki
+## Projekt w parze
 
-- **Kateryna Zinchuk**: koordynacja, model wymiarowy, hurtownia w PostgreSQL, ETL i kontrola jakości, reguły asocjacyjne i regresja.
-- **Yelyzaveta Zlydnieva**: generator danych i EDA, zapytania OLAP, raport Power BI, dane pogodowe, dokumentacja.
+Projekt zaliczeniowy z przedmiotu Data Mining, przygotowany w parze na Politechnice Lubelskiej w roku akademickim 2026/2027.
 
-Projekt zaliczeniowy z przedmiotu Data Mining, Politechnika Lubelska, rok akademicki 2026/2027. Skład zespołu i podział pracy opisano w pliku [Zespół.txt](Zespół.txt). Kod jest dostępny na licencji [MIT](LICENSE).
+W projekcie korzystano z asystenta AI. Z jego pomocą powstały generator danych syntetycznych i skrypty bazy danych. Za treść projektu i jego wyniki odpowiada zespół.
+
+Zmiany między wersjami opisuje [CHANGELOG.md](CHANGELOG.md). Kod jest dostępny na licencji [MIT](LICENSE).
 
 <p align="right">(<a href="#readme-top">powrót na górę</a>)</p>
