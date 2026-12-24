@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
+      DB_HOST: localhost
+      DB_PORT: "5432"
+      DB_NAME: kawiarnie
+      DB_USER: postgres
+      # Baza istnieje tylko w czasie tego zadania, dlatego hasło nie jest tajne.
+      DB_PASSWORD: haslo_tylko_do_testow
+    services:
+      postgres:
+        image: postgres:19
+        env:
+          POSTGRES_PASSWORD: haslo_tylko_do_testow
+        ports:
+          - "5432:5432"
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Instalacja
+        run: python -m pip install -e ".[dev]"
+      - name: Kontrola stylu kodu
+        run: ruff check .
+      - name: Pełny przebieg na 5% paragonów
+        run: python -m kawiarnie wszystko --skala 0.05
+      - name: Testy
+        run: pytest -rs

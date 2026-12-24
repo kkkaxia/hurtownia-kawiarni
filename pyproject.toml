@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kawiarnie"
+version = "1.0.0"
+description = "Hurtownia danych i eksploracja danych dla sieci kawiarni"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Kateryna Zinchuk" }, { name = "Yelyzaveta Zlydnieva" }]
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=2.0",
+    "psycopg[binary]>=3.2",
+    "matplotlib>=3.9",
+    "scikit-learn>=1.5",
+    "mlxtend>=0.23",
+    "holidays>=0.60",
+    "requests>=2.32",
+    "python-dotenv>=1.0",
+    "ipykernel>=6.29",
+    "nbconvert>=7.16",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.8", "pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+kawiarnie = ["*.json"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501", "SIM108"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

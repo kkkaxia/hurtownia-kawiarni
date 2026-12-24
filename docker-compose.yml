@@ -1,0 +1,22 @@
+# Lokalna baza PostgreSQL 19 dla projektu. Hasło i port pochodzą z pliku .env.
+services:
+  baza:
+    image: postgres:19
+    container_name: kawiarnie_postgres
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Ustaw DB_PASSWORD w pliku .env}
+      POSTGRES_DB: ${DB_NAME:-kawiarnie}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      # Od wersji 18 obraz trzyma dane w podfolderze, dlatego montuje się /var/lib/postgresql.
+      - dane_postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-kawiarnie}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  dane_postgres:
