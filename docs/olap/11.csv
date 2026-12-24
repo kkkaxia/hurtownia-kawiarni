@@ -1,0 +1,7 @@
+recommendation_id,set_name,price_set,store_type,part_of_day,best_hours,best_days,revenue_per_month,lift,conversion_needed_pct,avg_stockout_pct,worst_stockout_pct,waste_pct,scenario_margin_per_month,order_advice
+1,Kawa filtrowana + Owsianka z owocami,28.8,dworzec,rano,7:00-9:00,"poniedziałek, wtorek, środa, czwartek, sobota, niedziela",42432.0,1.29,2.9,0.4,1.2,0.0,27.57,obecny zapas wystarcza
+2,Americano + Granola z jogurtem,29.7,kampus,rano,9:00-11:00,"poniedziałek, wtorek, czwartek, piątek, sobota",37960.0,1.53,3.2,0.8,1.9,1.4,25.71,obecny zapas wystarcza
+3,Americano + Kanapka z hummusem,30.7,dworzec,rano,7:00-9:00,"poniedziałek, środa, czwartek, sobota",42432.0,1.33,3.4,3.3,6.3,5.0,25.38,zwiększyć zamówienie: Pieczywo kanapkowe
+4,Americano + Granola z jogurtem,29.7,dworzec,rano,7:00-9:00,"poniedziałek, wtorek, czwartek, sobota",42432.0,1.33,3.2,0.9,2.8,0.0,23.23,obecny zapas wystarcza
+5,Kawa filtrowana + Owsianka z owocami,28.8,kampus,rano,9:00-11:00,"poniedziałek, środa, piątek, sobota",37960.0,1.23,2.9,2.2,6.2,1.7,17.78,zwiększyć zamówienie: Mleko krowie
+6,Americano + Kanapka z hummusem,30.7,centrum,rano,9:00-11:00,"poniedziałek, wtorek, środa, czwartek",23706.0,1.28,3.4,2.8,5.9,6.7,15.7,zwiększyć zamówienie: Pieczywo kanapkowe

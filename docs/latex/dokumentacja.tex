@@ -1,0 +1,339 @@
+% Budowa: tectonic dokumentacja.tex. Liczby (makra \n...), tabele i wnioski tworzą polecenia: python -m kawiarnie olap, python -m kawiarnie raporty.
+\documentclass[11pt]{article}
+\usepackage{dokumentacja}
+\input{liczby.tex}
+\graphicspath{{../wykresy/}{../}{../../powerbi/podglad/}{rysunki/}}
+\newcommand\wykres[3][0.94]{\begin{figure}[!htbp]\centering\includegraphics[width=#1\linewidth]{#2}\caption{#3}\end{figure}}
+\newcommand\wniosekOlap[1]{\input{olap/#1.tex}}
+\newcommand\wiersze[1]{\csname @@input\endcsname tabele/#1.tex }
+\hypersetup{pdftitle={Hurtownia danych i eksploracja danych dla ogólnopolskiej sieci kawiarni},pdfauthor={Kateryna Zinchuk, Yelyzaveta Zlydnieva}}
+\begin{document}
+\thispagestyle{empty}
+\noindent\includegraphics[height=13mm]{logo_weii_kolor.png}\hfill\begin{minipage}[b]{70mm}\raggedleft\small Data Mining, projekt zaliczeniowy\\rok akademicki 2026/2027\end{minipage}
+
+\vspace{16mm}
+\begin{center}
+{\LARGE\bfseries Hurtownia danych i~eksploracja danych\\[3pt] dla ogólnopolskiej sieci kawiarni\par}
+\vspace{7mm}
+{\large Kateryna Zinchuk, Yelyzaveta Zlydnieva\par}
+\vspace{2mm}
+Informatyka II st., Inżynieria sztucznej inteligencji, grupa ISI 2.5\\
+Prowadząca: mgr inż. Dominika Sulowska\\
+Lublin, styczeń 2027
+\end{center}
+\vspace{5mm}
+\tableofcontents
+\clearpage
+
+\section{Problem i pytania biznesowe}
+Fikcyjna sieć \nLokale{} kawiarni w~Lublinie, Warszawie, Krakowie i~Gdańsku chce sprzedawać zestawy promocyjne: kawę z~dodatkiem w~niższej cenie. Zestaw powinien podnieść utarg, ale przy okazji łatwo o~dwa kłopoty. Rabat dostaną też klienci, którzy i~tak kupiliby oba produkty, a~większa sprzedaż może opróżnić magazyn. Z~tego powodu sprzedaż i~stany surowców zebrano w~jednej hurtowni i~badano razem.
+
+Dane obejmują lata 2024-2025. W~tym czasie sieć wystawiła \nParagony{} paragonów na \nUtargMln{} zł po rabatach. Średni paragon wyniósł \nSredniParagon, a~marża po koszcie surowców \nMarzaProc{} utargu. Na tych danych szukano odpowiedzi na siedem pytań z~tabeli~\ref{t:pytania}. Pytania 1-5 dotyczą głównie sprzedaży, a~dwa ostatnie wymagają obu procesów naraz.
+
+\begin{table}[!htbp]\caption{Pytania biznesowe i miejsce odpowiedzi}\label{t:pytania}
+\small\begin{tabularx}{\linewidth}{rYl}\gora
+\h{Nr}&\h{Pytanie}&\h{Gdzie jest odpowiedź}\\\srodek
+1&W~jakich godzinach i~lokalizacjach opłaca się wprowadzić zestawy promocyjne?&OLAP 01, 02, 11, reguły, prognoza\\
+2&Co klienci dokupują do kawy rano, a~co po południu?&OLAP 02, reguły\\
+3&Które produkty dają największy przychód i~marżę w~poszczególnych lokalach i~porach dnia?&OLAP 03, 05, 06\\
+4&Czy członkowie programu lojalnościowego kupują częściej i~za więcej niż klienci anonimowi?&OLAP 08\\
+5&Jak dzień tygodnia, sezon i~pogoda wpływają na dzienny utarg lokali?&OLAP 04, 07, 09, prognoza\\
+6&Czy promocje zwiększają zużycie, straty lub braki surowców w~lokalach?&OLAP 10, 11\\
+7&Czy prognoza utargu pozwala lepiej planować dostawy i~ograniczać straty surowców?&OLAP 12, symulacja\\\dol
+\end{tabularx}\end{table}
+
+Pliki CSV przechodzą przez reguły jakości i~trafiają do strefy staging, skąd ładowana jest hurtownia w~PostgreSQL. Korzystają z~niej zapytania SQL, notebooki i~raport Power BI. Wyniki reguł asocjacyjnych i~regresji zapisano z~powrotem w~hurtowni, w~tabelach \kod{dm\_*}, dzięki czemu raport pokazuje je obok zwykłej sprzedaży.
+
+\section{Dane i założenia}
+Sprzedaż i~magazyn są syntetyczne. Tworzy je generator w~Pythonie, który przy stałym ziarnie losowym za każdym razem daje te same pliki. Pogodę pobrano z~serwisu Open-Meteo i~to rzeczywiste dane historyczne: \nDniPogody{} dni dla każdego z~\nMiasta{} miast.
+
+\begin{table}[!htbp]\caption{Zakres danych po załadowaniu do hurtowni}
+\small\begin{tabularx}{\linewidth}{Yrl}\gora
+\h{Zbiór}&\h{Wiersze}&\h{Pochodzenie}\\\srodek
+Paragony&\nParagony&generator\\
+Pozycje paragonów&\nPozycje&generator\\
+Dzienne stany surowców (dzień, lokal, surowiec)&\nWierszeMagazynu&generator\\
+Produkty / surowce&\nProdukty{} / \nSurowce&słowniki projektu\\
+Członkowie programu lojalnościowego&\nCzlonkowie&generator\\
+Pogoda (dzień i~miasto)&\nWierszePogody&Open-Meteo\\
+Zdarzenia: remont, Juwenalia, upały, zamówienia firmowe, dni zamknięte&\nZdarzenia&założenia projektu i~źródła publiczne\\\dol
+\end{tabularx}\end{table}
+
+Liczba klientów i~skład koszyka zależą w~generatorze od kilku rzeczy, które mają uzasadnienie w~działaniu kawiarni:
+\begin{itemize}
+\item liczba paragonów rośnie z~roku na rok, a~w~galerii najlepszym miesiącem jest grudzień;
+\item kampus ma największy ruch w~dni robocze, galeria w~soboty, a~dworzec w~piątki;
+\item rano ludzie biorą kawę na szybko i~śniadanie, w~południe lunch, a~później ciasto przy spotkaniu;
+\item silny deszcz zmniejsza ruch w~centrum, a~ciepło podnosi sprzedaż zimnych napojów;
+\item ruch zmieniają święta, niedziele handlowe i~rok akademicki;
+\item w~ciągu dwóch lat było \nPromocje{} akcji z~rabatem na wybrane kategorie, działa też program lojalnościowy z~trzema poziomami;
+\item lokal zamawia tyle surowca, ile średnio zużył w~czterech takich samych dniach tygodnia, plus 12\% zapasu.
+\end{itemize}
+
+Par produktów nie wpisano do generatora wprost. Powstają dlatego, że każda wizyta ma cel, na przykład śniadanie albo spotkanie, i~do niego dobierane są zakupy. Parametry ustalono przed analizami, tak aby wskaźniki były realistyczne, a~potem dane zamrożono. Straty surowców szybko psujących się wynoszą \nStratyProc{} wartości dostaw, a~braki dotyczą \nBrakiProc{} rekordów magazynu. Wszystkie założenia opisano w~pliku \kod{docs/zalozenia\_generatora.md}.
+
+Powroty klientów spoza programu da się policzyć dzięki kolumnie \kod{card\_token}, w~której jest pseudonim karty płatniczej w~postaci skrótu. Przy gotówce i~BLIK pole zostaje puste. Imiona klientów i~pracowników nie wychodzą poza strefę staging.
+
+\section{Eksploracja danych}
+Surowe pliki obejrzano najpierw w~notebooku \kod{01\_eda.ipynb}: typy kolumn, braki, powtórzenia, rozkłady i~wartości nietypowe. Poniżej zebrano obserwacje, które później wpłynęły na reguły, prognozę i~zapasy.
+
+\subsection{Rytm tygodnia i dnia}
+Typy lokali różnią się przede wszystkim tym, kiedy przychodzą klienci. W~sobotę galeria zarabia średnio \nGaleriaSobota, a~w~niedzielę \nGaleriaNiedziela, bo większość niedziel jest niehandlowa. Na kampusie jest odwrotnie: w~środę \nKampusSroda, w~niedzielę \nKampusNiedziela{} (rys.~\ref{r:tydzien}).
+
+\begin{figure}[!htbp]\centering\includegraphics[width=0.94\linewidth]{weekday_by_type}\caption{Średni dzienny utarg według dnia tygodnia. Galeria zarabia najwięcej w~sobotę, a~kampus w~dni zajęć}\label{r:tydzien}\end{figure}
+
+Podobnie wygląda rozkład godzin (rys.~\ref{r:godziny}). Dworzec ma dwa szczyty, o~7 i~o~16. Kampus zarabia najwięcej między 9 a~12, a~galeria po południu. Zestaw śniadaniowy znajdzie więc najwięcej chętnych na dworcu i~kampusie, popołudniowy w~galerii i~na dworcu, a~zamówienia surowców muszą uwzględniać dzień tygodnia.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=0.94\linewidth]{hours_by_type}\caption{Udział godziny w~utargu każdego typu lokalu}\label{r:godziny}\end{figure}
+
+\subsection{Sezon}
+Utarg w~2025 roku był wyższy o~\nWzrostUtargu{} niż rok wcześniej, a~miesiące układały się podobnie: najlepsze były maj i~okres od października do grudnia. Wyjątkiem jest luty 2025, w~którym jeden lokal przeszedł remont.
+\wykres{monthly_revenue}{Miesięczny utarg sieci. Tylko w~lutym rok 2025 nie był lepszy od poprzedniego}
+
+\subsection{Wartości nietypowe, które nie są błędami}
+Utarg każdego dnia podzielono przez medianę podobnych dni, to znaczy tego samego lokalu, dnia tygodnia i~kwartału. Największe odchylenia da się wyjaśnić kalendarzem: w~górę wybijają się niedziele handlowe, w~dół święta i~dni przed nimi.
+\wykres{unusual_days}{Dzienny utarg lokalu w~stosunku do mediany podobnych dni}
+
+W~danych jest też \nZamowieniaFirmowe{} zamówień firmowych, w~których jedna pozycja ma od \nZamowieniaFirmoweMin{} do \nZamowieniaFirmoweMax{} sztuk. Każde ma wpis w~tabeli zdarzeń, a~zapas dowieziono wcześniej. To zwykła sprzedaż, dlatego została w~hurtowni. Pominięto ją jedynie przy regułach asocjacyjnych, bo takiego koszyka nie układa pojedynczy klient.
+
+Z~eksploracji wynikły trzy decyzje. Reguły liczono osobno dla rana i~popołudnia, bo skład koszyka zmienia się w~ciągu dnia. Do prognozy trafił typ lokalu, dzień tygodnia, święta i~niedziele handlowe. Spadku z~lutego 2025 nie potraktowano jako słabszego popytu.
+
+\section{Jakość danych przed czyszczeniem i po nim}
+Do plików źródłowych celowo dodano błędy, jakie zdarzają się w~systemach kasowych i~ręcznie prowadzonych arkuszach. ETL sprawdza dane \nRegulyJakosci{} regułami. Znalazły one \nBledyRazem{} błędów, z~czego \nBledyPoprawione{} poprawiono, a~\nBledyOdrzucone{} usunięto (rys.~\ref{r:jakosc}). W~tabeli \kod{staging.rejected\_records} są \nOdrzuconeWiersze{} wiersze, trochę więcej niż usuniętych błędów, ponieważ razem z~wadliwym paragonem odpadają jego pozycje.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=0.9\linewidth]{quality_before_after}\caption{Liczba błędów według reguł. Ponowne sprawdzenie po czyszczeniu nie wykazało żadnego}\label{r:jakosc}\end{figure}
+
+O~tym, czy wiersz poprawić, czy usunąć, decyduje to, czy właściwą wartość da się odtworzyć z~innych danych (tabela~\ref{t:bledy}). Każdy usunięty wiersz jest zapisany razem z~powodem.
+
+\begin{table}[!htbp]\caption{Trzy sposoby postępowania z błędami}\label{t:bledy}
+\small\begin{tabularx}{\linewidth}{lYY}\gora
+\h{Działanie}&\h{Kiedy}&\h{Przykład}\\\srodek
+Korekta&poprawna wartość wynika z~innych danych&cena 1490 zamiast 14,90 zgadza się z~cennikiem po podzieleniu przez 100\\
+Wartość „nieznany”&wiersz jest potrzebny, ale jednej cechy brakuje&brak sprzedawcy, klucz 0 w~wymiarze\\
+Odrzucenie&nie da się ustalić, co się wydarzyło&nieistniejący kod produktu, ilość ujemna\\\dol
+\end{tabularx}\end{table}
+
+Generator prowadzi dziennik podłożonych błędów, ale ETL z~niego nie korzysta. Służy on wyłącznie testom: jeden porównuje dziennik z~wynikiem każdej reguły, drugi sprawdza, czy pozycje spoza dziennika pozostały niezmienione. Raport \kod{docs/raport\_jakosci.md} tworzy się przy każdym uruchomieniu.
+
+\section{Model hurtowni}
+W~hurtowni są dwie tabele faktów (rys.~\ref{r:model}), bo sprzedaż i~magazyn mają różne ziarno, czyli co innego oznacza w~nich jeden wiersz. Oba procesy łączą wspólne wymiary daty i~lokalizacji, a~receptury mówią, ile surowca zużywa każdy produkt.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=0.97\linewidth]{model_wymiarowy}\caption{Model wymiarowy: 2 tabele faktów i~11 wymiarów}\label{r:model}\end{figure}
+
+\begin{table}[!htbp]\caption{Tabele faktów}
+\small\begin{tabularx}{\linewidth}{lYY}\gora
+&\h{\kod{fact\_sales}}&\h{\kod{fact\_stock\_daily}}\\\srodek
+Proces&sprzedaż paragonowa&dzienne stany surowców\\
+Ziarno&jedna pozycja paragonu&jeden surowiec w~jednym lokalu w~jednym dniu\\
+Klucz główny&\kod{receipt\_id}, \kod{line\_no}&\kod{date\_key}, \kod{location\_key}, \kod{ingredient\_key}\\
+Wymiary&10&3\\
+Miary addytywne&ilość, wartość przed rabatem i~po nim, rabat, koszt, marża&dostawy, zużycie, straty\\
+Miary specjalne&średni paragon liczy się z~sum&stan końcowy wolno sumować po lokalach, ale nie po dniach\\\dol
+\end{tabularx}\end{table}
+
+Tabele mają klucze główne i~obce, a~ograniczenia CHECK pilnują rachunków:
+\begin{lstlisting}[language=SQL]
+CHECK (net_amount = gross_amount - discount_amount),
+CHECK (closing_qty = opening_qty + delivery_qty - usage_qty - waste_qty)
+\end{lstlisting}
+Każdy wymiar ma wiersz z~kluczem 0 dla wartości nieznanej, dlatego złączenie nie gubi sprzedaży. Po załadowaniu uruchamianych jest \nKontrole{} kontroli. Porównują liczbę wierszy i~sumy ze strefą staging, szukają sierot, sprawdzają ciągłość wersji SCD2 oraz to, czy zużycie surowców zgadza się ze sprzedażą przeliczoną przez receptury. Jeśli choć jedna wykryje niezgodność, cała transakcja jest wycofywana.
+
+Ceny zawierają VAT, którego nie wydzielono, a~\kod{net\_amount} oznacza wartość po rabacie. Marżą nazwano utarg pomniejszony o~koszt surowców. Płac, czynszu i~energii w~danych nie ma.
+
+\section{ETL i historia zmian}
+Polecenie \kod{python -m kawiarnie wszystko} wykonuje całą pracę po kolei: wczytuje 18 plików CSV, czyści je w~pandas regułami R01-R15, ładuje do staging poleceniem COPY, a~potem samym SQL buduje schemat \kod{dw}. Na końcu liczy analizy i~zapytania. Staging, hurtownia i~analizy to osobne transakcje, które za każdym razem tworzą swoje tabele od nowa, więc ponowne uruchomienie daje ten sam wynik, a~błąd w~połowie nie zostawia niepełnych danych.
+
+Ceny i~poziomy klientów zmieniają się w~czasie. Po nadpisaniu starej ceny sprzedaż z~2024 roku zostałaby policzona według cennika z~2025. Dlatego produkty i~klienci mają SCD typu 2: przy zmianie zamykany jest bieżący wiersz i~powstaje nowy, z~własnym kluczem i~okresem ważności. W~ten sposób \nProdukty{} produktów ma \nWersjeProduktow{} wersji, a~\nCzlonkowie{} klientów \nWersjeKlientow.
+
+\begin{table}[!htbp]\footnotesize
+\begin{minipage}[t]{0.55\linewidth}\caption{Dwie wersje produktu Cappuccino}\begin{tabularx}{\linewidth}{rrrRRl}\gora
+\h{Klucz}&\h{Cena}&\h{Koszt}&\h{Ważne od}&\h{Ważne do}&\h{Bieżąca}\\\srodek
+\wiersze{scdprodukt}\dol
+\end{tabularx}\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}\caption{Trzy wersje jednego klienta}\begin{tabularx}{\linewidth}{rlRR}\gora
+\h{Klucz}&\h{Poziom}&\h{Ważne od}&\h{Ważne do}\\\srodek
+\wiersze{scdklient}\dol
+\end{tabularx}\end{minipage}\end{table}
+
+Podczas ładowania sprzedaży wybierana jest wersja ważna w~dniu zakupu:
+\begin{lstlisting}[language=SQL]
+JOIN dw.dim_product p
+  ON p.product_id = l.product_id
+ AND r.sold_at::date BETWEEN p.valid_from AND p.valid_to
+\end{lstlisting}
+Ten sam klient może mieć kilka wierszy w~wymiarze, dlatego osoby liczy się po \kod{customer\_id}. Liczenie po \kod{customer\_key} zawyżyłoby wynik.
+
+\section{Zapytania OLAP}
+Folder \kod{sql/olap} zawiera 12 zapytań: slice, dice, roll-up, drill-down, CUBE, funkcje okienkowe, pivot i~drill-across. Komplet wyników jest w~pliku \kod{docs/zapytania\_olap.md}, a~w~dokumentacji omówiono siedem zapytań. Jedno z~nich, zapytanie 10 o~promocjach i~magazynie, jest w~rozdziale~\ref{s:razem}.
+
+\subsection{Dodatki do kawy rano i po południu (pytanie 2)}
+\begin{table}[!htbp]\caption{Udział paragonów z kawą, na których jest też inna kategoria, \%}\label{t:dodatki}
+\small\begin{tabularx}{\linewidth}{YRR}\gora
+\h{Kategoria}&\h{Rano, 6-10}&\h{Popołudnie, 14-17}\\\srodek
+\wiersze{dodatki}\dol
+\end{tabularx}\end{table}
+Tabela~\ref{t:dodatki} dotyczy całej sieci, a~zapytanie 02 (dice) rozdziela dworzec i~kampus. \wniosekOlap{02}
+
+\subsection{Lokale i produkty o najwyższym utargu i marży (pytanie 3)}
+\begin{table}[!htbp]\caption{Lokale według utargu w latach 2024-2025}
+\small\begin{tabularx}{\linewidth}{Ylrrr}\gora
+\h{Lokal}&\h{Typ}&\h{Utarg, tys. zł}&\h{Marża, tys. zł}&\h{Średni paragon, zł}\\\srodek
+\wiersze{lokale}\dol
+\end{tabularx}\end{table}
+\wniosekOlap{03}
+
+Ranking produktów policzono funkcją RANK osobno dla każdego lokalu i~pory dnia. \wniosekOlap{06}
+
+\subsection{Program lojalnościowy (pytanie 4)}
+\wykres{loyalty}{Średni paragon i~liczba wizyt. Wizyty policzono dla płatności kartą i~telefonem, bo tylko wtedy da się rozpoznać klienta anonimowego}
+\wniosekOlap{08}
+
+\subsection{Sezon i pogoda (pytanie 5)}
+Przyczynę największego spadku znaleziono metodą drill-down, schodząc od roku do pojedynczego dnia. \wniosekOlap{04}
+
+\begin{table}[!htbp]\caption{Średni dzienny utarg lokalu według temperatury maksymalnej, zł}
+\small\begin{tabularx}{\linewidth}{Yrrrrr}\gora
+\h{Temperatura w stopniach}&\h{Liczba obserwacji}&\h{Centrum}&\h{Kampus}&\h{Galeria}&\h{Dworzec}\\\srodek
+\wiersze{pogoda}\dol
+\end{tabularx}\end{table}
+\wniosekOlap{09}
+\wykres[0.8]{cold_drinks}{Udział zimnych napojów w~utargu według temperatury}
+
+\section{Reguły asocjacyjne}
+Koszykiem jest paragon. Rano powstały \nKoszykiRano{} koszyki, a~po południu \nKoszykiPopoludnie, bez zamówień firmowych. Regułę opisują trzy miary. Support to część wszystkich koszyków, w~których są oba produkty. Confidence mówi, w~jakiej części koszyków z~pierwszym produktem jest też drugi. Lift porównuje tę wartość z~przypadkiem, w~którym klienci wybieraliby produkty niezależnie, a~wynik 1 oznacza brak związku.
+
+Przykład z~danych: rano Cappuccino i~Croissant maślany występują razem na \nRegulaRanoParagony{} paragonach, co daje support \nRegulaRanoSupport. Croissanta bierze \nRegulaRanoConfidence{} klientów z~cappuccino (confidence), \nRegulaRanoLift{} raza częściej niż przeciętny poranny klient (lift).
+
+Częste zbiory wyszukano algorytmami Apriori i~FP-Growth. Oba znalazły to samo: \nZbioryRano{} zbiorów rano i~\nZbioryPopoludnie{} po południu. Ponieważ różnią się tylko sposobem liczenia, traktowane są jako jedna metoda.
+
+\begin{table}[!htbp]\caption{Liczba reguł przy różnych progach support}
+\small\begin{tabularx}{\linewidth}{Yrrrrr}\gora
+\h{Próg support}&\h{5\%}&\h{3\%}&\h{2\%}&\h{1\%}&\h{0,5\%}\\\srodek
+\wiersze{progi}\dol
+\end{tabularx}\end{table}
+
+Przyjęto próg \nProgSupport, przy którym każda reguła nadal opiera się na co najmniej \nNajmniejParagonow{} paragonach, oraz lift od 1,2 i~confidence od 5\%. Trzeba zaznaczyć, że próg wpływa na dalszy wynik. Przy 1\% zniknęłyby pary kawy z~owsianką, granolą i~kanapką z~hummusem, z~których później powstały zestawy poranne.
+
+Warunki spełnia \nRegulyRazem{} reguł. Odpowiadają one \nRegulyPary{} parom produktów, bo większość par daje regułę w~obu kierunkach. Lift sprawdzono jeszcze osobno w~każdym roku i~w~czterech typach lokali i~we wszystkich tych przekrojach powyżej 1 utrzymało się \nRegulyStabilne{} reguł, czyli komplet. Nie jest to mocny dowód, ponieważ generator w~obu latach działa według tych samych zasad.
+\wykres[0.9]{top_rules}{Pary o~najwyższym lift. Rano łączą się śniadania i~sok pomarańczowy, po południu lunch i~zimne napoje}
+
+\subsection{Od reguły do zestawu}
+Popularna para wcale nie musi być dobrym zestawem. Z~rabatu skorzystają również ci, którzy i~tak kupowali oba produkty, i~na nich sieć straci. Stratę musi pokryć marża od osób, które dotąd brały samą kawę, a~teraz dobiorą dodatek. Dla każdej stabilnej pary kawy z~jedzeniem policzono więc próg opłacalności: jaki odsetek klientów z~samą kawą musi skorzystać z~zestawu, żeby rabat się zwrócił.
+\wykres{set_breakeven}{Próg opłacalności zestawów z~rabatem 10\%}
+
+Dla najczęstszej pary, Cappuccino i~sernika, próg wynosi aż \nKonwersjaNajczestszej. Zestawom śniadaniowym z~czarną kawą wystarcza od \nKonwersjaMinRano{} do \nKonwersjaMaxRano, a~popołudniowym potrzeba od \nKonwersjaMinPopoludnie{} do \nKonwersjaMaxPopoludnie.
+
+\begin{table}[!htbp]\caption{Wybrane zestawy, rabat 10\%}
+\footnotesize\begin{tabularx}{\linewidth}{Ylrrrrr}\gora
+\h{Zestaw}&\h{Pora}&\h{Osobno, zł}&\h{Zestaw, zł}&\h{Marża, zł}&\h{Lift}&\h{Próg, \%}\\\srodek
+\wiersze{zestawypdf}\dol
+\end{tabularx}\end{table}
+
+Niski próg mają głównie pary kupowane dziś rzadko, bo wtedy niewiele osób dostaje rabat za coś, co i~tak by kupiło. O~tym, czy klienci w~ogóle chcą takiego zestawu, próg nic nie mówi. Gdyby z~oferty skorzystało 10\% osób z~samą kawą, zestawy z~szarlotką i~z~ciastem marchewkowym przyniosłyby w~całej sieci stratę, w~przypadku szarlotki \nStrataSzarlotka{} miesięcznie.
+
+\section{Prognoza dziennego utargu}
+Druga metoda to regresja. Model przewiduje utarg po rabatach dla jednego lokalu i~jednego dnia. Dni, w~których lokal był zamknięty, usunięto, bo zerowy utarg wynikał wtedy z~decyzji sieci.
+
+Model dostaje wyłącznie to, co wiadomo dzień wcześniej: dzień tygodnia, miesiąc, święta i~niedziele handlowe, okres akademicki, typ lokalu, miasto, zaplanowane promocje, pogodę, trend oraz utarg z~poprzednich takich samych dni tygodnia. Utargu z~prognozowanego dnia wśród cech nie ma, więc nie dochodzi do przecieku danych.
+
+Uczenie objęło dane do 30.09.2025 (\nWierszeUczace{} wierszy), a~test ostatni kwartał roku (\nWierszeTestowe{} wierszy). Parametry dobrano na części uczącej metodą TimeSeriesSplit, w~której model zawsze uczy się na wcześniejszych datach, a~sprawdzany jest na późniejszych. Zbioru testowego użyto raz, już po wyborze modelu. W~tabeli~\ref{t:modele} MAE to średni błąd w~złotych, RMSE mocniej karze duże pomyłki, a~R² mówi, jaką część zmienności utargu model wyjaśnia.
+
+\begin{table}[!htbp]\caption{Porównanie modeli z dwoma prostymi punktami odniesienia}\label{t:modele}
+\small\begin{tabularx}{\linewidth}{Yrrrrr}\gora
+\h{Model}&\h{MAE walidacja, zł}&\h{MAE test, zł}&\h{RMSE test, zł}&\h{R²}&\h{Błąd, \%}\\\srodek
+\wiersze{modele}\dol
+\end{tabularx}\end{table}
+
+Na walidacji najlepiej wypadł las losowy. W~teście myli się średnio o~\nMaeTest, o~\nPoprawaMae{} mniej niż średnia z~czterech tygodni. W~galeriach dokładniejsza okazała się regresja liniowa (\nMaeGaleriaLiniowa{} wobec \nMaeGaleriaLas), ale modelu już nie zmieniano, bo byłby to wybór na podstawie zbioru testowego.
+\wykres{forecast_vs_actual}{Utarg sieci w~okresie testowym. Model zaniża najlepsze dni grudnia i~nie przewidział Wigilii, która jest dniem wolnym dopiero od 2025 roku}
+
+\begin{table}[!htbp]\caption{Błąd lasu losowego na teście według typu lokalu}
+\small\begin{tabularx}{\linewidth}{YRRRR}\gora
+\h{Typ lokalu}&\h{MAE, zł}&\h{RMSE, zł}&\h{R²}&\h{Błąd, \%}\\\srodek
+\wiersze{typy}\dol
+\end{tabularx}\end{table}
+
+Najwięcej informacji wnosi średni utarg z~czterech takich samych dni tygodnia (rys.~\ref{r:cechy}). Pogoda i~promocje mają mały udział, a~trend prawie żaden. Wszystkie dni testowe są późniejsze od uczących, więc las traktuje je pod tym względem jednakowo i~nie przewiduje dalszego wzrostu. Stąd bierze się zaniżanie: średnio o~\nModelZanizenie, a~w~galeriach w~grudniu o~\nModelZanizenieGaleria.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=0.9\linewidth]{feature_importance}\caption{Ważność cech: o~ile rośnie błąd po wymieszaniu wartości cechy}\label{r:cechy}\end{figure}
+
+Test korzysta z~rzeczywistej pogody, a~w~praktyce znana byłaby tylko jej prognoza. Po dodaniu do temperatury losowego błędu o~odchyleniu 2 stopni MAE zmieniło się nieznacznie, z~\nMaeTestDokladnie{} na \nMaeBladPogody. Błędu prognozy opadów nie sprawdzono.
+
+Przy średnim błędzie \nMapeTest{} prognoza pomaga planować, ale zapasu bezpieczeństwa nie zastąpi. Najsłabiej działa na kampusie (\nMapeKampus), gdzie w~weekendy i~przerwy utarg jest niski i~nawet mała pomyłka daje duży procent.
+
+\section{Sprzedaż i magazyn razem}\label{s:razem}
+\subsection{Promocje a magazyn (pytanie 6)}
+Tabel faktów nie można połączyć wprost, bo jeden dzień magazynu powieliłby się przy każdej pozycji paragonu. Zapytanie drill-across najpierw agreguje oba procesy do wspólnych wymiarów i~dopiero potem je zestawia. Okres promocji porównano z~takimi samymi dniami tygodnia z~28 poprzednich dni w~tym samym lokalu, a~obok pokazano surowce, których promocja nie dotyczyła.
+\wykres{promotion_effect}{Zużycie, braki i~straty przed promocją, w~jej czasie i~7 dni po niej}
+\wniosekOlap{10}
+
+\subsection{Zamówienie według prognozy (pytanie 7)}
+Dla \nSurowceSzybkoPsujace{} surowców szybko psujących się zasymulowano w~okresie testowym dwa sposoby zamawiania. Obecny opiera się na średnim zużyciu z~czterech takich samych dni tygodnia. Drugi mnoży tę średnią przez stosunek prognozy do średniego utargu. Popyt i~zapas 12\% były w~obu przypadkach te same, a~w~dniach, w~których czegoś zabrakło, popyt odtworzono z~godziny braku. Zasilony zapisanym zużyciem symulator odtwarza \nSymulatorZgodnosc{} rzeczywistych rekordów magazynu.
+
+\begin{table}[!htbp]\caption{Straty i braki w okresie 1.10-31.12.2025, zł}
+\small\begin{tabularx}{\linewidth}{Yrrrr}\gora
+\h{Grupa surowców}&\h{Straty, obecnie}&\h{Straty, prognoza}&\h{Braki, obecnie}&\h{Braki, prognoza}\\\srodek
+\wiersze{grupy}\dol
+\end{tabularx}\end{table}
+
+Przy tym samym zapasie prognoza ogranicza straty (zmiana \nStratyZmiana), ale braków jest więcej (+\nBrakiZmiana). Częściowo wynika to po prostu z~mniejszych zamówień. Model zaniża utarg, więc suma prognoz jest niższa od sumy średnich (\nPrognozaWobecSredniej), a~wartość dostaw spada (\nDostawyZmiana). Dlatego sprawdzono również inne poziomy zapasu.
+\wykres{order_tradeoff}{Straty i~braki przy różnym zapasie bezpieczeństwa (liczby przy punktach). Im bliżej lewego dolnego rogu, tym lepiej}
+
+Z~zapasem 18\% zamówienie według prognozy daje straty \nStratyPrognozaOsiemnascie{} wartości dostaw i~braki \nBrakiPrognozaOsiemnascie{} popytu. Obecny sposób z~zapasem 12\% daje odpowiednio \nStratyObecnyDwanascie{} i~\nBrakiObecnyDwanascie. Straty są więc prawie takie same, a~braków jest mniej. Wynik pochodzi z~jednego kwartału i~przed wdrożeniem wymaga sprawdzenia na nowych danych.
+
+\subsection{Gdzie i kiedy wprowadzić zestawy (pytanie 1)}
+Dla każdego zestawu wybrano typy lokali, w~których reguła działa, dwie kolejne godziny z~największą liczbą klientów z~samą kawą oraz dni bez szczytu i~z~małym ryzykiem braku surowca. Za szczyt uznano dzień z~prognozą o~ponad 10\% wyższą od mediany. W~tabeli~\ref{t:rekomendacje} zostawiono najwyżej dwa typy lokali na zestaw i~pominięto wyniki poniżej 5~zł miesięcznie. Żaden zestaw popołudniowy tej kwoty nie osiągnął.
+
+\begin{table}[!htbp]\caption{Rekomendacje: \nRekomendacje{} połączeń zestawu i typu lokalu}\label{t:rekomendacje}
+\footnotesize\begin{tabularx}{\linewidth}{Yllp{27mm}rY}\gora
+\h{Zestaw}&\h{Typ}&\h{Godziny}&\h{Dni}&\h{Zysk, zł}&\h{Surowce}\\\srodek
+\wiersze{rekomendacjepdf}\dol
+\end{tabularx}\end{table}
+
+Zysk w~tabeli jest scenariuszem. Pokazuje, o~ile miesięcznie wzrosłaby marża w~dwóch lokalach danego typu, gdyby w~podanych dniach i~godzinach dodatek dobrało 10\% klientów z~samą kawą. Wszystkie rekomendacje razem dają \nScenariuszRazem{} miesięcznie, zaledwie \nScenariuszUdzial{} utargu sieci. Rozsądniej jest więc zacząć od krótkiego testu na dworcu rano niż od wdrożenia w~całej sieci. Przy \nRekomendacjeZamowienie{} rekomendacjach trzeba też zamawiać więcej surowca.
+
+\section{Raport Power BI}
+Raport czyta dane ze schematu \kod{dw} i~ma pięć stron: przegląd, kiedy i~gdzie, klienci i~pogoda, magazyn i~promocje oraz reguły i~prognoza. Na każdej można wybrać miesiąc, miasto i~typ lokalu, a~na czterech także rok. Ostatnia strona filtra roku nie ma, bo prognoza dotyczy tylko okresu testowego. Kierownik znajdzie w~raporcie własną kawiarnię, przechodząc w~tabeli od województwa do lokalu, dział zakupów braki i~straty surowców, a~marketing zestawy z~godzinami i~progiem opłacalności.
+
+\begin{figure}[H]\centering\includegraphics[width=0.74\linewidth]{2_kiedy_i_gdzie.png}\caption{Strona „Kiedy i~gdzie”: utarg według dnia i~godziny, pory dnia, produktu i~lokalizacji}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.7\linewidth]{4_magazyn_i_promocje.png}\caption{Strona „Magazyn i~promocje”: braki i~straty w~czasie promocji, surowce szybko psujące się}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.7\linewidth]{5_reguly_i_prognoza.png}\caption{Strona „Reguły i~prognoza”: błędy modeli, porównanie sposobów zamawiania i~rekomendacje}\end{figure}
+
+\section{Odpowiedzi na siedem pytań}
+\begin{table}[H]\caption{Krótkie odpowiedzi na pytania z tabeli~\ref{t:pytania}}
+\footnotesize\begin{tabularx}{\linewidth}{r>{\raggedright\arraybackslash}p{34mm}Y}\gora
+\h{Nr}&\h{Odpowiedź}&\h{Uzasadnienie}\\\srodek
+1&rano na dworcu, kampusie i~w~centrum&Zestawy śniadaniowe zwracają się już przy \nKonwersjaMinRano{} klientów z~samą kawą. Na dworcu najlepsze są godziny 7-9, na kampusie i~w~centrum 9-11. Zysk w~scenariuszu to jednak tylko \nScenariuszRazem{} miesięcznie.\\
+2&rano pieczywo, po południu ciasto&Najsilniejsze pary to rano śniadanie z~sokiem, a~po południu lunch z~zimnym napojem.\\
+3&kawa&Cappuccino i~latte prowadzą rano, po południu i~wieczorem, a~w~południe sałatka z~kurczakiem. Kawa ma też wyższą marżę niż ciasta, bo jej surowce są tańsze.\\
+4&tak&Członkowie kupują częściej i~za więcej. Nie wiadomo jednak, czy to skutek programu, czy zapisali się do niego stali klienci.\\
+5&dzień i~sezon mocno, pogoda słabo&Utarg wyraźnie zależy od dnia tygodnia i~roku akademickiego. Pogoda zmienia głównie wybór napojów.\\
+6&zużycie i~braki tak, straty nie&Surowce schodzą szybciej, więc mniej się psuje, ale częściej ich brakuje.\\
+7&częściowo&Przy tym samym zapasie strat jest mniej, a~braków więcej. Poprawę daje dopiero prognoza z~większym zapasem.\\\dol
+\end{tabularx}\end{table}
+
+\section{Ograniczenia}
+\begin{itemize}
+\item Sprzedaż jest syntetyczna, więc analizy odnajdują zależności zapisane wcześniej w~generatorze. Wyników nie można przenosić na prawdziwe kawiarnie.
+\item Reguły opisują współwystępowanie, a~wpływ promocji zbadano, porównując okresy. Przyczyny w~ten sposób się nie udowodni, dlatego reakcję klientów na zestaw trzeba sprawdzić w~teście.
+\item Model oceniono na jednym kwartale, w~dodatku świątecznym.
+\item Dla kampusów w~dwóch miastach przyjęto ten sam kalendarz akademicki.
+\item Koszt obejmuje tylko surowce, a~ceny zawierają VAT, przez co marża jest zawyżona. Po odjęciu podatku progi opłacalności byłyby wyższe.
+\end{itemize}
+
+\section{Uruchomienie}
+Potrzebny jest Python 3.11 lub nowszy i~PostgreSQL 18 lub nowszy, lokalny albo w~Dockerze. Hasło do bazy wpisuje się do pliku \kod{.env} według wzoru \kod{.env.example}.
+\begin{lstlisting}
+docker compose up -d          # baza, jeśli nie ma lokalnego PostgreSQL
+powershell -File uruchom.ps1  # Windows
+bash uruchom.sh               # macOS i Linux
+\end{lstlisting}
+Pojedynczy krok uruchamia \kod{python -m kawiarnie <krok>}, gdzie krok to pogoda, generuj, etl, hurtownia, analizy, olap albo raporty. Testy uruchamia \kod{pytest}.
+
+\section{Źródła}
+\begin{itemize}
+\item Pogoda: Open-Meteo, Historical Weather API, \url{https://open-meteo.com}, licencja CC BY 4.0.
+\item Okresy akademickie: pisma okólne UMCS o~organizacji roku akademickiego 2023/2024, 2024/2025 i~2025/2026.
+\item Niedziele handlowe w~latach 2024 i~2025: serwisy infor.pl i~forsal.pl. Święta: pakiet \kod{holidays} dla Pythona.
+\end{itemize}
+\end{document}

@@ -1,0 +1,7 @@
+ingredient_group,recorded_waste,waste_current,waste_forecast,waste_change_pct,shortage_current,shortage_forecast,shortage_change_pct,stockout_pct_current,stockout_pct_forecast
+pieczywo,6624.0,6629.0,6088.0,-8.2,3242.0,3244.0,0.1,8.0,8.7
+ciasta,4260.0,4216.0,3686.0,-12.6,3935.0,4519.0,14.9,6.0,7.0
+owoce i warzywa,626.0,643.0,657.0,2.1,223.0,265.0,18.9,3.4,3.9
+mięso i ryby,550.0,577.0,522.0,-9.5,875.0,864.0,-1.2,7.7,6.8
+nabiał,153.0,152.0,88.0,-42.0,514.0,396.0,-23.0,5.3,4.2
+razem,12213.0,12217.0,11042.0,-9.6,8789.0,9288.0,5.7,6.7,7.3

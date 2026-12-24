@@ -1,0 +1,225 @@
+% Budowa: tectonic prezentacja.tex. Liczby (makra \n...) i rysunki tworzy polecenie: python -m kawiarnie raporty.
+\documentclass[aspectratio=169]{beamer}
+\usepackage{win95}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=desk}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\input{liczby.tex}
+\hypersetup{pdftitle={Hurtownia danych sieci kawiarni}, pdfauthor={Kateryna Zinchuk, Yelyzaveta Zlydnieva}, pdfsubject={Data Mining, projekt zaliczeniowy, ISI 2.5}}
+\taskbarUstaw{DM}{Zinchuk, Zlydnieva}{ISI 2.5}{12}
+\begin{document}
+
+% 01 Tytuł (KATERYNA)
+\begin{frame}[plain]\begin{tikzpicture}[w95]
+  \window{44}{36}{940}{936}{Data Mining: projekt zaliczeniowy}
+  \window{1006}{36}{870}{936}{MODEL.PNG}
+  \sunken{1016}{102}{850}{860}
+  \foreach \t [count=\i from 0] in {klient, promocja, pogoda, godzina, pracownik, płatność, kanał, produkt} {%
+    \pgfmathtruncatemacro\yy{122+\i*92}
+    \draw[cien, line width=3\px] (1270,\yy+35) -- (1400,300);
+    \wbutton{1040}{\yy}{232}{70}
+    \node[inner sep=0, text=ink, font=\sffamily\bfseries\fpx{30}{32}] at (1156,\yy+35) {\t};}
+  \draw[cien, line width=3\px] (1270,893) -- (1400,835);
+  \wbutton{1040}{858}{232}{70}
+  \node[inner sep=0, text=ink, font=\sffamily\bfseries\fpx{30}{32}] at (1156,893) {surowiec};
+  \foreach \t/\xx in {data/1390, lokalizacja/1622} {%
+    \draw[amber, line width=6\px] (\xx+110,370) -- (\xx+110,750);
+    \fill[ink] (\xx,524) rectangle ++(220,82); \fill[amber] (\xx+3,527) rectangle ++(214,76);
+    \node[inner sep=0, text=ink, font=\sffamily\bfseries\fpx{30}{32}] at (\xx+110,565) {\t};}
+  \fill[navy] (1390,210) rectangle ++(452,180);
+  \node[inner sep=0, text=white, align=center, font=\sffamily\bfseries\fpx{44}{54}] at (1616,300) {SPRZEDAŻ\\{\fpx{30}{34}pozycja paragonu}};
+  \fill[navy] (1390,745) rectangle ++(452,180);
+  \node[inner sep=0, text=white, align=center, font=\sffamily\bfseries\fpx{44}{54}] at (1616,835) {MAGAZYN\\{\fpx{30}{34}stan na dzień}};
+  \child{84}{116}{198}{170}{LOGO WEII}
+  \node[inner sep=0] at (183,224) {\includegraphics[width=150\px]{rysunki/logo_weii.png}};
+  \node[txt, font=\sffamily\bfseries\fpx{32}{38}] at (312,188) {Politechnika Lubelska};
+  \node[txt, font=\sffamily\fpx{26}{32}] at (312,234) {Wydział Elektrotechniki i~Informatyki};
+  \node[head, font=\vtfamily\fpx{92}{88}, text width=880\px] (T) at (84,350) {Hurtownia danych\\sieci kawiarni};
+  \node[head, font=\vtfamily\fpx{51}{56}, text width=890\px] at ($(T.south west)+(0,34)$) {> Jakie zestawy sprzedawać, gdzie i~kiedy,\\\hphantom{> }żeby nie zabrakło surowców};
+  \node[txt, font=\sffamily\bfseries\fpx{32}{38}] at (84,800) {Kateryna Zinchuk, Yelyzaveta Zlydnieva};
+  \node[txt, font=\sffamily\fpx{26}{32}] at (84,850) {mgr inż. Dominika Sulowska};
+  \node[small] at (84,896) {Data Mining, ISI 2.5, Lublin, styczeń 2027};
+  \taskbar{1}
+\end{tikzpicture}\end{frame}
+
+% 02 Problem (KATERYNA)
+\begin{frame}[plain]\begin{tikzpicture}[w95]
+  \window{44}{36}{1832}{936}{Problem}
+  \node[head] at (95,122) {Zestaw: kawa i~dodatek w~niższej cenie};
+  \foreach \x/\n/\t/\a in {95/1/{CO?}/{Które produkty połączyć w~zestaw?},
+      680/2/{GDZIE I KIEDY?}/{W~których lokalach i~godzinach to się opłaca?},
+      1265/3/{CZY WYSTARCZY?}/{Czy nie zabraknie surowców i~nie wzrosną straty?}}{%
+    \child{\x}{240}{560}{360}{\t}
+    \sunken{\x+6}{292}{548}{302}
+    \badge{\x+28}{316}{\n}
+    \node[txt, text width=490\px, font=\sffamily\bfseries\fpx{38}{52}] at (\x+30,386) {\a};}
+  \child{95}{640}{1730}{270}{PROJEKT W~LICZBACH}
+  \sunken{101}{692}{1718}{212}
+  \foreach \x/\v/\o in {390/\nLokale/{lokali w~\nMiasta{} miastach}, 960/12/zapytań OLAP, 1530/2/metody data mining}{%
+    \node[inner sep=0, text=navy, font=\vtfamily\fpx{130}{130}] at (\x,764) {\v};
+    \node[inner sep=0, text=ink, font=\sffamily\fpx{30}{36}] at (\x,858) {\o};}
+  \taskbar{2}
+\end{tikzpicture}\end{frame}
+
+% 03 Dane (YELYZAVETA)
+\begin{frame}[plain]\begin{tikzpicture}[w95]
+  \window{44}{36}{1832}{936}{Dane 2024-2025}
+  \node[head] at (95,122) {Dane syntetyczne, pogoda prawdziwa};
+  \foreach \x/\v/\t/\o in {95/\nParagony/PARAGONY/{\nPozycje{} pozycje},
+      680/\nWierszeMagazynu/MAGAZYN/{\nSurowce{} surowców, stan na każdy dzień},
+      1265/\nWierszePogody/POGODA/{dni i~miasta, Open-Meteo}}{%
+    \child{\x}{240}{560}{310}{\t}
+    \sunken{\x+6}{292}{548}{252}
+    \node[inner sep=0, text=navy, font=\vtfamily\fpx{140}{140}] at (\x+280,376) {\v};
+    \node[inner sep=0, text=ink, align=center, text width=500\px, font=\sffamily\fpx{28}{36}] at (\x+280,488) {\o};}
+  \child{95}{590}{1730}{320}{CO UWZGLĘDNIA GENERATOR?}
+  \sunken{101}{642}{1718}{262}
+  \punkt{131}{668}{1620}{Kampus zależy od roku akademickiego, a~galeria ma najwięcej klientów w~sobotę}
+  \punkt{131}{746}{1620}{Rano i~po południu klienci kupują co innego}
+  \punkt{131}{824}{1620}{Deszcz zmniejsza ruch w~centrum, a~upał zwiększa sprzedaż zimnych napojów}
+  \taskbar{3}
+\end{tikzpicture}\end{frame}
+
+% 04 Jakość (KATERYNA)
+\begin{frame}[plain]\begin{tikzpicture}[w95]
+  \leftpanel{Jakość danych}{Błędy przed i~po czyszczeniu}
+    {\nRegulyJakosci{} reguł znalazło \nBledyRazem{} błędów}
+    {Poprawiono \nBledyPoprawione, odrzucono \nBledyOdrzucone}
+    {Po czyszczeniu: \nBledyPo{} błędów}
+    {Poprawiamy tylko to, co da się odtworzyć z~innych danych, np. z~cennika.}
+    {Odrzucone wiersze są zapisane razem z~powodem}
+  \figwindowS{JAKOSC.PNG}{rysunki/quality_before_after.pdf}{width=905\px}{Liczba błędów przed czyszczeniem według reguły}
+  \taskbar{4}
+\end{tikzpicture}\end{frame}
+
+% 05 Model (KATERYNA)
+\begin{frame}[plain]\begin{tikzpicture}[w95]
+  \window{44}{36}{1832}{936}{Model hurtowni}
+  \node[head] at (95,112) {2 tabele faktów, 11 wymiarów};
+  \fill[navy] (380,420) rectangle ++(400,170);
+  \node[inner sep=0, text=white, align=center, font=\sffamily\bfseries\fpx{38}{48}] at (580,505) {fact\_sales\\{\fpx{26}{32}pozycja paragonu}};
+  \fill[navy] (1300,420) rectangle ++(420,170);
+  \node[inner sep=0, text=white, align=center, font=\sffamily\bfseries\fpx{38}{48}] at (1510,505) {fact\_stock\_daily\\{\fpx{26}{32}surowiec, lokal, dzień}};
+  \foreach \t/\x/\y/\ex/\ey in {klient/95/250/420/420, promocja/330/250/480/420, pogoda/565/250/640/420, godzina/800/250/740/420,
+      pracownik/95/400/380/450, płatność/95/490/380/510, kanał/95/580/380/570}{%
+    \draw[cien, line width=3\px] (\x+105,\y+34) -- (\ex,\ey);
+    \wbutton{\x}{\y}{210}{68}\node[inner sep=0, text=ink, font=\sffamily\bfseries\fpx{28}{30}] at (\x+105,\y+34) {\t};}
+  \foreach \t/\y in {data/400, lokalizacja/540}{%
+    \draw[amber, line width=6\px] (780,505) -- (930,\y+36); \draw[amber, line width=6\px] (1160,\y+36) -- (1300,505);
+    \fill[ink] (920,\y) rectangle ++(250,72); \fill[amber] (923,\y+3) rectangle ++(244,66);
+    \node[inner sep=0, text=ink, font=\sffamily\bfseries\fpx{30}{32}] at (1045,\y+36) {\t};}
+  \draw[cien, line width=3\px] (580,590) -- (580,664); \draw[cien, line width=3\px] (1510,590) -- (1510,664);
+  \draw[navy, line width=4\px, dash pattern=on 10\px off 8\px] (690,698) -- (1400,698);
+  \wbutton{470}{664}{220}{68}\node[inner sep=0, text=ink, font=\sffamily\bfseries\fpx{28}{30}] at (580,698) {produkt};
+  \wbutton{1400}{664}{220}{68}\node[inner sep=0, text=ink, font=\sffamily\bfseries\fpx{28}{30}] at (1510,698) {surowiec};
+  \wbutton{925}{664}{240}{68}\node[inner sep=0, text=navy, font=\sffamily\bfseries\fpx{28}{30}] at (1045,698) {receptury};
+  \child{95}{766}{1730}{150}{DLACZEGO DWA FAKTY?}
+  \sunken{101}{818}{1718}{92}
+  \node[txt, font=\sffamily\fpx{32}{40}] at (130,843) {Sprzedaż i~magazyn mają inne ziarno, a~wspólne wymiary pozwalają je porównać.};
+  \taskbar{5}
+\end{tikzpicture}\end{frame}
+
+% 06 ETL i SCD2 (KATERYNA)
+\begin{frame}[plain]\begin{tikzpicture}[w95]
+  \window{44}{36}{1832}{936}{ETL i historia zmian}
+  \node[head] at (95,122) {Stara cena zostaje w~historii};
+  \foreach \t/\o [count=\n from 0] in {CSV/{18 plików}, Reguły/{poprawa i~odrzucenie}, staging/{czyste dane}, dw/{wymiary i~fakty}}{%
+    \pgfmathtruncatemacro\xx{95+\n*445}
+    \child{\xx}{232}{395}{180}{\t}
+    \sunken{\xx+6}{284}{383}{122}
+    \node[inner sep=0, align=center, text=ink, text width=360\px, font=\sffamily\fpx{30}{38}] at (\xx+197,346) {\o};
+    \ifnum\n<3 \draw[strz] (\xx+399,322) -- (\xx+441,322); \fi}
+  \child{95}{450}{1730}{300}{DIM\_PRODUCT: CAPPUCCINO MA DWIE WERSJE}
+  \sunken{101}{502}{1718}{242}
+  \node[inner sep=0, anchor=north west, text=ink, font=\sffamily\fpx{34}{44}] at (131,522) {%
+    \renewcommand\arraystretch{1.5}\begin{tabular}{@{}l@{\hspace{70\px}}l@{\hspace{70\px}}l@{\hspace{70\px}}l@{\hspace{70\px}}l@{}}
+    \bfseries klucz&\bfseries cena&\bfseries ważna od&\bfseries ważna do&\bfseries bieżąca\\
+    \nScdKluczStary&\nScdCenaStara&\nScdOdStara&\nScdDoStara&nie\\
+    \nScdKluczNowy&\nScdCenaNowa&\nScdOdNowa&bez końca&tak\\\end{tabular}};
+  \child{95}{780}{1730}{140}{SCD TYPU 2}
+  \sunken{101}{832}{1718}{82}
+  \node[txt, font=\sffamily\fpx{32}{40}] at (130,852) {Zmiana tworzy nowy wiersz. Paragon ma cenę z~dnia zakupu.};
+  \taskbar{6}
+\end{tikzpicture}\end{frame}
+
+% 07 OLAP (YELYZAVETA)
+\begin{frame}[plain]\begin{tikzpicture}[w95]
+  \leftpanel{Zapytania OLAP}{Każdy typ lokalu ma inny rytm}
+    {Dworzec: dwa szczyty, o~7 i~o~16}
+    {Kampus: najwięcej między 9 a~12}
+    {Galeria: popołudnie, a~w~sobotę średnio \nGaleriaSobota}
+    {Galeria ma rano mało klientów, więc poranny zestaw tam nie pasuje.}
+    {12 zapytań: slice, dice, rollup, drill-down, cube, drill-across}
+  \figwindowS{GODZINY.PNG}{rysunki/hours_by_type.pdf}{width=905\px}{Udział godziny w~utargu typu lokalu, \%}
+  \taskbar{7}
+\end{tikzpicture}\end{frame}
+
+% 08 Reguły (KATERYNA)
+\begin{frame}[plain]\begin{tikzpicture}[w95]
+  \leftpanel{Reguły asocjacyjne}{Rano śniadanie, po południu ciasto}
+    {\nRegulyRano{} reguł rano, \nRegulyPopoludnie{} po południu}
+    {Cappuccino i~croissant rano: lift \nRegulaRanoLift, czyli \nRegulaRanoLift{} raza częściej niż przeciętnie}
+    {Najczęstsza para nie jest najlepszym zestawem}
+    {Rabat kosztuje, bo dostają go też ci, którzy i~tak kupują oba produkty.}
+    {Próg support \nProgSupport. Apriori i~FP-Growth dały ten sam wynik}
+  \figwindowS{ZESTAWY.PNG}{rysunki/set_breakeven.pdf}{width=905\px}{Ilu klientów z~samą kawą musi dobrać dodatek, \%}
+  \taskbar{8}
+\end{tikzpicture}\end{frame}
+
+% 09 Prognoza (KATERYNA)
+\begin{frame}[plain]\begin{tikzpicture}[w95]
+  \leftpanel{Prognoza utargu}{Średni błąd: \nMaeTest{} na dzień i~lokal}
+    {Najlepszy model: las losowy}
+    {Średnia z~4 tygodni myli się o~\nMaeTestSrednia}
+    {Test: październik, listopad, grudzień 2025}
+    {Model uczył się na danych do września, a~sprawdzono go na późniejszych.}
+    {Błąd procentowy \nMapeTest, najgorzej na kampusie: \nMapeKampus}
+  \figwindowS{PROGNOZA.PNG}{rysunki/forecast_vs_actual.pdf}{width=905\px}{Utarg całej sieci w~okresie testowym}
+  \taskbar{9}
+\end{tikzpicture}\end{frame}
+
+% 10 Dwa procesy razem (KATERYNA)
+\begin{frame}[plain]\begin{tikzpicture}[w95]
+  \leftpanel{Sprzedaż i~magazyn}{Prognoza i~większy zapas}
+    {Promocja: braki z~\nPromoBrakiPrzed{} do \nPromoBrakiW{} dni, straty nie rosną}
+    {Prognoza przy tym samym zapasie: straty \nStratyZmiana, braki +\nBrakiZmiana}
+    {Zestawy: start na dworcu, zysk tylko \nScenariuszRazem{} miesięcznie}
+    {Przy podobnych stratach prognoza daje mniej braków.}
+    {Wynik z~jednego kwartału, trzeba go potwierdzić na nowych danych}
+  \figwindowS{ZAPASY.PNG}{rysunki/order_tradeoff.pdf}{width=905\px}{Im niżej i~bardziej w~lewo, tym lepiej}
+  \taskbar{10}
+\end{tikzpicture}\end{frame}
+
+% 11 Power BI (YELYZAVETA)
+\begin{frame}[plain]\begin{tikzpicture}[w95]
+  \window{44}{36}{1832}{936}{Raport Power BI}
+  \child{84}{116}{1180}{816}{KIEDY I GDZIE}
+  \sunken{90}{168}{1168}{758}
+  \obrazalbo{104}{218}{1140}{641}{../../powerbi/podglad/2_kiedy_i_gdzie.png}{strona 2}
+  \child{1296}{116}{540}{392}{MAGAZYN I PROMOCJE}
+  \sunken{1302}{168}{528}{334}
+  \obrazalbo{1311}{190}{510}{287}{../../powerbi/podglad/4_magazyn_i_promocje.png}{strona 4}
+  \child{1296}{540}{540}{392}{REGUŁY I PROGNOZA}
+  \sunken{1302}{592}{528}{334}
+  \obrazalbo{1311}{614}{510}{287}{../../powerbi/podglad/5_reguly_i_prognoza.png}{strona 5}
+  \taskbar{11}
+\end{tikzpicture}\end{frame}
+
+% 12 Koniec (KATERYNA i YELYZAVETA)
+\begin{frame}[plain]\begin{tikzpicture}[w95]
+  \window{44}{36}{1832}{936}{Koniec}
+  \node[head, font=\vtfamily\fpx{140}{124}] (D) at (84,128) {Dziękujemy\\za uwagę!};
+  \node[head, font=\vtfamily\fpx{96}{96}] (Q) at (84,412) {Pytania?};
+  \fill[navy] ($(Q.north east)+(14,18)$) rectangle ++(34,62);
+  \child{84}{600}{960}{310}{CO WARTO ZAPAMIĘTAĆ}
+  \sunken{90}{652}{948}{252}
+  \punkt{120}{672}{860}{Zestaw na dworcu 7-9, zysk na razie mały}
+  \punkt{120}{746}{860}{Prognoza lepsza od średniej o~\nPoprawaMae}
+  \punkt{120}{820}{860}{Przy promocji potrzebny jest większy zapas}
+  \child{1130}{128}{702}{782}{REPOZYTORIUM}
+  \sunken{1136}{180}{690}{724}
+  \node[anchor=north, inner sep=0] at (1481,216) {\qr{540}{https://github.com/kkkaxia/hurtownia-kawiarni}};
+  \node[inner sep=0, text=ink, align=center, font=\sffamily\bfseries\fpx{32}{42}] at (1481,832) {github.com/kkkaxia/\\hurtownia-kawiarni};
+  \taskbar{12}
+\end{tikzpicture}\end{frame}
+\end{document}

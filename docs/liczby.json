@@ -1,0 +1,632 @@
+{
+  "Paragony": {
+    "wartosc": 301988.0,
+    "zapis": "301 988",
+    "zapytanie": "SELECT count(DISTINCT receipt_id) FROM dw.fact_sales"
+  },
+  "Pozycje": {
+    "wartosc": 653483.0,
+    "zapis": "653 483",
+    "zapytanie": "SELECT count(*) FROM dw.fact_sales"
+  },
+  "PozycjeNaParagon": {
+    "wartosc": 2.16393697762825,
+    "zapis": "2,16",
+    "zapytanie": "SELECT count(*)::numeric / count(DISTINCT receipt_id) FROM dw.fact_sales"
+  },
+  "WierszeMagazynu": {
+    "wartosc": 216376.0,
+    "zapis": "216 376",
+    "zapytanie": "SELECT count(*) FROM dw.fact_stock_daily"
+  },
+  "Lokale": {
+    "wartosc": 8.0,
+    "zapis": "8",
+    "zapytanie": "SELECT count(*) FROM dw.dim_location WHERE location_key > 0"
+  },
+  "Miasta": {
+    "wartosc": 4.0,
+    "zapis": "4",
+    "zapytanie": "SELECT count(DISTINCT city) FROM dw.dim_location WHERE location_key > 0"
+  },
+  "Produkty": {
+    "wartosc": 50.0,
+    "zapis": "50",
+    "zapytanie": "SELECT count(DISTINCT product_id) FROM dw.dim_product WHERE product_key > 0"
+  },
+  "WersjeProduktow": {
+    "wartosc": 89.0,
+    "zapis": "89",
+    "zapytanie": "SELECT count(*) FROM dw.dim_product WHERE product_key > 0"
+  },
+  "Surowce": {
+    "wartosc": 37.0,
+    "zapis": "37",
+    "zapytanie": "SELECT count(*) FROM dw.dim_ingredient WHERE ingredient_key > 0"
+  },
+  "SurowceSzybkoPsujace": {
+    "wartosc": 15.0,
+    "zapis": "15",
+    "zapytanie": "SELECT count(*) FROM dw.dim_ingredient WHERE ingredient_key > 0 AND is_perishable"
+  },
+  "Czlonkowie": {
+    "wartosc": 2500.0,
+    "zapis": "2 500",
+    "zapytanie": "SELECT count(DISTINCT customer_id) FROM dw.dim_customer WHERE customer_key > 0"
+  },
+  "WersjeKlientow": {
+    "wartosc": 8916.0,
+    "zapis": "8 916",
+    "zapytanie": "SELECT count(*) FROM dw.dim_customer WHERE customer_key > 0"
+  },
+  "DniPogody": {
+    "wartosc": 731.0,
+    "zapis": "731",
+    "zapytanie": "SELECT count(DISTINCT full_date) FROM dw.dim_weather WHERE weather_key > 0"
+  },
+  "WierszePogody": {
+    "wartosc": 2924.0,
+    "zapis": "2 924",
+    "zapytanie": "SELECT count(*) FROM dw.dim_weather WHERE weather_key > 0"
+  },
+  "Utarg": {
+    "wartosc": 10469540.33,
+    "zapis": "10 469 540 zł",
+    "zapytanie": "SELECT sum(net_amount) FROM dw.fact_sales"
+  },
+  "UtargMln": {
+    "wartosc": 10.46954033,
+    "zapis": "10,47 mln",
+    "zapytanie": "SELECT sum(net_amount) / 1000000 FROM dw.fact_sales"
+  },
+  "Marza": {
+    "wartosc": 8151391.12,
+    "zapis": "8 151 391 zł",
+    "zapytanie": "SELECT sum(margin_amount) FROM dw.fact_sales"
+  },
+  "MarzaMln": {
+    "wartosc": 8.15139112,
+    "zapis": "8,15 mln",
+    "zapytanie": "SELECT sum(margin_amount) / 1000000 FROM dw.fact_sales"
+  },
+  "MarzaProc": {
+    "wartosc": 77.85815673915074,
+    "zapis": "77,9%",
+    "zapytanie": "SELECT 100 * sum(margin_amount) / sum(net_amount) FROM dw.fact_sales"
+  },
+  "SredniParagon": {
+    "wartosc": 34.66872965150933,
+    "zapis": "34,67 zł",
+    "zapytanie": "SELECT sum(net_amount) / count(DISTINCT receipt_id) FROM dw.fact_sales"
+  },
+  "SredniUtargDnia": {
+    "wartosc": 1809.460824403733,
+    "zapis": "1 809 zł",
+    "zapytanie": "SELECT avg(revenue) FROM (SELECT date_key, location_key, sum(net_amount) AS revenue FROM dw.fact_sales GROUP BY 1, 2) x"
+  },
+  "WzrostUtargu": {
+    "wartosc": 11.76605171892226,
+    "zapis": "11,8%",
+    "zapytanie": "SELECT 100 * (sum(net_amount) FILTER (WHERE d.year = 2025) / sum(net_amount) FILTER (WHERE d.year = 2024) - 1) FROM dw.fact_sales JOIN dw.dim_date d USING (date_key)"
+  },
+  "UdzialCzlonkow": {
+    "wartosc": 39.901585493463315,
+    "zapis": "39,9%",
+    "zapytanie": "SELECT 100.0 * count(DISTINCT receipt_id) FILTER (WHERE customer_key > 0) / count(DISTINCT receipt_id) FROM dw.fact_sales"
+  },
+  "StratyProc": {
+    "wartosc": 9.511385742896513,
+    "zapis": "9,5%",
+    "zapytanie": "SELECT 100 * sum(waste_value) / sum(delivery_value) FROM dw.fact_stock_daily JOIN dw.dim_ingredient USING (ingredient_key) WHERE is_perishable"
+  },
+  "BrakiProc": {
+    "wartosc": 2.8140828927422636,
+    "zapis": "2,8%",
+    "zapytanie": "SELECT 100 * avg(stockout_flag) FROM dw.fact_stock_daily"
+  },
+  "BledyRazem": {
+    "wartosc": 5596.0,
+    "zapis": "5 596",
+    "zapytanie": "SELECT sum(rows_before) FROM staging.etl_quality_report"
+  },
+  "BledyPoprawione": {
+    "wartosc": 2792.0,
+    "zapis": "2 792",
+    "zapytanie": "SELECT sum(rows_fixed) FROM staging.etl_quality_report"
+  },
+  "BledyOdrzucone": {
+    "wartosc": 2804.0,
+    "zapis": "2 804",
+    "zapytanie": "SELECT sum(rows_rejected) FROM staging.etl_quality_report"
+  },
+  "BledyPo": {
+    "wartosc": 0.0,
+    "zapis": "0",
+    "zapytanie": "SELECT sum(rows_after) FROM staging.etl_quality_report"
+  },
+  "RegulyJakosci": {
+    "wartosc": 15.0,
+    "zapis": "15",
+    "zapytanie": "SELECT count(DISTINCT rule_code) FROM staging.etl_quality_report"
+  },
+  "KoszykiRano": {
+    "wartosc": 88743.0,
+    "zapis": "88 743",
+    "zapytanie": "SELECT numeric_value FROM dw.dm_analysis_notes WHERE note_name = 'baskets_morning'"
+  },
+  "KoszykiPopoludnie": {
+    "wartosc": 101321.0,
+    "zapis": "101 321",
+    "zapytanie": "SELECT numeric_value FROM dw.dm_analysis_notes WHERE note_name = 'baskets_afternoon'"
+  },
+  "ProgSupport": {
+    "wartosc": 0.5,
+    "zapis": "0,5%",
+    "zapytanie": "SELECT numeric_value * 100 FROM dw.dm_analysis_notes WHERE note_name = 'min_support'"
+  },
+  "ZbioryRano": {
+    "wartosc": 117.0,
+    "zapis": "117",
+    "zapytanie": "SELECT numeric_value FROM dw.dm_analysis_notes WHERE note_name = 'itemsets_morning'"
+  },
+  "ZbioryPopoludnie": {
+    "wartosc": 152.0,
+    "zapis": "152",
+    "zapytanie": "SELECT numeric_value FROM dw.dm_analysis_notes WHERE note_name = 'itemsets_afternoon'"
+  },
+  "RegulyRazem": {
+    "wartosc": 206.0,
+    "zapis": "206",
+    "zapytanie": "SELECT count(*) FROM dw.dm_association_rules"
+  },
+  "RegulyRano": {
+    "wartosc": 69.0,
+    "zapis": "69",
+    "zapytanie": "SELECT count(*) FROM dw.dm_association_rules WHERE part_of_day = 'rano'"
+  },
+  "RegulyPopoludnie": {
+    "wartosc": 137.0,
+    "zapis": "137",
+    "zapytanie": "SELECT count(*) FROM dw.dm_association_rules WHERE part_of_day = 'popołudnie'"
+  },
+  "RegulyStabilne": {
+    "wartosc": 206.0,
+    "zapis": "206",
+    "zapytanie": "SELECT count(*) FROM dw.dm_association_rules WHERE is_stable"
+  },
+  "RegulaRanoSupport": {
+    "wartosc": 2.89,
+    "zapis": "2,89%",
+    "zapytanie": "SELECT 100 * support FROM dw.dm_association_rules WHERE part_of_day = 'rano' AND antecedent = 'Cappuccino' AND consequent = 'Croissant maślany'"
+  },
+  "RegulaRanoConfidence": {
+    "wartosc": 15.774,
+    "zapis": "15,8%",
+    "zapytanie": "SELECT 100 * confidence FROM dw.dm_association_rules WHERE part_of_day = 'rano' AND antecedent = 'Cappuccino' AND consequent = 'Croissant maślany'"
+  },
+  "RegulaRanoLift": {
+    "wartosc": 1.3019,
+    "zapis": "1,30",
+    "zapytanie": "SELECT lift FROM dw.dm_association_rules WHERE part_of_day = 'rano' AND antecedent = 'Cappuccino' AND consequent = 'Croissant maślany'"
+  },
+  "RegulaRanoParagony": {
+    "wartosc": 2565.0,
+    "zapis": "2 565",
+    "zapytanie": "SELECT receipt_count FROM dw.dm_association_rules WHERE part_of_day = 'rano' AND antecedent = 'Cappuccino' AND consequent = 'Croissant maślany'"
+  },
+  "RegulaPopoludnieSupport": {
+    "wartosc": 0.919,
+    "zapis": "0,92%",
+    "zapytanie": "SELECT 100 * support FROM dw.dm_association_rules WHERE part_of_day = 'popołudnie' AND antecedent = 'Gorąca czekolada' AND consequent = 'Sernik'"
+  },
+  "RegulaPopoludnieConfidence": {
+    "wartosc": 26.753,
+    "zapis": "26,8%",
+    "zapytanie": "SELECT 100 * confidence FROM dw.dm_association_rules WHERE part_of_day = 'popołudnie' AND antecedent = 'Gorąca czekolada' AND consequent = 'Sernik'"
+  },
+  "RegulaPopoludnieLift": {
+    "wartosc": 2.488,
+    "zapis": "2,49",
+    "zapytanie": "SELECT lift FROM dw.dm_association_rules WHERE part_of_day = 'popołudnie' AND antecedent = 'Gorąca czekolada' AND consequent = 'Sernik'"
+  },
+  "RegulaPopoludnieParagony": {
+    "wartosc": 931.0,
+    "zapis": "931",
+    "zapytanie": "SELECT receipt_count FROM dw.dm_association_rules WHERE part_of_day = 'popołudnie' AND antecedent = 'Gorąca czekolada' AND consequent = 'Sernik'"
+  },
+  "Zestawy": {
+    "wartosc": 6.0,
+    "zapis": "6",
+    "zapytanie": "SELECT count(*) FROM dw.dm_promo_sets"
+  },
+  "KonwersjaMinRano": {
+    "wartosc": 2.925,
+    "zapis": "2,9%",
+    "zapytanie": "SELECT 100 * min(conversion_needed) FROM dw.dm_promo_sets WHERE part_of_day = 'rano'"
+  },
+  "KonwersjaMaxRano": {
+    "wartosc": 3.389,
+    "zapis": "3,4%",
+    "zapytanie": "SELECT 100 * max(conversion_needed) FROM dw.dm_promo_sets WHERE part_of_day = 'rano'"
+  },
+  "KonwersjaMinPopoludnie": {
+    "wartosc": 6.848,
+    "zapis": "6,8%",
+    "zapytanie": "SELECT 100 * min(conversion_needed) FROM dw.dm_promo_sets WHERE part_of_day = 'popołudnie'"
+  },
+  "KonwersjaMaxPopoludnie": {
+    "wartosc": 13.908,
+    "zapis": "13,9%",
+    "zapytanie": "SELECT 100 * max(conversion_needed) FROM dw.dm_promo_sets WHERE part_of_day = 'popołudnie'"
+  },
+  "KonwersjaNajczestszej": {
+    "wartosc": 38.06251459452251,
+    "zapis": "38,1%",
+    "zapytanie": "SELECT numeric_value * 100 FROM dw.dm_analysis_notes WHERE note_name = 'popular_pair_conversion'"
+  },
+  "WierszeUczace": {
+    "wartosc": 4834.0,
+    "zapis": "4 834",
+    "zapytanie": "SELECT numeric_value FROM dw.dm_analysis_notes WHERE note_name = 'train_rows'"
+  },
+  "WierszeTestowe": {
+    "wartosc": 728.0,
+    "zapis": "728",
+    "zapytanie": "SELECT numeric_value FROM dw.dm_analysis_notes WHERE note_name = 'test_rows'"
+  },
+  "MaeWalidacja": {
+    "wartosc": 305.22,
+    "zapis": "305 zł",
+    "zapytanie": "SELECT mae FROM dw.dm_model_metrics WHERE dataset = 'walidacja' AND store_type = 'wszystkie' AND is_selected"
+  },
+  "MaeWalidacjaLiniowa": {
+    "wartosc": 343.85,
+    "zapis": "344 zł",
+    "zapytanie": "SELECT mae FROM dw.dm_model_metrics WHERE dataset = 'walidacja' AND store_type = 'wszystkie' AND model_name = 'Regresja liniowa'"
+  },
+  "MaeWalidacjaSrednia": {
+    "wartosc": 346.02,
+    "zapis": "346 zł",
+    "zapytanie": "SELECT mae FROM dw.dm_model_metrics WHERE dataset = 'walidacja' AND store_type = 'wszystkie' AND model_name = 'Średnia z 4 tygodni'"
+  },
+  "MaeWalidacjaTydzien": {
+    "wartosc": 418.17,
+    "zapis": "418 zł",
+    "zapytanie": "SELECT mae FROM dw.dm_model_metrics WHERE dataset = 'walidacja' AND store_type = 'wszystkie' AND model_name = 'Ten sam dzień tydzień wcześniej'"
+  },
+  "MaeTest": {
+    "wartosc": 338.24,
+    "zapis": "338 zł",
+    "zapytanie": "SELECT mae FROM dw.dm_model_metrics WHERE dataset = 'test' AND store_type = 'wszystkie' AND is_selected"
+  },
+  "MaeTestLiniowa": {
+    "wartosc": 357.09,
+    "zapis": "357 zł",
+    "zapytanie": "SELECT mae FROM dw.dm_model_metrics WHERE dataset = 'test' AND store_type = 'wszystkie' AND model_name = 'Regresja liniowa'"
+  },
+  "MaeTestSrednia": {
+    "wartosc": 402.36,
+    "zapis": "402 zł",
+    "zapytanie": "SELECT mae FROM dw.dm_model_metrics WHERE dataset = 'test' AND store_type = 'wszystkie' AND model_name = 'Średnia z 4 tygodni'"
+  },
+  "MaeTestTydzien": {
+    "wartosc": 461.19,
+    "zapis": "461 zł",
+    "zapytanie": "SELECT mae FROM dw.dm_model_metrics WHERE dataset = 'test' AND store_type = 'wszystkie' AND model_name = 'Ten sam dzień tydzień wcześniej'"
+  },
+  "RmseTest": {
+    "wartosc": 431.95,
+    "zapis": "432 zł",
+    "zapytanie": "SELECT rmse FROM dw.dm_model_metrics WHERE dataset = 'test' AND store_type = 'wszystkie' AND is_selected"
+  },
+  "RkwadratTest": {
+    "wartosc": 0.5574,
+    "zapis": "0,56",
+    "zapytanie": "SELECT r2 FROM dw.dm_model_metrics WHERE dataset = 'test' AND store_type = 'wszystkie' AND is_selected"
+  },
+  "MapeTest": {
+    "wartosc": 18.6,
+    "zapis": "18,6%",
+    "zapytanie": "SELECT 100 * mape FROM dw.dm_model_metrics WHERE dataset = 'test' AND store_type = 'wszystkie' AND is_selected"
+  },
+  "MapeCentrum": {
+    "wartosc": 17.9,
+    "zapis": "17,9%",
+    "zapytanie": "SELECT 100 * mape FROM dw.dm_model_metrics WHERE dataset = 'test' AND store_type = 'centrum' AND is_selected"
+  },
+  "MapeKampus": {
+    "wartosc": 25.59,
+    "zapis": "25,6%",
+    "zapytanie": "SELECT 100 * mape FROM dw.dm_model_metrics WHERE dataset = 'test' AND store_type = 'kampus' AND is_selected"
+  },
+  "MapeGaleria": {
+    "wartosc": 17.33,
+    "zapis": "17,3%",
+    "zapytanie": "SELECT 100 * mape FROM dw.dm_model_metrics WHERE dataset = 'test' AND store_type = 'galeria' AND is_selected"
+  },
+  "MapeDworzec": {
+    "wartosc": 13.57,
+    "zapis": "13,6%",
+    "zapytanie": "SELECT 100 * mape FROM dw.dm_model_metrics WHERE dataset = 'test' AND store_type = 'dworzec' AND is_selected"
+  },
+  "PoprawaMae": {
+    "wartosc": 15.93597773138483,
+    "zapis": "15,9%",
+    "zapytanie": "SELECT 100 * (1 - (SELECT mae FROM dw.dm_model_metrics WHERE dataset = 'test' AND store_type = 'wszystkie' AND is_selected) / mae) FROM dw.dm_model_metrics WHERE dataset = 'test' AND store_type = 'wszystkie' AND model_name = 'Średnia z 4 tygodni'"
+  },
+  "MaeBladPogody": {
+    "wartosc": 338.50823360470383,
+    "zapis": "338,5 zł",
+    "zapytanie": "SELECT numeric_value FROM dw.dm_analysis_notes WHERE note_name = 'mae_weather_error'"
+  },
+  "MaeTestDokladnie": {
+    "wartosc": 338.24,
+    "zapis": "338,2 zł",
+    "zapytanie": "SELECT mae FROM dw.dm_model_metrics WHERE dataset = 'test' AND store_type = 'wszystkie' AND is_selected"
+  },
+  "SymulatorZgodnosc": {
+    "wartosc": 99.71920289855073,
+    "zapis": "99,7%",
+    "zapytanie": "SELECT numeric_value * 100 FROM dw.dm_analysis_notes WHERE note_name = 'simulator_match'"
+  },
+  "StratyObecne": {
+    "wartosc": 12217.13,
+    "zapis": "12 217 zł",
+    "zapytanie": "SELECT sum(waste_value) FROM dw.dm_order_simulation WHERE policy = 'obecny sposób'"
+  },
+  "StratyPrognoza": {
+    "wartosc": 11041.98,
+    "zapis": "11 042 zł",
+    "zapytanie": "SELECT sum(waste_value) FROM dw.dm_order_simulation WHERE policy = 'według prognozy'"
+  },
+  "BrakiObecne": {
+    "wartosc": 8788.9,
+    "zapis": "8 789 zł",
+    "zapytanie": "SELECT sum(shortage_value) FROM dw.dm_order_simulation WHERE policy = 'obecny sposób'"
+  },
+  "BrakiPrognoza": {
+    "wartosc": 9288.39,
+    "zapis": "9 288 zł",
+    "zapytanie": "SELECT sum(shortage_value) FROM dw.dm_order_simulation WHERE policy = 'według prognozy'"
+  },
+  "StratyZmiana": {
+    "wartosc": -9.618871207885977,
+    "zapis": "-9,6%",
+    "zapytanie": "SELECT 100 * (sum(waste_value) FILTER (WHERE policy = 'według prognozy') / sum(waste_value) FILTER (WHERE policy = 'obecny sposób') - 1) FROM dw.dm_order_simulation"
+  },
+  "BrakiZmiana": {
+    "wartosc": 5.68319129811467,
+    "zapis": "5,7%",
+    "zapytanie": "SELECT 100 * (sum(shortage_value) FILTER (WHERE policy = 'według prognozy') / sum(shortage_value) FILTER (WHERE policy = 'obecny sposób') - 1) FROM dw.dm_order_simulation"
+  },
+  "StratyObecnyDwanascie": {
+    "wartosc": 6.772,
+    "zapis": "6,8%",
+    "zapytanie": "SELECT 100 * waste_share FROM dw.dm_order_tradeoff WHERE policy = 'obecny sposób' AND margin = 0.12"
+  },
+  "StratyObecnyOsiemnascie": {
+    "wartosc": 7.623,
+    "zapis": "7,6%",
+    "zapytanie": "SELECT 100 * waste_share FROM dw.dm_order_tradeoff WHERE policy = 'obecny sposób' AND margin = 0.18"
+  },
+  "StratyPrognozaDwanascie": {
+    "wartosc": 6.186,
+    "zapis": "6,2%",
+    "zapytanie": "SELECT 100 * waste_share FROM dw.dm_order_tradeoff WHERE policy = 'według prognozy' AND margin = 0.12"
+  },
+  "StratyPrognozaOsiemnascie": {
+    "wartosc": 6.885,
+    "zapis": "6,9%",
+    "zapytanie": "SELECT 100 * waste_share FROM dw.dm_order_tradeoff WHERE policy = 'według prognozy' AND margin = 0.18"
+  },
+  "BrakiObecnyDwanascie": {
+    "wartosc": 5.002,
+    "zapis": "5,0%",
+    "zapytanie": "SELECT 100 * shortage_share FROM dw.dm_order_tradeoff WHERE policy = 'obecny sposób' AND margin = 0.12"
+  },
+  "BrakiObecnyOsiemnascie": {
+    "wartosc": 4.315,
+    "zapis": "4,3%",
+    "zapytanie": "SELECT 100 * shortage_share FROM dw.dm_order_tradeoff WHERE policy = 'obecny sposób' AND margin = 0.18"
+  },
+  "BrakiPrognozaDwanascie": {
+    "wartosc": 5.286,
+    "zapis": "5,3%",
+    "zapytanie": "SELECT 100 * shortage_share FROM dw.dm_order_tradeoff WHERE policy = 'według prognozy' AND margin = 0.12"
+  },
+  "BrakiPrognozaOsiemnascie": {
+    "wartosc": 4.414,
+    "zapis": "4,4%",
+    "zapytanie": "SELECT 100 * shortage_share FROM dw.dm_order_tradeoff WHERE policy = 'według prognozy' AND margin = 0.18"
+  },
+  "ZamowieniaFirmowe": {
+    "wartosc": 7.0,
+    "zapis": "7",
+    "zapytanie": "SELECT count(*) FROM staging.stg_events WHERE event_type = 'zamówienie firmowe'"
+  },
+  "ZamowieniaFirmoweMin": {
+    "wartosc": 30.0,
+    "zapis": "30",
+    "zapytanie": "SELECT min(quantity) FROM staging.stg_events WHERE event_type = 'zamówienie firmowe'"
+  },
+  "ZamowieniaFirmoweMax": {
+    "wartosc": 60.0,
+    "zapis": "60",
+    "zapytanie": "SELECT max(quantity) FROM staging.stg_events WHERE event_type = 'zamówienie firmowe'"
+  },
+  "Zdarzenia": {
+    "wartosc": 26.0,
+    "zapis": "26",
+    "zapytanie": "SELECT count(*) FROM staging.stg_events"
+  },
+  "OdrzuconeWiersze": {
+    "wartosc": 2864.0,
+    "zapis": "2 864",
+    "zapytanie": "SELECT count(*) FROM staging.rejected_records"
+  },
+  "GaleriaSobota": {
+    "wartosc": 2742.8173076923076,
+    "zapis": "2 743 zł",
+    "zapytanie": "SELECT avg(revenue) FROM (SELECT f.date_key, f.location_key, sum(f.net_amount) AS revenue FROM dw.fact_sales f JOIN dw.dim_date d USING (date_key) JOIN dw.dim_location l USING (location_key) WHERE l.store_type = 'galeria' AND d.day_of_week = 6 GROUP BY 1, 2) x"
+  },
+  "GaleriaNiedziela": {
+    "wartosc": 1405.181568627451,
+    "zapis": "1 405 zł",
+    "zapytanie": "SELECT avg(revenue) FROM (SELECT f.date_key, f.location_key, sum(f.net_amount) AS revenue FROM dw.fact_sales f JOIN dw.dim_date d USING (date_key) JOIN dw.dim_location l USING (location_key) WHERE l.store_type = 'galeria' AND d.day_of_week = 7 GROUP BY 1, 2) x"
+  },
+  "KampusSroda": {
+    "wartosc": 2032.156796116505,
+    "zapis": "2 032 zł",
+    "zapytanie": "SELECT avg(revenue) FROM (SELECT f.date_key, f.location_key, sum(f.net_amount) AS revenue FROM dw.fact_sales f JOIN dw.dim_date d USING (date_key) JOIN dw.dim_location l USING (location_key) WHERE l.store_type = 'kampus' AND d.day_of_week = 3 GROUP BY 1, 2) x"
+  },
+  "KampusNiedziela": {
+    "wartosc": 751.7578431372549,
+    "zapis": "752 zł",
+    "zapytanie": "SELECT avg(revenue) FROM (SELECT f.date_key, f.location_key, sum(f.net_amount) AS revenue FROM dw.fact_sales f JOIN dw.dim_date d USING (date_key) JOIN dw.dim_location l USING (location_key) WHERE l.store_type = 'kampus' AND d.day_of_week = 7 GROUP BY 1, 2) x"
+  },
+  "Promocje": {
+    "wartosc": 15.0,
+    "zapis": "15",
+    "zapytanie": "SELECT count(*) FROM dw.dim_promotion WHERE promotion_type = 'rabat na kategorię'"
+  },
+  "NajmniejParagonow": {
+    "wartosc": 454.0,
+    "zapis": "454",
+    "zapytanie": "SELECT min(receipt_count) FROM dw.dm_association_rules"
+  },
+  "NajwyzszyLift": {
+    "wartosc": 4.1616,
+    "zapis": "4,16",
+    "zapytanie": "SELECT max(lift) FROM dw.dm_association_rules"
+  },
+  "Rekomendacje": {
+    "wartosc": 6.0,
+    "zapis": "6",
+    "zapytanie": "SELECT count(*) FROM dw.dm_recommendations"
+  },
+  "RekomendacjeZamowienie": {
+    "wartosc": 3.0,
+    "zapis": "3",
+    "zapytanie": "SELECT count(*) FROM dw.dm_recommendations WHERE order_advice <> 'obecny zapas wystarcza'"
+  },
+  "ScenariuszNajlepszy": {
+    "wartosc": 27.57,
+    "zapis": "27,57 zł",
+    "zapytanie": "SELECT max(scenario_margin_per_month) FROM dw.dm_recommendations"
+  },
+  "ScenariuszRazem": {
+    "wartosc": 135.37,
+    "zapis": "135 zł",
+    "zapytanie": "SELECT sum(scenario_margin_per_month) FROM dw.dm_recommendations"
+  },
+  "ScenariuszUdzial": {
+    "wartosc": 0.03103173489566184,
+    "zapis": "0,03%",
+    "zapytanie": "SELECT 100 * (SELECT sum(scenario_margin_per_month) FROM dw.dm_recommendations) / (sum(net_amount) / 24) FROM dw.fact_sales"
+  },
+  "RegulyPary": {
+    "wartosc": 113.0,
+    "zapis": "113",
+    "zapytanie": "SELECT count(DISTINCT (part_of_day, least(antecedent, consequent), greatest(antecedent, consequent))) FROM dw.dm_association_rules"
+  },
+  "DostawyZmiana": {
+    "wartosc": -1.0623709174437026,
+    "zapis": "-1,1%",
+    "zapytanie": "SELECT 100 * (sum(delivery_value) FILTER (WHERE policy = 'według prognozy') / sum(delivery_value) FILTER (WHERE policy = 'obecny sposób') - 1) FROM dw.dm_order_simulation"
+  },
+  "PrognozaWobecSredniej": {
+    "wartosc": -2.8685772854924916,
+    "zapis": "-2,9%",
+    "zapytanie": "SELECT 100 * (sum(forecast_revenue) / sum(baseline_revenue) - 1) FROM dw.dm_revenue_forecast"
+  },
+  "MaeGaleriaLas": {
+    "wartosc": 394.5,
+    "zapis": "394 zł",
+    "zapytanie": "SELECT mae FROM dw.dm_model_metrics WHERE dataset = 'test' AND store_type = 'galeria' AND is_selected"
+  },
+  "MaeGaleriaLiniowa": {
+    "wartosc": 370.39,
+    "zapis": "370 zł",
+    "zapytanie": "SELECT mae FROM dw.dm_model_metrics WHERE dataset = 'test' AND store_type = 'galeria' AND model_name = 'Regresja liniowa'"
+  },
+  "ScdKluczStary": {
+    "wartosc": 9.0,
+    "zapis": "9",
+    "zapytanie": "SELECT product_key FROM dw.dim_product WHERE product_name = 'Cappuccino' AND NOT is_current"
+  },
+  "ScdCenaStara": {
+    "wartosc": 14.9,
+    "zapis": "14,90 zł",
+    "zapytanie": "SELECT unit_price FROM dw.dim_product WHERE product_name = 'Cappuccino' AND NOT is_current"
+  },
+  "ScdOdStara": {
+    "wartosc": "2024-01-01",
+    "zapis": "2024-01-01",
+    "zapytanie": "SELECT valid_from::text FROM dw.dim_product WHERE product_name = 'Cappuccino' AND NOT is_current"
+  },
+  "ScdDoStara": {
+    "wartosc": "2025-02-28",
+    "zapis": "2025-02-28",
+    "zapytanie": "SELECT valid_to::text FROM dw.dim_product WHERE product_name = 'Cappuccino' AND NOT is_current"
+  },
+  "ScdKluczNowy": {
+    "wartosc": 10.0,
+    "zapis": "10",
+    "zapytanie": "SELECT product_key FROM dw.dim_product WHERE product_name = 'Cappuccino' AND is_current"
+  },
+  "ScdCenaNowa": {
+    "wartosc": 16.2,
+    "zapis": "16,20 zł",
+    "zapytanie": "SELECT unit_price FROM dw.dim_product WHERE product_name = 'Cappuccino' AND is_current"
+  },
+  "ScdOdNowa": {
+    "wartosc": "2025-03-01",
+    "zapis": "2025-03-01",
+    "zapytanie": "SELECT valid_from::text FROM dw.dim_product WHERE product_name = 'Cappuccino' AND is_current"
+  },
+  "ModelZanizenie": {
+    "wartosc": 104.49311813186813,
+    "zapis": "104 zł",
+    "zapytanie": "SELECT avg(actual_revenue - forecast_revenue) FROM dw.dm_revenue_forecast"
+  },
+  "ModelZanizenieGaleria": {
+    "wartosc": 425.055,
+    "zapis": "425 zł",
+    "zapytanie": "SELECT avg(actual_revenue - forecast_revenue) FROM dw.dm_revenue_forecast JOIN dw.dim_location USING (location_key) JOIN dw.dim_date USING (date_key) WHERE store_type = 'galeria' AND month = 12"
+  },
+  "StrataSzarlotka": {
+    "wartosc": 51.744,
+    "zapis": "52 zł",
+    "zapytanie": "SELECT pairs_per_month * (margin_regular - margin_set) - 0.10 * coffee_only_per_month * (margin_set - margin_coffee_only) FROM dw.dm_promo_sets WHERE set_name LIKE '%%Szarlotka'"
+  },
+  "PromoZuzycie": {
+    "wartosc": 20.9,
+    "zapis": "20,9%",
+    "zapytanie": "sql/olap/10_promocje_i_magazyn.sql"
+  },
+  "PromoBrakiPrzed": {
+    "wartosc": 2.4,
+    "zapis": "2,4%",
+    "zapytanie": "sql/olap/10_promocje_i_magazyn.sql"
+  },
+  "PromoBrakiW": {
+    "wartosc": 5.5,
+    "zapis": "5,5%",
+    "zapytanie": "sql/olap/10_promocje_i_magazyn.sql"
+  },
+  "PromoStratyPrzed": {
+    "wartosc": 4.2,
+    "zapis": "4,2%",
+    "zapytanie": "sql/olap/10_promocje_i_magazyn.sql"
+  },
+  "PromoStratyW": {
+    "wartosc": 2.8,
+    "zapis": "2,8%",
+    "zapytanie": "sql/olap/10_promocje_i_magazyn.sql"
+  },
+  "Kontrole": {
+    "wartosc": 16,
+    "zapis": "16",
+    "zapytanie": "sql/04_dw_checks.sql"
+  }
+}

@@ -1,0 +1,108 @@
+store_name,part_of_day,product_name,revenue,margin,revenue_rank,margin_rank,only_on_one_list
+Kawiarnia Gdańsk Śródmieście,rano,Cappuccino,24293.0,20503.0,1,1,False
+Kawiarnia Gdańsk Śródmieście,rano,Latte,22451.0,18563.0,2,2,False
+Kawiarnia Gdańsk Śródmieście,rano,Flat white,16631.0,14148.0,3,3,False
+Kawiarnia Gdańsk Śródmieście,południe,Sałatka z kurczakiem,24057.0,17780.0,1,3,False
+Kawiarnia Gdańsk Śródmieście,południe,Cappuccino,23794.0,20075.0,2,1,False
+Kawiarnia Gdańsk Śródmieście,południe,Latte,22978.0,19002.0,3,2,False
+Kawiarnia Gdańsk Śródmieście,popołudnie,Latte,42827.0,35415.0,1,1,False
+Kawiarnia Gdańsk Śródmieście,popołudnie,Cappuccino,40135.0,33870.0,2,2,False
+Kawiarnia Gdańsk Śródmieście,popołudnie,Sernik,28169.0,18723.0,3,4,True
+Kawiarnia Gdańsk Śródmieście,popołudnie,Flat white,27223.0,23163.0,4,3,True
+Kawiarnia Gdańsk Śródmieście,wieczór,Latte,18334.0,15163.0,1,2,False
+Kawiarnia Gdańsk Śródmieście,wieczór,Cappuccino,18027.0,15208.0,2,1,False
+Kawiarnia Gdańsk Śródmieście,wieczór,Sernik,13559.0,9028.0,3,4,True
+Kawiarnia Gdańsk Śródmieście,wieczór,Flat white,11466.0,9758.0,4,3,True
+Kawiarnia Gdańsk Wrzeszcz,rano,Cappuccino,11144.0,9399.0,1,1,False
+Kawiarnia Gdańsk Wrzeszcz,rano,Latte,10133.0,8377.0,2,2,False
+Kawiarnia Gdańsk Wrzeszcz,rano,Flat white,6765.0,5752.0,3,3,False
+Kawiarnia Gdańsk Wrzeszcz,południe,Sałatka z kurczakiem,24781.0,18317.0,1,3,False
+Kawiarnia Gdańsk Wrzeszcz,południe,Latte,22550.0,18642.0,2,2,False
+Kawiarnia Gdańsk Wrzeszcz,południe,Cappuccino,22313.0,18820.0,3,1,False
+Kawiarnia Gdańsk Wrzeszcz,popołudnie,Latte,47204.0,39029.0,1,1,False
+Kawiarnia Gdańsk Wrzeszcz,popołudnie,Cappuccino,45338.0,38247.0,2,2,False
+Kawiarnia Gdańsk Wrzeszcz,popołudnie,Sernik,33857.0,22506.0,3,4,True
+Kawiarnia Gdańsk Wrzeszcz,popołudnie,Flat white,30101.0,25603.0,4,3,True
+Kawiarnia Gdańsk Wrzeszcz,wieczór,Latte,23114.0,19111.0,1,2,False
+Kawiarnia Gdańsk Wrzeszcz,wieczór,Cappuccino,23062.0,19453.0,2,1,False
+Kawiarnia Gdańsk Wrzeszcz,wieczór,Sernik,18693.0,12427.0,3,3,False
+Kawiarnia Kraków Krowodrza,rano,Latte,40113.0,33051.0,1,2,False
+Kawiarnia Kraków Krowodrza,rano,Cappuccino,39822.0,33481.0,2,1,False
+Kawiarnia Kraków Krowodrza,rano,Flat white,29339.0,24869.0,3,3,False
+Kawiarnia Kraków Krowodrza,południe,Sałatka z kurczakiem,27342.0,20179.0,1,1,False
+Kawiarnia Kraków Krowodrza,południe,Latte,21215.0,17479.0,2,2,False
+Kawiarnia Kraków Krowodrza,południe,Wrap z kurczakiem,20763.0,15414.0,3,4,True
+Kawiarnia Kraków Krowodrza,południe,Cappuccino,20165.0,16966.0,4,3,True
+Kawiarnia Kraków Krowodrza,popołudnie,Latte,22661.0,18671.0,1,1,False
+Kawiarnia Kraków Krowodrza,popołudnie,Cappuccino,18916.0,15914.0,2,2,False
+Kawiarnia Kraków Krowodrza,popołudnie,Flat white,16863.0,14302.0,3,3,False
+Kawiarnia Kraków Krowodrza,wieczór,Latte,5933.0,4892.0,1,1,False
+Kawiarnia Kraków Krowodrza,wieczór,Cappuccino,4470.0,3761.0,2,2,False
+Kawiarnia Kraków Krowodrza,wieczór,Flat white,4026.0,3413.0,3,3,False
+Kawiarnia Kraków Stare Miasto,rano,Cappuccino,48512.0,40946.0,1,1,False
+Kawiarnia Kraków Stare Miasto,rano,Latte,36972.0,30566.0,2,2,False
+Kawiarnia Kraków Stare Miasto,rano,Flat white,30541.0,25972.0,3,3,False
+Kawiarnia Kraków Stare Miasto,południe,Sałatka z kurczakiem,16579.0,12257.0,1,1,False
+Kawiarnia Kraków Stare Miasto,południe,Cappuccino,13327.0,11244.0,2,2,False
+Kawiarnia Kraków Stare Miasto,południe,Wrap z kurczakiem,12011.0,8926.0,3,4,True
+Kawiarnia Kraków Stare Miasto,południe,Latte,11173.0,9232.0,4,3,True
+Kawiarnia Kraków Stare Miasto,popołudnie,Cappuccino,35823.0,30218.0,1,1,False
+Kawiarnia Kraków Stare Miasto,popołudnie,Latte,33083.0,27358.0,2,2,False
+Kawiarnia Kraków Stare Miasto,popołudnie,Flat white,22613.0,19229.0,3,3,False
+Kawiarnia Kraków Stare Miasto,wieczór,Cappuccino,15394.0,12984.0,1,1,False
+Kawiarnia Kraków Stare Miasto,wieczór,Latte,13554.0,11200.0,2,2,False
+Kawiarnia Kraków Stare Miasto,wieczór,Sernik,9896.0,6548.0,3,4,True
+Kawiarnia Kraków Stare Miasto,wieczór,Flat white,9255.0,7874.0,4,3,True
+Kawiarnia Lublin Śródmieście,rano,Cappuccino,28822.0,24309.0,1,1,False
+Kawiarnia Lublin Śródmieście,rano,Latte,27074.0,22385.0,2,2,False
+Kawiarnia Lublin Śródmieście,rano,Flat white,18582.0,15805.0,3,3,False
+Kawiarnia Lublin Śródmieście,południe,Sałatka z kurczakiem,25012.0,18486.0,1,3,False
+Kawiarnia Lublin Śródmieście,południe,Latte,24027.0,19863.0,2,2,False
+Kawiarnia Lublin Śródmieście,południe,Cappuccino,23821.0,20100.0,3,1,False
+Kawiarnia Lublin Śródmieście,popołudnie,Latte,42988.0,35540.0,1,1,False
+Kawiarnia Lublin Śródmieście,popołudnie,Cappuccino,40463.0,34130.0,2,2,False
+Kawiarnia Lublin Śródmieście,popołudnie,Sernik,32339.0,21505.0,3,4,True
+Kawiarnia Lublin Śródmieście,popołudnie,Flat white,27031.0,22991.0,4,3,True
+Kawiarnia Lublin Śródmieście,wieczór,Cappuccino,18902.0,15943.0,1,1,False
+Kawiarnia Lublin Śródmieście,wieczór,Latte,18374.0,15193.0,2,2,False
+Kawiarnia Lublin Śródmieście,wieczór,Sernik,14833.0,9869.0,3,3,False
+Kawiarnia Lublin Wieniawa,rano,Cappuccino,40575.0,34113.0,1,1,False
+Kawiarnia Lublin Wieniawa,rano,Latte,38769.0,31935.0,2,2,False
+Kawiarnia Lublin Wieniawa,rano,Flat white,28410.0,24091.0,3,3,False
+Kawiarnia Lublin Wieniawa,południe,Sałatka z kurczakiem,26187.0,19335.0,1,1,False
+Kawiarnia Lublin Wieniawa,południe,Latte,20349.0,16767.0,2,2,False
+Kawiarnia Lublin Wieniawa,południe,Woda mineralna,18828.0,14286.0,3,4,True
+Kawiarnia Lublin Wieniawa,południe,Cappuccino,18272.0,15372.0,4,3,True
+Kawiarnia Lublin Wieniawa,popołudnie,Latte,21547.0,17760.0,1,1,False
+Kawiarnia Lublin Wieniawa,popołudnie,Cappuccino,17825.0,14988.0,2,2,False
+Kawiarnia Lublin Wieniawa,popołudnie,Flat white,15284.0,12966.0,3,3,False
+Kawiarnia Lublin Wieniawa,wieczór,Latte,5914.0,4873.0,1,1,False
+Kawiarnia Lublin Wieniawa,wieczór,Cappuccino,4743.0,3991.0,2,2,False
+Kawiarnia Lublin Wieniawa,wieczór,Sernik,3494.0,2317.0,3,4,True
+Kawiarnia Lublin Wieniawa,wieczór,Flat white,3134.0,2659.0,4,3,True
+Kawiarnia Warszawa Mokotów,rano,Cappuccino,11731.0,9891.0,1,1,False
+Kawiarnia Warszawa Mokotów,rano,Latte,9797.0,8095.0,2,2,False
+Kawiarnia Warszawa Mokotów,rano,Flat white,7883.0,6706.0,3,3,False
+Kawiarnia Warszawa Mokotów,południe,Sałatka z kurczakiem,26736.0,19752.0,1,3,False
+Kawiarnia Warszawa Mokotów,południe,Latte,24816.0,20524.0,2,2,False
+Kawiarnia Warszawa Mokotów,południe,Cappuccino,24375.0,20552.0,3,1,False
+Kawiarnia Warszawa Mokotów,popołudnie,Latte,52436.0,43342.0,1,1,False
+Kawiarnia Warszawa Mokotów,popołudnie,Cappuccino,50717.0,42772.0,2,2,False
+Kawiarnia Warszawa Mokotów,popołudnie,Sernik,37502.0,24904.0,3,4,True
+Kawiarnia Warszawa Mokotów,popołudnie,Flat white,32718.0,27818.0,4,3,True
+Kawiarnia Warszawa Mokotów,wieczór,Latte,26573.0,21957.0,1,1,False
+Kawiarnia Warszawa Mokotów,wieczór,Cappuccino,25718.0,21692.0,2,2,False
+Kawiarnia Warszawa Mokotów,wieczór,Sernik,21760.0,14470.0,3,3,False
+Kawiarnia Warszawa Ochota,rano,Cappuccino,51407.0,43371.0,1,1,False
+Kawiarnia Warszawa Ochota,rano,Latte,41327.0,34167.0,2,2,False
+Kawiarnia Warszawa Ochota,rano,Americano,32137.0,27590.0,3,3,False
+Kawiarnia Warszawa Ochota,południe,Sałatka z kurczakiem,17212.0,12719.0,1,2,False
+Kawiarnia Warszawa Ochota,południe,Cappuccino,15514.0,13088.0,2,1,False
+Kawiarnia Warszawa Ochota,południe,Latte,12793.0,10586.0,3,3,False
+Kawiarnia Warszawa Ochota,popołudnie,Cappuccino,37594.0,31708.0,1,1,False
+Kawiarnia Warszawa Ochota,popołudnie,Latte,34481.0,28499.0,2,2,False
+Kawiarnia Warszawa Ochota,popołudnie,Flat white,24907.0,21188.0,3,3,False
+Kawiarnia Warszawa Ochota,wieczór,Cappuccino,15987.0,13489.0,1,1,False
+Kawiarnia Warszawa Ochota,wieczór,Latte,15295.0,12653.0,2,2,False
+Kawiarnia Warszawa Ochota,wieczór,Sernik,11724.0,7807.0,3,4,True
+Kawiarnia Warszawa Ochota,wieczór,Flat white,9705.0,8256.0,4,3,True

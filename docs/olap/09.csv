@@ -1,0 +1,16 @@
+temperature_group,precipitation_group,store_days,centrum,kampus,galeria,dworzec,cold_drinks_pct
+"mróz, poniżej 0",bez opadów,83,1394.0,1865.0,1491.0,1673.0,7.5
+"mróz, poniżej 0",słabe opady,71,1613.0,1404.0,1887.0,1770.0,8.5
+"mróz, poniżej 0",silne opady,14,1225.0,660.0,2066.0,1864.0,7.6
+"chłodno, 0-10",bez opadów,817,1825.0,1779.0,1961.0,1855.0,11.2
+"chłodno, 0-10",słabe opady,871,1716.0,1760.0,1935.0,1858.0,11.3
+"chłodno, 0-10",silne opady,204,1567.0,1918.0,1990.0,1773.0,11.5
+"umiarkowanie, 10-20",bez opadów,792,1949.0,1890.0,1869.0,1914.0,13.1
+"umiarkowanie, 10-20",słabe opady,698,1877.0,1803.0,1804.0,1920.0,13.3
+"umiarkowanie, 10-20",silne opady,254,1729.0,1525.0,1992.0,1846.0,13.7
+"ciepło, 20-28",bez opadów,778,2048.0,1315.0,1744.0,1939.0,19.9
+"ciepło, 20-28",słabe opady,664,2021.0,1392.0,1736.0,2027.0,19.9
+"ciepło, 20-28",silne opady,218,1886.0,1137.0,1840.0,1935.0,20.3
+"upał, od 28",bez opadów,196,2109.0,1016.0,1761.0,2029.0,27.5
+"upał, od 28",słabe opady,104,1963.0,1190.0,2039.0,2037.0,28.1
+"upał, od 28",silne opady,22,1625.0,1317.0,1893.0,2062.0,27.7

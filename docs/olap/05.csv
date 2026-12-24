@@ -1,0 +1,226 @@
+category_name,part_of_day,store_type,revenue,margin,margin_pct
+razem,cały dzień,wszystkie typy,10469540.0,8151391.0,77.9
+razem,cały dzień,dworzec,2771214.0,2164808.0,78.1
+razem,cały dzień,galeria,2688964.0,2078720.0,77.3
+razem,cały dzień,centrum,2686163.0,2095085.0,78.0
+razem,cały dzień,kampus,2323199.0,1812778.0,78.0
+razem,popołudnie,wszystkie typy,3614936.0,2807583.0,77.7
+razem,rano,wszystkie typy,2735598.0,2150026.0,78.6
+razem,południe,wszystkie typy,2629119.0,2035281.0,77.4
+razem,wieczór,wszystkie typy,1489888.0,1158501.0,77.8
+razem,popołudnie,galeria,1155230.0,893002.0,77.3
+razem,rano,dworzec,1018379.0,803237.0,78.9
+razem,popołudnie,centrum,980672.0,764180.0,77.9
+razem,popołudnie,dworzec,919147.0,714060.0,77.7
+razem,rano,kampus,911036.0,715014.0,78.5
+razem,południe,galeria,734510.0,565608.0,77.0
+razem,południe,centrum,734205.0,569880.0,77.6
+razem,południe,kampus,715580.0,554613.0,77.5
+razem,rano,centrum,568937.0,446707.0,78.5
+razem,wieczór,galeria,561978.0,435041.0,77.4
+razem,popołudnie,kampus,559887.0,436341.0,77.9
+razem,południe,dworzec,444825.0,345180.0,77.6
+razem,wieczór,centrum,402349.0,314319.0,78.1
+razem,wieczór,dworzec,388864.0,302332.0,77.7
+razem,rano,galeria,237246.0,185069.0,78.0
+razem,wieczór,kampus,136696.0,106809.0,78.1
+Kawa,cały dzień,wszystkie typy,4348436.0,3650881.0,84.0
+Ciasta i desery,cały dzień,wszystkie typy,1532253.0,1071508.0,69.9
+Napoje zimne,cały dzień,wszystkie typy,1121679.0,873786.0,77.9
+Pieczywo słodkie,cały dzień,wszystkie typy,839015.0,577360.0,68.8
+Śniadania,cały dzień,wszystkie typy,835036.0,642373.0,76.9
+Lunch,cały dzień,wszystkie typy,789693.0,580961.0,73.6
+Herbata i czekolada,cały dzień,wszystkie typy,676169.0,595773.0,88.1
+Do domu,cały dzień,wszystkie typy,327259.0,158749.0,48.5
+Kawa,cały dzień,dworzec,1191151.0,1003444.0,84.2
+Kawa,cały dzień,centrum,1115391.0,935715.0,83.9
+Kawa,cały dzień,galeria,1090301.0,913325.0,83.8
+Kawa,cały dzień,kampus,951593.0,798398.0,83.9
+Ciasta i desery,cały dzień,galeria,518781.0,362877.0,69.9
+Ciasta i desery,cały dzień,centrum,447629.0,313227.0,70.0
+Napoje zimne,cały dzień,dworzec,322747.0,250730.0,77.7
+Ciasta i desery,cały dzień,dworzec,303865.0,212738.0,70.0
+Pieczywo słodkie,cały dzień,dworzec,279838.0,192749.0,68.9
+Napoje zimne,cały dzień,centrum,277902.0,216637.0,78.0
+Śniadania,cały dzień,dworzec,265284.0,204150.0,77.0
+Napoje zimne,cały dzień,galeria,262595.0,205632.0,78.3
+Ciasta i desery,cały dzień,kampus,261978.0,182666.0,69.7
+Napoje zimne,cały dzień,kampus,258436.0,200787.0,77.7
+Śniadania,cały dzień,kampus,257390.0,197831.0,76.9
+Lunch,cały dzień,galeria,213356.0,156946.0,73.6
+Lunch,cały dzień,centrum,206303.0,151878.0,73.6
+Pieczywo słodkie,cały dzień,kampus,204623.0,140632.0,68.7
+Herbata i czekolada,cały dzień,galeria,201938.0,177736.0,88.0
+Pieczywo słodkie,cały dzień,centrum,195002.0,134221.0,68.8
+Lunch,cały dzień,kampus,193978.0,142551.0,73.5
+Śniadania,cały dzień,centrum,190140.0,146255.0,76.9
+Herbata i czekolada,cały dzień,centrum,187321.0,165028.0,88.1
+Lunch,cały dzień,dworzec,176055.0,129586.0,73.6
+Pieczywo słodkie,cały dzień,galeria,159553.0,109759.0,68.8
+Herbata i czekolada,cały dzień,dworzec,149401.0,131130.0,87.8
+Herbata i czekolada,cały dzień,kampus,137509.0,121880.0,88.6
+Śniadania,cały dzień,galeria,122222.0,94139.0,77.0
+Do domu,cały dzień,galeria,120219.0,58308.0,48.5
+Do domu,cały dzień,dworzec,82873.0,40282.0,48.6
+Do domu,cały dzień,centrum,66475.0,32125.0,48.3
+Do domu,cały dzień,kampus,57692.0,28034.0,48.6
+Kawa,popołudnie,wszystkie typy,1527602.0,1279217.0,83.7
+Kawa,rano,wszystkie typy,1272841.0,1072514.0,84.3
+Kawa,południe,wszystkie typy,912871.0,768164.0,84.1
+Ciasta i desery,popołudnie,wszystkie typy,739764.0,517505.0,70.0
+Kawa,wieczór,wszystkie typy,635123.0,530987.0,83.6
+Lunch,południe,wszystkie typy,536653.0,394720.0,73.6
+Śniadania,rano,wszystkie typy,510779.0,392444.0,76.8
+Pieczywo słodkie,rano,wszystkie typy,393652.0,270708.0,68.8
+Napoje zimne,popołudnie,wszystkie typy,376474.0,294583.0,78.2
+Napoje zimne,południe,wszystkie typy,358341.0,282873.0,78.9
+Ciasta i desery,wieczór,wszystkie typy,352759.0,246783.0,70.0
+Ciasta i desery,południe,wszystkie typy,306815.0,214423.0,69.9
+Herbata i czekolada,popołudnie,wszystkie typy,293505.0,257729.0,87.8
+Napoje zimne,rano,wszystkie typy,234510.0,177265.0,75.6
+Pieczywo słodkie,popołudnie,wszystkie typy,223797.0,154105.0,68.9
+Lunch,popołudnie,wszystkie typy,190360.0,140083.0,73.6
+Pieczywo słodkie,południe,wszystkie typy,158142.0,108795.0,68.8
+Śniadania,południe,wszystkie typy,153971.0,118567.0,77.0
+Napoje zimne,wieczór,wszystkie typy,152354.0,119066.0,78.2
+Herbata i czekolada,wieczór,wszystkie typy,136373.0,119857.0,87.9
+Do domu,popołudnie,wszystkie typy,135570.0,65697.0,48.5
+Ciasta i desery,rano,wszystkie typy,132915.0,92797.0,69.8
+Śniadania,popołudnie,wszystkie typy,127864.0,98665.0,77.2
+Herbata i czekolada,południe,wszystkie typy,124965.0,110269.0,88.2
+Herbata i czekolada,rano,wszystkie typy,121326.0,107919.0,88.9
+Do domu,południe,wszystkie typy,77361.0,37470.0,48.4
+Pieczywo słodkie,wieczór,wszystkie typy,63424.0,43752.0,69.0
+Do domu,rano,wszystkie typy,59502.0,28992.0,48.7
+Do domu,wieczór,wszystkie typy,54826.0,26590.0,48.5
+Lunch,wieczór,wszystkie typy,52605.0,38769.0,73.7
+Śniadania,wieczór,wszystkie typy,42423.0,32698.0,77.1
+Lunch,rano,wszystkie typy,10075.0,7389.0,73.3
+Kawa,popołudnie,galeria,483854.0,404626.0,83.6
+Kawa,rano,dworzec,481837.0,407216.0,84.5
+Kawa,popołudnie,centrum,418251.0,349930.0,83.7
+Kawa,rano,kampus,415688.0,349224.0,84.0
+Kawa,popołudnie,dworzec,390165.0,327778.0,84.0
+Kawa,rano,centrum,263477.0,221937.0,84.2
+Ciasta i desery,popołudnie,galeria,260423.0,182163.0,69.9
+Kawa,południe,centrum,258064.0,217121.0,84.1
+Kawa,południe,galeria,256427.0,215676.0,84.1
+Kawa,południe,kampus,242311.0,203635.0,84.0
+Kawa,wieczór,galeria,238181.0,198885.0,83.5
+Kawa,popołudnie,kampus,235332.0,196883.0,83.7
+Ciasta i desery,popołudnie,centrum,219977.0,153931.0,70.0
+Śniadania,rano,dworzec,201402.0,154830.0,76.9
+Kawa,wieczór,centrum,175600.0,146727.0,83.6
+Śniadania,rano,kampus,171180.0,131380.0,76.7
+Kawa,wieczór,dworzec,163080.0,136719.0,83.8
+Ciasta i desery,popołudnie,dworzec,156470.0,109622.0,70.1
+Kawa,południe,dworzec,156069.0,131731.0,84.4
+Lunch,południe,kampus,154173.0,113282.0,73.5
+Pieczywo słodkie,rano,dworzec,150231.0,103422.0,68.8
+Ciasta i desery,wieczór,galeria,144860.0,101309.0,69.9
+Lunch,południe,centrum,143477.0,105629.0,73.6
+Lunch,południe,galeria,143348.0,105419.0,73.5
+Pieczywo słodkie,rano,kampus,127376.0,87445.0,68.7
+Napoje zimne,popołudnie,dworzec,112877.0,88509.0,78.4
+Kawa,rano,galeria,111839.0,94138.0,84.2
+Napoje zimne,popołudnie,galeria,104303.0,81579.0,78.2
+Śniadania,rano,centrum,103405.0,79428.0,76.8
+Ciasta i desery,popołudnie,kampus,102894.0,71789.0,69.8
+Ciasta i desery,wieczór,centrum,101668.0,71176.0,70.0
+Napoje zimne,południe,kampus,101062.0,79790.0,79.0
+Herbata i czekolada,popołudnie,galeria,99802.0,87672.0,87.8
+Napoje zimne,południe,centrum,98074.0,77333.0,78.9
+Ciasta i desery,południe,galeria,97323.0,68082.0,70.0
+Lunch,południe,dworzec,95654.0,70391.0,73.6
+Napoje zimne,popołudnie,centrum,95319.0,74536.0,78.2
+Ciasta i desery,południe,centrum,92371.0,64625.0,70.0
+Napoje zimne,rano,dworzec,92353.0,69801.0,75.6
+Napoje zimne,południe,galeria,92132.0,72866.0,79.1
+Herbata i czekolada,popołudnie,centrum,84761.0,74506.0,87.9
+Pieczywo słodkie,rano,centrum,80349.0,55295.0,68.8
+Ciasta i desery,południe,kampus,78549.0,54742.0,69.7
+Napoje zimne,rano,kampus,77783.0,58819.0,75.6
+Ciasta i desery,wieczór,dworzec,77447.0,54178.0,70.0
+Pieczywo słodkie,popołudnie,dworzec,74068.0,51053.0,68.9
+Napoje zimne,południe,dworzec,67073.0,52884.0,78.8
+Herbata i czekolada,popołudnie,dworzec,64007.0,55846.0,87.2
+Napoje zimne,popołudnie,kampus,63976.0,49959.0,78.1
+Pieczywo słodkie,popołudnie,galeria,62997.0,43336.0,68.8
+Lunch,popołudnie,dworzec,59179.0,43575.0,73.6
+Kawa,wieczór,kampus,58262.0,48656.0,83.5
+Pieczywo słodkie,popołudnie,centrum,54510.0,37517.0,68.8
+Herbata i czekolada,wieczór,galeria,54162.0,47685.0,88.0
+Do domu,popołudnie,galeria,53920.0,26176.0,48.5
+Lunch,popołudnie,galeria,52241.0,38428.0,73.6
+Ciasta i desery,rano,kampus,51751.0,36015.0,69.6
+Napoje zimne,wieczór,dworzec,50444.0,39536.0,78.4
+Napoje zimne,wieczór,galeria,48750.0,38019.0,78.0
+Śniadania,południe,kampus,48380.0,37250.0,77.0
+Lunch,popołudnie,centrum,47621.0,35039.0,73.6
+Napoje zimne,rano,centrum,46963.0,35477.0,75.5
+Herbata i czekolada,rano,kampus,46166.0,41085.0,89.0
+Herbata i czekolada,popołudnie,kampus,44936.0,39705.0,88.4
+Pieczywo słodkie,południe,centrum,44465.0,30607.0,68.8
+Śniadania,południe,centrum,43171.0,33226.0,77.0
+Pieczywo słodkie,południe,galeria,41526.0,28556.0,68.8
+Pieczywo słodkie,południe,kampus,39241.0,26987.0,68.8
+Herbata i czekolada,wieczór,centrum,38908.0,34200.0,87.9
+Ciasta i desery,południe,dworzec,38572.0,26973.0,69.9
+Herbata i czekolada,rano,dworzec,38154.0,33929.0,88.9
+Śniadania,popołudnie,galeria,37689.0,29023.0,77.0
+Herbata i czekolada,południe,centrum,37574.0,33113.0,88.1
+Napoje zimne,wieczór,centrum,37546.0,29292.0,78.0
+Herbata i czekolada,południe,galeria,37046.0,32682.0,88.2
+Do domu,popołudnie,dworzec,36561.0,17718.0,48.5
+Pieczywo słodkie,rano,galeria,35696.0,24547.0,68.8
+Śniadania,południe,galeria,35151.0,27051.0,77.0
+Śniadania,rano,galeria,34792.0,26807.0,77.0
+Herbata i czekolada,południe,kampus,34374.0,30442.0,88.6
+Ciasta i desery,rano,centrum,33613.0,23495.0,69.9
+Śniadania,popołudnie,centrum,33299.0,25718.0,77.2
+Pieczywo słodkie,południe,dworzec,32911.0,22644.0,68.8
+Pieczywo słodkie,popołudnie,kampus,32222.0,22200.0,68.9
+Do domu,południe,galeria,31557.0,15276.0,48.4
+Ciasta i desery,rano,dworzec,31376.0,21964.0,70.0
+Lunch,popołudnie,kampus,31319.0,23040.0,73.6
+Herbata i czekolada,wieczór,dworzec,31270.0,27324.0,87.4
+Śniadania,popołudnie,kampus,31056.0,23964.0,77.2
+Ciasta i desery,wieczór,kampus,28785.0,20120.0,69.9
+Śniadania,południe,dworzec,27269.0,21041.0,77.2
+Do domu,popołudnie,centrum,26934.0,13002.0,48.3
+Herbata i czekolada,rano,centrum,26078.0,23209.0,89.0
+Śniadania,popołudnie,dworzec,25820.0,19959.0,77.3
+Do domu,wieczór,galeria,25587.0,12378.0,48.4
+Pieczywo słodkie,wieczór,dworzec,22628.0,15631.0,69.1
+Do domu,rano,dworzec,19620.0,9567.0,48.8
+Pieczywo słodkie,wieczór,galeria,19334.0,13320.0,68.9
+Do domu,popołudnie,kampus,18154.0,8800.0,48.5
+Do domu,rano,kampus,17970.0,8748.0,48.7
+Lunch,wieczór,dworzec,17817.0,13112.0,73.6
+Do domu,południe,kampus,17489.0,8486.0,48.5
+Napoje zimne,rano,galeria,17410.0,13168.0,75.6
+Do domu,południe,centrum,17009.0,8225.0,48.4
+Lunch,wieczór,galeria,16514.0,12186.0,73.8
+Ciasta i desery,rano,galeria,16174.0,11322.0,70.0
+Herbata i czekolada,południe,dworzec,15970.0,14031.0,87.9
+Pieczywo słodkie,wieczór,centrum,15678.0,10801.0,68.9
+Napoje zimne,wieczór,kampus,15614.0,12219.0,78.3
+Do domu,wieczór,dworzec,15384.0,7512.0,48.8
+Śniadania,wieczór,galeria,14590.0,11258.0,77.2
+Lunch,wieczór,centrum,12910.0,9541.0,73.9
+Do domu,rano,centrum,12757.0,6199.0,48.6
+Herbata i czekolada,wieczór,kampus,12033.0,10647.0,88.5
+Do domu,południe,dworzec,11307.0,5484.0,48.5
+Herbata i czekolada,rano,galeria,10927.0,9696.0,88.7
+Śniadania,wieczór,dworzec,10794.0,8319.0,77.1
+Śniadania,wieczór,centrum,10265.0,7883.0,76.8
+Do domu,wieczór,centrum,9775.0,4699.0,48.1
+Do domu,rano,galeria,9155.0,4478.0,48.9
+Śniadania,wieczór,kampus,6774.0,5238.0,77.3
+Pieczywo słodkie,wieczór,kampus,5785.0,4000.0,69.1
+Lunch,wieczór,kampus,5364.0,3930.0,73.3
+Do domu,wieczór,kampus,4079.0,2000.0,49.0
+Lunch,rano,dworzec,3405.0,2508.0,73.7
+Lunch,rano,kampus,3122.0,2299.0,73.6
+Lunch,rano,centrum,2295.0,1668.0,72.7
+Lunch,rano,galeria,1253.0,913.0,72.9

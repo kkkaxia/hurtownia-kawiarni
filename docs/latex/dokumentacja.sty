@@ -1,0 +1,95 @@
+% dokumentacja.sty : prosty styl sprawozdania. Buduje się w Tectonic; czcionka tekstu (Libertinus) pochodzi z jego pakietu.
+% Zakres zapisujemy zwykłym łącznikiem: 2024-2025.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dokumentacja}[2026/12/24 Styl dokumentacji projektu kawiarnie]
+
+\RequirePackage[a4paper,left=24mm,right=24mm,top=22mm,bottom=22mm,headheight=14pt,headsep=6mm,footskip=10mm]{geometry}
+\RequirePackage{fontspec}
+\RequirePackage{polyglossia}
+\setdefaultlanguage{polish}
+\RequirePackage[table]{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{array,booktabs,tabularx}
+\RequirePackage{enumitem}
+\RequirePackage{titlesec}
+\RequirePackage{titletoc}
+\RequirePackage{fancyhdr}
+\RequirePackage[labelsep=period,font=small,labelfont=bf,skip=5pt]{caption}
+\RequirePackage{listings}
+\RequirePackage{needspace}
+\RequirePackage{float}
+\RequirePackage{placeins}
+\RequirePackage{hyperref}
+
+% ---------- czcionki ----------
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\setmonofont{IBMPlexMono}[Path=fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,Scale=0.82]
+
+% ---------- akapit ----------
+\linespread{1.06}
+\setlength\parindent{1.2em}
+\setlength\parskip{0pt plus 1pt}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt,leftmargin=1.8em}
+\emergencystretch=2em
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand\kod[1]{\texttt{#1}}
+
+% ---------- nagłówki ----------
+\titleformat{\section}{\Large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{16pt plus 4pt minus 2pt}{6pt}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{11pt plus 3pt minus 1pt}{4pt}
+\let\staraSekcja\section \renewcommand\section{\needspace{6\baselineskip}\staraSekcja}
+\let\staraPodsekcja\subsection \renewcommand\subsection{\needspace{4\baselineskip}\staraPodsekcja}
+
+% ---------- spis treści ----------
+\addto\captionspolish{\renewcommand\contentsname{Spis treści}\renewcommand\figurename{Rysunek}\renewcommand\tablename{Tabela}}
+\titlecontents{section}[1.8em]{\vspace{2pt}}{\contentslabel{1.8em}}{\hspace*{-1.8em}}{\titlerule*[6pt]{.}\contentspage}
+\titlecontents{subsection}[4.2em]{\small}{\contentslabel{2.4em}}{\hspace*{-2.4em}}{\titlerule*[6pt]{.}\contentspage}
+
+% ---------- nagłówek i stopka ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand\sectionmark[1]{\markboth{\thesection. #1}{}}
+\fancyhead[L]{\small\itshape Hurtownia danych sieci kawiarni}
+\fancyhead[R]{\small\itshape\leftmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand\headrulewidth{0.4pt}
+
+% ---------- tabele i rysunki ----------
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\captionsetup[table]{position=top}
+\renewcommand\arraystretch{1.12}
+\setlength\textfloatsep{12pt plus 3pt minus 2pt}\setlength\floatsep{10pt plus 3pt minus 2pt}\setlength\intextsep{10pt plus 3pt minus 2pt}
+\renewcommand\topfraction{0.95}\renewcommand\bottomfraction{0.8}\renewcommand\textfraction{0.05}\renewcommand\floatpagefraction{0.9}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{5}
+\newcommand\gora{\toprule}
+\newcommand\srodek{\midrule}
+\newcommand\dol{\bottomrule}
+\newcommand\h[1]{\leavevmode{\bfseries#1}}
+
+% ---------- kod ----------
+\lstset{basicstyle=\ttfamily\small,keywordstyle=\bfseries,showstringspaces=false,breaklines=true,columns=fullflexible,keepspaces=true,
+  xleftmargin=1.8em,aboveskip=6pt,belowskip=6pt,upquote=true}
+% polskie litery w listingach: XeTeX musi je traktować jak litery, inaczej zmienia ich kolejność
+\makeatletter
+\lst@InputCatcodes
+\def\lst@DefEC{%
+ \lst@CCECUse \lst@ProcessLetter
+  ^^80^^81^^82^^83^^84^^85^^86^^87^^88^^89^^8a^^8b^^8c^^8d^^8e^^8f%
+  ^^90^^91^^92^^93^^94^^95^^96^^97^^98^^99^^9a^^9b^^9c^^9d^^9e^^9f%
+  ^^a0^^a1^^a2^^a3^^a4^^a5^^a6^^a7^^a8^^a9^^aa^^ab^^ac^^ad^^ae^^af%
+  ^^b0^^b1^^b2^^b3^^b4^^b5^^b6^^b7^^b8^^b9^^ba^^bb^^bc^^bd^^be^^bf%
+  ^^c0^^c1^^c2^^c3^^c4^^c5^^c6^^c7^^c8^^c9^^ca^^cb^^cc^^cd^^ce^^cf%
+  ^^d0^^d1^^d2^^d3^^d4^^d5^^d6^^d7^^d8^^d9^^da^^db^^dc^^dd^^de^^df%
+  ^^e0^^e1^^e2^^e3^^e4^^e5^^e6^^e7^^e8^^e9^^ea^^eb^^ec^^ed^^ee^^ef%
+  ^^f0^^f1^^f2^^f3^^f4^^f5^^f6^^f7^^f8^^f9^^fa^^fb^^fc^^fd^^fe^^ff%
+  ^^^^0105^^^^0107^^^^0119^^^^0142^^^^0144^^^^015b^^^^017a^^^^017c%
+  ^^^^0104^^^^0106^^^^0118^^^^0141^^^^0143^^^^015a^^^^0179^^^^017b%
+  ^^00}
+\lst@RestoreCatcodes
+\makeatother
+
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue!50!black,pdfborder={0 0 0}}
+\endinput

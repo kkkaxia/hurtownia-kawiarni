@@ -1,0 +1,13 @@
+store_type,part_of_day,category_name,receipts_with_addon,coffee_receipts,addon_share_pct
+dworzec,rano,Pieczywo słodkie,12764,31462,40.6
+dworzec,rano,Śniadania,7769,31462,24.7
+dworzec,rano,Ciasta i desery,1372,31462,4.4
+dworzec,popołudnie,Pieczywo słodkie,6163,22841,27.0
+dworzec,popołudnie,Ciasta i desery,6147,22841,26.9
+dworzec,popołudnie,Śniadania,1105,22841,4.8
+kampus,rano,Pieczywo słodkie,10783,26771,40.3
+kampus,rano,Śniadania,7033,26771,26.3
+kampus,rano,Ciasta i desery,2458,26771,9.2
+kampus,popołudnie,Ciasta i desery,4482,13377,33.5
+kampus,popołudnie,Pieczywo słodkie,2594,13377,19.4
+kampus,popołudnie,Śniadania,1407,13377,10.5
