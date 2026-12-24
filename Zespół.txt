@@ -1,0 +1,27 @@
+Zespół projektowy
+Przedmiot: Data Mining, grupa ISI 2.5, rok akademicki 2026/2027
+Prowadząca: mgr inż. Dominika Sulowska
+Temat: Hurtownia danych i eksploracja danych dla ogólnopolskiej sieci kawiarni
+
+Skład i podział odpowiedzialności
+
+Kateryna Zinchuk
+- koordynacja projektu
+- model wymiarowy obu procesów i implementacja hurtowni w PostgreSQL
+- ETL ze strefą staging i kontrolą jakości
+- obie analizy data mining: reguły asocjacyjne i regresja
+
+Yelyzaveta Zlydnieva
+- generator danych syntetycznych i EDA
+- zapytania SQL/OLAP
+- raport Power BI
+- pozyskanie danych pogodowych
+- dokumentacja
+
+Obie osoby znają całe rozwiązanie i wspólnie je prezentują.
+
+Użycie AI
+W projekcie korzystano z asystenta AI. Z jego pomocą powstały:
+generator danych syntetycznych, skrypty bazy danych i ETL, kod analiz w notebookach,
+raport Power BI oraz teksty dokumentacji i slajdów. Dane pogodowe są rzeczywiste
+i pochodzą z serwisu Open-Meteo. Za treść projektu i jego wyniki odpowiada zespół.
