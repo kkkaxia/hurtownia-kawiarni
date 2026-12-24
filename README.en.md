@@ -1,6 +1,11 @@
-# Data warehouse and data mining for a coffee shop chain
+<p align="right"><a href="README.md">Polski</a> | <b>English</b></p>
 
-[Wersja polska](README.md)
+<img src="docs/banner.png" alt="Banner with the project title and a table from the Power BI report: revenue by weekday and hour" width="100%">
+
+[![CI](https://img.shields.io/github/actions/workflow/status/kkkaxia/hurtownia-kawiarni/ci.yml?style=for-the-badge&label=CI&color=1e2648)](https://github.com/kkkaxia/hurtownia-kawiarni/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-b5470f?style=for-the-badge)](LICENSE)
+
+# Data warehouse and data mining for a coffee shop chain
 
 A fictional chain of 8 coffee shops in four Polish cities wants to sell promotional bundles: a coffee and a snack at a lower price. This project looks for the right bundles, places and hours, and checks that the shops will not run out of ingredients.
 
@@ -37,9 +42,10 @@ powershell -ExecutionPolicy Bypass -File uruchom.ps1   # Windows
 
 The full documentation is in Polish: [docs/dokumentacja.pdf](docs/dokumentacja.pdf).
 
-## Authors
+## Pair project
 
-- **Kateryna Zinchuk**: coordination, dimensional model, warehouse, ETL, association rules and regression
-- **Yelyzaveta Zlydnieva**: data generator, exploratory analysis, OLAP queries, Power BI report, weather data, documentation
+Data Mining course project made by a pair of students at Lublin University of Technology, 2026/2027.
 
-Data Mining course project, Lublin University of Technology, 2026/2027. An AI assistant was used, see [Zespół.txt](Zespół.txt) (in Polish). Code licence: MIT.
+An AI assistant was used in the project. The synthetic data generator and the database scripts were made with its help. The team is responsible for the content and the results.
+
+Changes between versions are listed in [CHANGELOG.md](CHANGELOG.md). Code licence: [MIT](LICENSE).

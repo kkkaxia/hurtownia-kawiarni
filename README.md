@@ -1,35 +1,19 @@
 <a id="readme-top"></a>
 
-<div align="center">
+<p align="right"><b>Polski</b> | <a href="README.en.md">English</a></p>
 
-[![CI](https://img.shields.io/github/actions/workflow/status/kkkaxia/hurtownia-kawiarni/ci.yml?style=for-the-badge&label=CI)](https://github.com/kkkaxia/hurtownia-kawiarni/actions/workflows/ci.yml)
-[![Licencja MIT](https://img.shields.io/badge/licencja-MIT-lightgrey?style=for-the-badge)](LICENSE)
-![Data Mining ISI 2.5](https://img.shields.io/badge/Data_Mining-ISI_2.5-1C2F7A?style=for-the-badge)
-![Politechnika Lubelska](https://img.shields.io/badge/Politechnika-Lubelska-2F6F6F?style=for-the-badge)
-[![English](https://img.shields.io/badge/README-English-8A2B0E?style=for-the-badge)](README.en.md)
+<img src="docs/banner.png" alt="Baner z tytułem projektu i tabelą z raportu Power BI: utarg według dnia tygodnia i godziny" width="100%">
 
-</div>
+[![CI](https://img.shields.io/github/actions/workflow/status/kkkaxia/hurtownia-kawiarni/ci.yml?style=for-the-badge&label=CI&color=1e2648)](https://github.com/kkkaxia/hurtownia-kawiarni/actions/workflows/ci.yml)
+![Data Mining ISI 2.5](https://img.shields.io/badge/Data_Mining-ISI_2.5-1e2648?style=for-the-badge)
+![Politechnika Lubelska](https://img.shields.io/badge/Politechnika-Lubelska-1e2648?style=for-the-badge)
+[![Licencja MIT](https://img.shields.io/badge/licencja-MIT-b5470f?style=for-the-badge)](LICENSE)
 
-<br />
-<div align="center">
-  <img src="docs/readme/banner.png" alt="Hurtownia danych i eksploracja danych sieci kawiarni" width="860">
+# Hurtownia danych sieci kawiarni
 
-  <p align="center">
-    <strong>Hurtownia danych dla sieci 8 kawiarni. Pomaga ustalić, jakie zestawy z kawą sprzedawać, gdzie i kiedy, żeby nie zabrakło surowców.</strong>
-    <br />
-    <br />
-    <a href="docs/dokumentacja.pdf"><strong>Dokumentacja PDF »</strong></a>
-    <br />
-    <br />
-    <a href="docs/prezentacja/DM_ISI_2.5_Zinchuk_Zlydnieva_prezentacja.pdf">Prezentacja</a>
-    &nbsp;|&nbsp;
-    <a href="powerbi/Kawiarnie_podglad.pdf">Raport Power BI</a>
-    &nbsp;|&nbsp;
-    <a href="docs/zapytania_olap.md">Zapytania OLAP</a>
-    &nbsp;|&nbsp;
-    <a href="notebooks">Notebooki</a>
-  </p>
-</div>
+Hurtownia danych dla sieci 8 kawiarni. Pomaga ustalić, jakie zestawy z kawą sprzedawać, gdzie i kiedy, żeby nie zabrakło surowców.
+
+[Dokumentacja PDF](docs/dokumentacja.pdf) | [Prezentacja](docs/prezentacja/DM_ISI_2.5_prezentacja.pdf) | [Raport Power BI](powerbi/Kawiarnie_podglad.pdf) | [Zapytania OLAP](docs/zapytania_olap.md) | [Notebooki](notebooks)
 
 <details>
   <summary><strong>Spis treści</strong></summary>
@@ -54,7 +38,7 @@
     <li><a href="#foldery">Foldery</a></li>
     <li><a href="#ograniczenia">Ograniczenia</a></li>
     <li><a href="#zrodla-danych">Źródła danych</a></li>
-    <li><a href="#autorki">Autorki</a></li>
+    <li><a href="#projekt-w-parze">Projekt w parze</a></li>
   </ol>
 </details>
 
@@ -194,11 +178,12 @@ Sprzedaż i magazyn są syntetyczne, więc analizy odnajdują zależności zapis
 - Pogoda: [Open-Meteo](https://open-meteo.com), dane historyczne z lat 2024-2025, licencja CC BY 4.0.
 - Sprzedaż, klienci i magazyn: generator z tego repozytorium ze stałym ziarnem losowym.
 
-## Autorki
+## Projekt w parze
 
-- **Kateryna Zinchuk**: koordynacja, model wymiarowy, hurtownia w PostgreSQL, ETL i kontrola jakości, reguły asocjacyjne i regresja.
-- **Yelyzaveta Zlydnieva**: generator danych i EDA, zapytania OLAP, raport Power BI, dane pogodowe, dokumentacja.
+Projekt zaliczeniowy z przedmiotu Data Mining, przygotowany w parze na Politechnice Lubelskiej w roku akademickim 2026/2027.
 
-Projekt zaliczeniowy z przedmiotu Data Mining, Politechnika Lubelska, rok akademicki 2026/2027. Skład zespołu i podział pracy opisano w pliku [Zespół.txt](Zespół.txt). Kod jest dostępny na licencji [MIT](LICENSE).
+W projekcie korzystano z asystenta AI. Z jego pomocą powstały generator danych syntetycznych i skrypty bazy danych. Za treść projektu i jego wyniki odpowiada zespół.
+
+Zmiany między wersjami opisuje [CHANGELOG.md](CHANGELOG.md). Kod jest dostępny na licencji [MIT](LICENSE).
 
 <p align="right">(<a href="#readme-top">powrót na górę</a>)</p>
