@@ -1,0 +1,30 @@
+/// Model hurtowni danych sieci kawiarni: 11 wymiarów, 2 tabele faktów i wyniki analiz data mining.
+model Model
+	culture: pl-PL
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Miary
+ref table Data
+ref table Godzina
+ref table Lokal
+ref table Produkt
+ref table Klient
+ref table Sprzedawca
+ref table 'Płatność'
+ref table 'Kanał'
+ref table Promocja
+ref table Surowiec
+ref table Pogoda
+ref table 'Sprzedaż'
+ref table Magazyn
+ref table 'Reguły'
+ref table Zestawy
+ref table Rekomendacje
+ref table 'Prognoza dzienna'
+ref table 'Ocena modeli'
+ref table 'Symulacja zamówień'
+ref table 'Warianty zapasu'
+ref table 'Wpływ promocji'

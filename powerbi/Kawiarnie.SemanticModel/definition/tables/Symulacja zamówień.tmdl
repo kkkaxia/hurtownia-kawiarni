@@ -1,0 +1,65 @@
+/// Symulacja zamówień surowców szybko psujących się przy tym samym popycie, okres testowy 1.10-31.12.2025.
+table 'Symulacja zamówień'
+
+	/// Klucz techniczny
+	column 'Klucz daty'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+
+	/// Klucz techniczny
+	column 'Klucz lokalu'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: location_key
+
+	/// Klucz techniczny
+	column 'Klucz surowca'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ingredient_key
+
+	column 'Sposób zamawiania'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: policy
+
+	column 'Brak w dniu'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: stockout_flag
+
+	column 'Wartość dostaw'
+		dataType: decimal
+		isHidden
+		formatString: 0.00 "zł"
+		summarizeBy: none
+		sourceColumn: delivery_value
+
+	column 'Wartość strat'
+		dataType: decimal
+		isHidden
+		formatString: 0.00 "zł"
+		summarizeBy: none
+		sourceColumn: waste_value
+
+	column 'Wartość braków'
+		dataType: decimal
+		isHidden
+		formatString: 0.00 "zł"
+		summarizeBy: none
+		sourceColumn: shortage_value
+
+	partition 'Symulacja zamówień' = m
+		mode: import
+		source =
+				let
+				    Zrodlo = PostgreSQL.Database(Serwer, Baza),
+				    Tabela = Zrodlo{[Schema="dw", Item="dm_order_simulation"]}[Data],
+				    Kolumny = Table.SelectColumns(Tabela, {"date_key", "location_key", "ingredient_key", "policy", "stockout_flag", "delivery_value", "waste_value", "shortage_value"})
+				in
+				    Kolumny

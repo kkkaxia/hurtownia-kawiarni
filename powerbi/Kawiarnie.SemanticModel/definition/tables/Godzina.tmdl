@@ -1,0 +1,47 @@
+/// Godzina sprzedaży z podziałem na pory dnia.
+table Godzina
+
+	/// Klucz techniczny
+	column 'Klucz godziny'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: time_key
+
+	/// Klucz techniczny
+	column 'Numer godziny'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: hour
+
+	/// Godzina rozpoczęcia, na przykład 08:00
+	column Godzina
+		dataType: string
+		summarizeBy: none
+		sourceColumn: hour_label
+		sortByColumn: 'Numer godziny'
+
+	/// Rano 6-10, południe 11-13, popołudnie 14-17, wieczór 18-21, poza tym noc
+	column 'Pora dnia'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: part_of_day
+		sortByColumn: 'Kolejność pory dnia'
+
+	column 'Kolejność pory dnia'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: part_of_day_sort
+
+	partition Godzina = m
+		mode: import
+		source =
+				let
+				    Zrodlo = PostgreSQL.Database(Serwer, Baza),
+				    Tabela = Zrodlo{[Schema="dw", Item="dim_time"]}[Data],
+				    Wiersze = Table.SelectRows(Tabela, each [time_key] > 0),
+				    Kolumny = Table.SelectColumns(Wiersze, {"time_key", "hour", "hour_label", "part_of_day", "part_of_day_sort"})
+				in
+				    Kolumny

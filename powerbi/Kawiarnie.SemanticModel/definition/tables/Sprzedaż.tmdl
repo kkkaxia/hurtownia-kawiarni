@@ -1,0 +1,145 @@
+/// Tabela faktów sprzedaży. Ziarno: jedna pozycja paragonu. Pseudonimu karty nie wczytano.
+table 'Sprzedaż'
+
+	/// Klucz techniczny
+	column 'Numer paragonu'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: receipt_id
+
+	/// Klucz techniczny
+	column 'Numer pozycji'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: line_no
+
+	/// Klucz techniczny
+	column 'Klucz daty'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+
+	/// Klucz techniczny
+	column 'Klucz godziny'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: time_key
+
+	/// Klucz techniczny
+	column 'Klucz lokalu'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: location_key
+
+	/// Klucz techniczny
+	column 'Klucz produktu'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_key
+
+	/// Klucz techniczny
+	column 'Klucz klienta'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	/// Klucz techniczny
+	column 'Klucz sprzedawcy'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: employee_key
+
+	/// Klucz techniczny
+	column 'Klucz płatności'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: payment_key
+
+	/// Klucz techniczny
+	column 'Klucz kanału'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: channel_key
+
+	/// Klucz techniczny
+	column 'Klucz promocji'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: promotion_key
+
+	/// Klucz techniczny
+	column 'Klucz pogody'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: weather_key
+
+	column 'Liczba sztuk'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: quantity
+
+	/// 1, gdy pozycja ma pseudonim karty, inaczej 0. Samego pseudonimu nie wczytano.
+	column 'Karta rozpoznana'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: has_card
+
+	column 'Kwota przed rabatem'
+		dataType: decimal
+		isHidden
+		formatString: 0.00 "zł"
+		summarizeBy: none
+		sourceColumn: gross_amount
+
+	column 'Kwota rabatu'
+		dataType: decimal
+		isHidden
+		formatString: 0.00 "zł"
+		summarizeBy: none
+		sourceColumn: discount_amount
+
+	column 'Kwota netto'
+		dataType: decimal
+		isHidden
+		formatString: 0.00 "zł"
+		summarizeBy: none
+		sourceColumn: net_amount
+
+	column 'Koszt surowców'
+		dataType: decimal
+		isHidden
+		formatString: 0.00 "zł"
+		summarizeBy: none
+		sourceColumn: cost_amount
+
+	column 'Kwota marży'
+		dataType: decimal
+		isHidden
+		formatString: 0.00 "zł"
+		summarizeBy: none
+		sourceColumn: margin_amount
+
+	partition 'Sprzedaż' = m
+		mode: import
+		source =
+				let
+				    Zrodlo = PostgreSQL.Database(Serwer, Baza),
+				    Tabela = Zrodlo{[Schema="dw", Item="fact_sales"]}[Data],
+				    Dodana1 = Table.AddColumn(Tabela, "has_card", each if [card_token] = null then 0 else 1, Int64.Type),
+				    Kolumny = Table.SelectColumns(Dodana1, {"receipt_id", "line_no", "date_key", "time_key", "location_key", "product_key", "customer_key", "employee_key", "payment_key", "channel_key", "promotion_key", "weather_key", "quantity", "has_card", "gross_amount", "discount_amount", "net_amount", "cost_amount", "margin_amount"})
+				in
+				    Kolumny

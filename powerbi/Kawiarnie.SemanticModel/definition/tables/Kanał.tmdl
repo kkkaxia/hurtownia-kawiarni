@@ -1,0 +1,24 @@
+/// Kanał sprzedaży.
+table 'Kanał'
+
+	/// Klucz techniczny
+	column 'Klucz kanału'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: channel_key
+
+	column 'Kanał sprzedaży'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: channel_name
+
+	partition 'Kanał' = m
+		mode: import
+		source =
+				let
+				    Zrodlo = PostgreSQL.Database(Serwer, Baza),
+				    Tabela = Zrodlo{[Schema="dw", Item="dim_channel"]}[Data],
+				    Kolumny = Table.SelectColumns(Tabela, {"channel_key", "channel_name"})
+				in
+				    Kolumny

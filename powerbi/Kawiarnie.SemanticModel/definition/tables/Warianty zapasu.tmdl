@@ -1,0 +1,57 @@
+/// Straty i braki dla obu sposobów zamawiania przy różnym zapasie bezpieczeństwa.
+table 'Warianty zapasu'
+
+	column 'Sposób zamawiania'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: policy
+
+	column 'Zapas bezpieczeństwa'
+		dataType: double
+		formatString: 0%
+		summarizeBy: none
+		sourceColumn: margin
+
+	column 'Straty wariantu'
+		dataType: decimal
+		formatString: ### ### ##0 "zł"
+		summarizeBy: none
+		sourceColumn: waste_value
+
+	column 'Braki wariantu'
+		dataType: decimal
+		formatString: ### ### ##0 "zł"
+		summarizeBy: none
+		sourceColumn: shortage_value
+
+	/// Wartość strat podzielona przez wartość dostaw
+	column 'Udział strat'
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: waste_share
+
+	/// Wartość braków podzielona przez wartość popytu
+	column 'Udział braków'
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: shortage_share
+
+	/// Zapas bezpieczeństwa jako podpis punktu
+	column Zapas
+		dataType: string
+		summarizeBy: none
+		sourceColumn: margin_label
+		sortByColumn: 'Zapas bezpieczeństwa'
+
+	partition 'Warianty zapasu' = m
+		mode: import
+		source =
+				let
+				    Zrodlo = PostgreSQL.Database(Serwer, Baza),
+				    Tabela = Zrodlo{[Schema="dw", Item="dm_order_tradeoff"]}[Data],
+				    Dodana1 = Table.AddColumn(Tabela, "margin_label", each Text.From(Number.Round([margin] * 100)) & "%", type text),
+				    Kolumny = Table.SelectColumns(Dodana1, {"policy", "margin", "waste_value", "shortage_value", "waste_share", "shortage_share", "margin_label"})
+				in
+				    Kolumny

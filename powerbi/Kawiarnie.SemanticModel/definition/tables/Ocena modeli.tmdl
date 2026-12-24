@@ -1,0 +1,57 @@
+/// Błędy modeli na walidacji i na okresie testowym. Tabela nie ma relacji z wymiarami.
+table 'Ocena modeli'
+
+	column Model
+		dataType: string
+		summarizeBy: none
+		sourceColumn: model_name
+
+	column 'Zbiór'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: dataset
+
+	column 'Zakres lokali'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: store_type
+
+	/// Średni błąd bezwzględny w złotych na dzień i lokal
+	column MAE
+		dataType: decimal
+		formatString: ### ### ##0 "zł"
+		summarizeBy: none
+		sourceColumn: mae
+
+	column RMSE
+		dataType: decimal
+		formatString: ### ### ##0 "zł"
+		summarizeBy: none
+		sourceColumn: rmse
+
+	column R2
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: r2
+
+	column 'Błąd procentowy'
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: mape
+
+	column Wybrany
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_selected
+
+	partition 'Ocena modeli' = m
+		mode: import
+		source =
+				let
+				    Zrodlo = PostgreSQL.Database(Serwer, Baza),
+				    Tabela = Zrodlo{[Schema="dw", Item="dm_model_metrics"]}[Data],
+				    Kolumny = Table.SelectColumns(Tabela, {"model_name", "dataset", "store_type", "mae", "rmse", "r2", "mape", "is_selected"})
+				in
+				    Kolumny

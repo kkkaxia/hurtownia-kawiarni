@@ -1,0 +1,63 @@
+/// Osiem kawiarni. Wymiar wspólny dla sprzedaży, magazynu i prognozy.
+table Lokal
+
+	/// Klucz techniczny
+	column 'Klucz lokalu'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: location_key
+
+	/// Nazwa lokalu bez słowa Kawiarnia
+	column Lokal
+		dataType: string
+		summarizeBy: none
+		sourceColumn: store_short
+
+	column 'Pełna nazwa lokalu'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: store_name
+
+	column 'Województwo'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: region
+
+	column Miasto
+		dataType: string
+		summarizeBy: none
+		sourceColumn: city
+
+	column Dzielnica
+		dataType: string
+		summarizeBy: none
+		sourceColumn: district
+
+	/// Centrum, kampus, galeria albo dworzec
+	column 'Typ lokalu'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: store_type
+
+	hierarchy Geografia
+		level 'Województwo'
+			column: 'Województwo'
+		level Miasto
+			column: Miasto
+		level Dzielnica
+			column: Dzielnica
+		level Lokal
+			column: Lokal
+
+	partition Lokal = m
+		mode: import
+		source =
+				let
+				    Zrodlo = PostgreSQL.Database(Serwer, Baza),
+				    Tabela = Zrodlo{[Schema="dw", Item="dim_location"]}[Data],
+				    Wiersze = Table.SelectRows(Tabela, each [location_key] > 0),
+				    Dodana1 = Table.AddColumn(Wiersze, "store_short", each Text.Replace([store_name], "Kawiarnia ", ""), type text),
+				    Kolumny = Table.SelectColumns(Dodana1, {"location_key", "store_short", "store_name", "region", "city", "district", "store_type"})
+				in
+				    Kolumny

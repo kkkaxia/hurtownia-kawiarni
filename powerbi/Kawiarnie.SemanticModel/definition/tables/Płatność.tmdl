@@ -1,0 +1,24 @@
+/// Sposób płatności.
+table 'Płatność'
+
+	/// Klucz techniczny
+	column 'Klucz płatności'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: payment_key
+
+	column 'Sposób płatności'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: payment_name
+
+	partition 'Płatność' = m
+		mode: import
+		source =
+				let
+				    Zrodlo = PostgreSQL.Database(Serwer, Baza),
+				    Tabela = Zrodlo{[Schema="dw", Item="dim_payment"]}[Data],
+				    Kolumny = Table.SelectColumns(Tabela, {"payment_key", "payment_name"})
+				in
+				    Kolumny

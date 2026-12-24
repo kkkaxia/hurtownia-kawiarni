@@ -1,0 +1,47 @@
+/// Braki i straty surowców przed promocją i w jej czasie, średnio dla całej sieci. Tabela nie ma relacji z wymiarami.
+table 'Wpływ promocji'
+
+	/// Surowce produktów objętych promocją albo pozostałe
+	column 'Grupa surowców'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ingredient_scope
+
+	/// Czas promocji albo 7 dni po niej
+	column Okres
+		dataType: string
+		summarizeBy: none
+		sourceColumn: phase
+
+	/// Braki: część przypadków, w których surowca zabrakło. Straty: część wartości dostaw
+	column 'Wskaźnik'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: metric
+
+	/// Przed promocją albo w badanym okresie
+	column Moment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: moment
+
+	column 'Wartość wskaźnika'
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: value
+
+	partition 'Wpływ promocji' = m
+		mode: import
+		source =
+				let
+				    Zrodlo = PostgreSQL.Database(Serwer, Baza),
+				    Tabela = Zrodlo{[Schema="dw", Item="dm_promotion_effect"]}[Data],
+				    Lista = Table.AddColumn(Tabela, "w", each {[metric="braki", moment="przed", value=[stockout_pct_before]/100], [metric="braki", moment="w czasie", value=[stockout_pct]/100], [metric="straty", moment="przed", value=[waste_pct_before]/100], [metric="straty", moment="w czasie", value=[waste_pct]/100]}),
+				    Wiersz = Table.ExpandListColumn(Lista, "w"),
+				    Rozwiniete = Table.ExpandRecordColumn(Wiersz, "w", {"metric", "moment", "value"}),
+				    Typy = Table.TransformColumnTypes(Rozwiniete, {{"metric", type text}, {"moment", type text}, {"value", type number}}),
+				    Kolumny = Table.SelectColumns(Typy, {"ingredient_scope", "phase", "metric", "moment", "value"})
+				in
+				    Kolumny

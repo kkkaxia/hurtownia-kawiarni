@@ -1,0 +1,253 @@
+/// Miary raportu w folderach: Sprzedaż, Czas, Klienci, Magazyn, Prognoza. Tabela nie zawiera danych.
+table Miary
+
+	/// Wartość sprzedaży po rabatach, z VAT.
+	measure Utarg = SUM('Sprzedaż'[Kwota netto])
+		formatString: ### ### ##0 "zł"
+		displayFolder: Sprzedaż
+
+	/// Suma udzielonych rabatów.
+	measure Rabaty = SUM('Sprzedaż'[Kwota rabatu])
+		formatString: ### ### ##0 "zł"
+		displayFolder: Sprzedaż
+
+	/// Koszt surowców zużytych do sprzedanych produktów.
+	measure Koszt = SUM('Sprzedaż'[Koszt surowców])
+		formatString: ### ### ##0 "zł"
+		displayFolder: Sprzedaż
+
+	/// Utarg minus koszt surowców, bez płac i czynszu.
+	measure 'Marża' = SUM('Sprzedaż'[Kwota marży])
+		formatString: ### ### ##0 "zł"
+		displayFolder: Sprzedaż
+
+	/// Marża podzielona przez utarg.
+	measure 'Marża %' = DIVIDE([Marża], [Utarg])
+		formatString: 0.0%
+		displayFolder: Sprzedaż
+
+	/// Liczba różnych paragonów.
+	measure Paragony = DISTINCTCOUNT('Sprzedaż'[Numer paragonu])
+		formatString: ### ### ##0
+		displayFolder: Sprzedaż
+
+	/// Utarg podzielony przez liczbę paragonów.
+	measure 'Średni paragon' = DIVIDE([Utarg], [Paragony])
+		formatString: 0.00 "zł"
+		displayFolder: Sprzedaż
+
+	/// Średnia liczba pozycji na jednym paragonie.
+	measure 'Pozycje na paragon' = DIVIDE(COUNTROWS('Sprzedaż'), [Paragony])
+		formatString: 0.00
+		displayFolder: Sprzedaż
+
+	/// Utarg z pozycji objętych rabatem na kategorię. Rabatów klubowych nie wliczono.
+	measure 'Utarg w promocji' = IF(NOT ISBLANK([Utarg]), CALCULATE([Utarg], KEEPFILTERS('Promocja'[Rodzaj promocji] = "rabat na kategorię")) + 0)
+		formatString: ### ### ##0 "zł"
+		displayFolder: Sprzedaż
+
+	/// Utarg podzielony przez liczbę dni sprzedaży lokali. Dni zamknięcia nie są liczone.
+	measure 'Średni dzienny utarg lokalu' = DIVIDE([Utarg], COUNTROWS(SUMMARIZE('Sprzedaż', 'Sprzedaż'[Klucz daty], 'Sprzedaż'[Klucz lokalu])))
+		formatString: ### ### ##0 "zł"
+		displayFolder: Sprzedaż
+
+	/// Część utargu z napojów zimnych.
+	measure 'Udział napojów zimnych' = DIVIDE(CALCULATE([Utarg], KEEPFILTERS('Produkt'[Temperatura napoju] = "zimny")), [Utarg])
+		formatString: 0.0%
+		displayFolder: Sprzedaż
+
+	/// Część utargu z napojów ciepłych.
+	measure 'Udział napojów ciepłych' = DIVIDE(CALCULATE([Utarg], KEEPFILTERS('Produkt'[Temperatura napoju] = "ciepły")), [Utarg])
+		formatString: 0.0%
+		displayFolder: Sprzedaż
+
+	/// Utarg w tysiącach złotych, do gęstych tabel.
+	measure 'Utarg w tys. zł' = DIVIDE([Utarg], 1000)
+		formatString: 0
+		displayFolder: Sprzedaż
+
+	/// Utarg z tych samych dni poprzedniego roku.
+	measure 'Utarg rok temu' = CALCULATE([Utarg], DATEADD('Data'[Data], -1, YEAR))
+		formatString: ### ### ##0 "zł"
+		displayFolder: Czas
+
+	/// Zmiana utargu wobec poprzedniego roku. Pierwszy rok danych nie ma porównania, więc liczony jest tylko okres z danymi z obu lat.
+	measure 'Zmiana r/r %' =
+			VAR PierwszyRok = CALCULATE(MIN('Data'[Rok]), REMOVEFILTERS('Data'))
+			VAR Biezacy = CALCULATE([Utarg], KEEPFILTERS('Data'[Rok] > PierwszyRok))
+			VAR Poprzedni = [Utarg rok temu]
+			RETURN
+			    IF(NOT ISBLANK(Biezacy) && NOT ISBLANK(Poprzedni), DIVIDE(Biezacy - Poprzedni, Poprzedni))
+		formatString: 0.0%
+		displayFolder: Czas
+
+	/// Średni dzienny utarg z ostatnich 7 dni, razem z dniami zamknięcia. Pusta, dopóki nie minie 7 dni od początku danych.
+	measure 'Średnia 7 dni' =
+			VAR Okres = DATESINPERIOD('Data'[Data], MAX('Data'[Data]), -7, DAY)
+			RETURN
+			    IF(CALCULATE(COUNTROWS('Data'), Okres) = 7, DIVIDE(CALCULATE([Utarg], Okres), 7))
+		formatString: ### ### ##0 "zł"
+		displayFolder: Czas
+
+	/// Najwyższa średnia z 7 dni w wybranym okresie, tak samo jak w zapytaniu OLAP 07.
+	measure 'Najwyższa średnia 7 dni' = MAXX(VALUES('Data'[Data]), [Średnia 7 dni])
+		formatString: ### ### ##0 "zł"
+		displayFolder: Czas
+
+	/// Utarg od początku roku do ostatniego dnia wybranego okresu.
+	measure 'Narastająco' = TOTALYTD([Utarg], 'Data'[Data])
+		formatString: ### ### ##0 "zł"
+		displayFolder: Czas
+
+	/// Liczba członków programu z co najmniej jednym zakupem. Liczona po numerze klienta, a nie po kluczu wersji SCD2.
+	measure 'Członkowie aktywni' = CALCULATE(DISTINCTCOUNT('Klient'[Numer klienta]), 'Sprzedaż', KEEPFILTERS('Klient'[Rodzaj klienta] = "członek programu"))
+		formatString: ### ### ##0
+		displayFolder: Klienci
+
+	/// Średnia liczba paragonów członka programu w miesiącu, w którym coś kupił. Tylko paragony z rozpoznaną kartą, bez zamówień firmowych (pozycja od 30 sztuk), tak samo jak w zapytaniu OLAP 08.
+	measure 'Wizyty na miesiąc' =
+			VAR Firmowe = CALCULATETABLE(VALUES('Sprzedaż'[Numer paragonu]), REMOVEFILTERS(), 'Sprzedaż'[Liczba sztuk] >= 30)
+			VAR LiczbaParagonow = CALCULATE([Paragony], KEEPFILTERS('Klient'[Rodzaj klienta] = "członek programu"), KEEPFILTERS('Sprzedaż'[Karta rozpoznana] = 1), KEEPFILTERS(NOT 'Sprzedaż'[Numer paragonu] IN Firmowe))
+			VAR MiesiaceOsob = CALCULATE(COUNTROWS(SUMMARIZE('Sprzedaż', 'Klient'[Numer klienta], 'Data'[Rok i miesiąc])), KEEPFILTERS('Klient'[Rodzaj klienta] = "członek programu"), KEEPFILTERS('Sprzedaż'[Karta rozpoznana] = 1), KEEPFILTERS(NOT 'Sprzedaż'[Numer paragonu] IN Firmowe))
+			RETURN
+			    DIVIDE(LiczbaParagonow, MiesiaceOsob)
+		formatString: 0.00
+		displayFolder: Klienci
+
+	/// Średni paragon bez paragonów, na których jest pozycja od 30 sztuk. Ta sama zasada co w zapytaniu OLAP 08.
+	measure 'Średni paragon bez zamówień firmowych' =
+			VAR Firmowe = CALCULATETABLE(VALUES('Sprzedaż'[Numer paragonu]), REMOVEFILTERS(), 'Sprzedaż'[Liczba sztuk] >= 30)
+			RETURN
+			    CALCULATE([Średni paragon], KEEPFILTERS(NOT 'Sprzedaż'[Numer paragonu] IN Firmowe))
+		formatString: 0.00 "zł"
+		displayFolder: Klienci
+
+	/// Średni paragon członków programu lojalnościowego.
+	measure 'Średni paragon członka' = CALCULATE([Średni paragon], KEEPFILTERS('Klient'[Rodzaj klienta] = "członek programu"))
+		formatString: 0.00 "zł"
+		displayFolder: Klienci
+
+	/// Część utargu od członków programu lojalnościowego.
+	measure 'Udział członków' = DIVIDE(CALCULATE([Utarg], KEEPFILTERS('Klient'[Rodzaj klienta] = "członek programu")), [Utarg])
+		formatString: 0.0%
+		displayFolder: Klienci
+
+	/// Wartość surowców zużytych w lokalach.
+	measure 'Zużycie' = SUM('Magazyn'[Wartość zużycia])
+		formatString: ### ### ##0 "zł"
+		displayFolder: Magazyn
+
+	/// Wartość dostarczonych surowców.
+	measure Dostawy = SUM('Magazyn'[Wartość dostaw])
+		formatString: ### ### ##0 "zł"
+		displayFolder: Magazyn
+
+	/// Wartość surowców wyrzuconych po terminie ważności.
+	measure Straty = SUM('Magazyn'[Wartość strat])
+		formatString: ### ### ##0 "zł"
+		displayFolder: Magazyn
+
+	/// Straty podzielone przez dostawy, tylko dla surowców szybko psujących się (termin ważności do 7 dni).
+	measure 'Straty %' = CALCULATE(DIVIDE([Straty], [Dostawy]), KEEPFILTERS('Surowiec'[Szybko psujący się] = TRUE()))
+		formatString: 0.0%
+		displayFolder: Magazyn
+
+	/// Liczba przypadków, gdy w lokalu zabrakło surowca. Jeden przypadek to dzień, lokal i surowiec.
+	measure 'Przypadki braku' = SUM('Magazyn'[Brak surowca])
+		formatString: ### ### ##0
+		displayFolder: Magazyn
+
+	/// Ilość surowca w ostatnim dniu wybranego okresu. Stanów z kolejnych dni się nie sumuje. Dla surowców w różnych jednostkach wynik jest pusty.
+	measure 'Stan końcowy' =
+			VAR OstatniDzien = MAX('Magazyn'[Klucz daty])
+			RETURN
+			    IF(HASONEVALUE('Surowiec'[Jednostka]), CALCULATE(SUM('Magazyn'[Ilość końcowa]), 'Magazyn'[Klucz daty] = OstatniDzien))
+		formatString: 0.0
+		displayFolder: Magazyn
+
+	/// Udział braków albo strat przed promocją i w jej czasie.
+	measure 'Wskaźnik promocji' = AVERAGE('Wpływ promocji'[Wartość wskaźnika])
+		formatString: 0.0%
+		displayFolder: Magazyn
+
+	/// Rzeczywisty utarg w okresie testowym.
+	measure Rzeczywisty = SUM('Prognoza dzienna'[Utarg rzeczywisty])
+		formatString: ### ### ##0 "zł"
+		displayFolder: Prognoza
+
+	/// Utarg przewidziany przez wybrany model w okresie testowym.
+	measure Prognoza = SUM('Prognoza dzienna'[Utarg prognozowany])
+		formatString: ### ### ##0 "zł"
+		displayFolder: Prognoza
+
+	/// Średni błąd bezwzględny prognozy na dzień i lokal.
+	measure 'Błąd MAE' = AVERAGEX('Prognoza dzienna', ABS('Prognoza dzienna'[Utarg rzeczywisty] - 'Prognoza dzienna'[Utarg prognozowany]))
+		formatString: ### ### ##0 "zł"
+		displayFolder: Prognoza
+
+	/// Średni błąd procentowy prognozy na dzień i lokal (MAPE).
+	measure 'Błąd %' = AVERAGEX('Prognoza dzienna', DIVIDE(ABS('Prognoza dzienna'[Utarg rzeczywisty] - 'Prognoza dzienna'[Utarg prognozowany]), 'Prognoza dzienna'[Utarg rzeczywisty]))
+		formatString: 0.0%
+		displayFolder: Prognoza
+
+	/// Punkt odniesienia: błąd prostej prognozy, czyli średniej z czterech poprzednich takich samych dni tygodnia.
+	measure 'Błąd MAE średniej z 4 tygodni' = AVERAGEX('Prognoza dzienna', ABS('Prognoza dzienna'[Utarg rzeczywisty] - 'Prognoza dzienna'[Średnia z 4 tygodni]))
+		formatString: ### ### ##0 "zł"
+		displayFolder: Prognoza
+
+	/// Wartość strat w symulacji zamówień.
+	measure 'Straty w symulacji' = SUM('Symulacja zamówień'[Wartość strat])
+		formatString: ### ### ##0 "zł"
+		displayFolder: Prognoza
+
+	/// Wartość popytu, którego nie pokryto z powodu braku surowca.
+	measure 'Braki w symulacji' = SUM('Symulacja zamówień'[Wartość braków])
+		formatString: ### ### ##0 "zł"
+		displayFolder: Prognoza
+
+	/// Zmiana wartości strat po przejściu na zamówienie według prognozy.
+	measure 'Zmiana strat %' =
+			VAR Obecnie = CALCULATE([Straty w symulacji], 'Symulacja zamówień'[Sposób zamawiania] = "obecny sposób")
+			VAR Prognozowane = CALCULATE([Straty w symulacji], 'Symulacja zamówień'[Sposób zamawiania] = "według prognozy")
+			RETURN
+			    DIVIDE(Prognozowane - Obecnie, Obecnie)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Prognoza
+
+	/// Zmiana wartości braków po przejściu na zamówienie według prognozy.
+	measure 'Zmiana braków %' =
+			VAR Obecnie = CALCULATE([Braki w symulacji], 'Symulacja zamówień'[Sposób zamawiania] = "obecny sposób")
+			VAR Prognozowane = CALCULATE([Braki w symulacji], 'Symulacja zamówień'[Sposób zamawiania] = "według prognozy")
+			RETURN
+			    DIVIDE(Prognozowane - Obecnie, Obecnie)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Prognoza
+
+	/// Straty podzielone przez dostawy dla wybranego zapasu bezpieczeństwa i sposobu zamawiania.
+	measure 'Straty przy zapasie %' = AVERAGE('Warianty zapasu'[Udział strat])
+		formatString: 0.0%
+		displayFolder: Prognoza
+
+	/// Braki podzielone przez popyt dla wybranego zapasu bezpieczeństwa i sposobu zamawiania.
+	measure 'Braki przy zapasie %' = AVERAGE('Warianty zapasu'[Udział braków])
+		formatString: 0.0%
+		displayFolder: Prognoza
+
+	/// Lift pokazanej reguły asocjacyjnej.
+	measure 'Lift reguły' = MAX('Reguły'[Lift])
+		formatString: 0.00
+		displayFolder: Prognoza
+
+	column Pusta
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Pusta
+
+	partition Miary = m
+		mode: import
+		source =
+				let
+				    Tabela = #table(type table [Pusta = text], {})
+				in
+				    Tabela

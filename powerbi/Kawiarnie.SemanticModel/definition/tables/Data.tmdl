@@ -1,0 +1,141 @@
+/// Kalendarz: jeden wiersz na dzień od 1.01.2024 do 31.12.2025. Wspólny dla sprzedaży i magazynu. Wiersz techniczny z kluczem 0 pominięto, bo tabela dat musi być ciągła.
+table Data
+	dataCategory: Time
+
+	/// Klucz techniczny
+	column 'Klucz daty'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+
+	/// Dzień kalendarzowy
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: d.MM.yyyy
+		summarizeBy: none
+		sourceColumn: full_date
+
+	column 'Dzień miesiąca'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: day
+
+	/// Klucz techniczny
+	column 'Numer miesiąca'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: month
+
+	/// Nazwa miesiąca
+	column 'Miesiąc'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: 'Numer miesiąca'
+
+	/// Pierwsze trzy litery nazwy miesiąca
+	column 'Miesiąc skrót'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month_short
+		sortByColumn: 'Numer miesiąca'
+
+	column 'Kwartał'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column Rok
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: year
+
+	/// Miesiąc w zapisie RRRR-MM
+	column 'Rok i miesiąc'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: year_month
+
+	/// Poniedziałek, od którego zaczyna się tydzień
+	column 'Tydzień od'
+		dataType: dateTime
+		formatString: d.MM.yyyy
+		summarizeBy: none
+		sourceColumn: week_start
+
+	/// Klucz techniczny
+	column 'Numer dnia tygodnia'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+	column 'Dzień tygodnia'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: day_name
+		sortByColumn: 'Numer dnia tygodnia'
+
+	column Weekend
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	column 'Święto'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_holiday
+
+	column 'Nazwa święta'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: holiday_name
+
+	column 'Dzień przed świętem'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_day_before_holiday
+
+	column 'Niedziela handlowa'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_trading_sunday
+
+	/// Dzień, w którym wszystkie lokale są zamknięte
+	column 'Dzień zamknięcia'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_closed
+
+	/// Okres roku akademickiego według kalendarza UMCS
+	column 'Okres akademicki'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: academic_period
+
+	hierarchy Kalendarz
+		level Rok
+			column: Rok
+		level 'Kwartał'
+			column: 'Kwartał'
+		level 'Miesiąc'
+			column: 'Miesiąc'
+		level Data
+			column: Data
+
+	partition Data = m
+		mode: import
+		source =
+				let
+				    Zrodlo = PostgreSQL.Database(Serwer, Baza),
+				    Tabela = Zrodlo{[Schema="dw", Item="dim_date"]}[Data],
+				    Wiersze = Table.SelectRows(Tabela, each [date_key] > 0),
+				    Dodana1 = Table.AddColumn(Wiersze, "month_short", each Text.Start([month_name], 3), type text),
+				    Dodana2 = Table.AddColumn(Dodana1, "week_start", each Date.StartOfWeek([full_date], Day.Monday), type date),
+				    Kolumny = Table.SelectColumns(Dodana2, {"date_key", "full_date", "day", "month", "month_name", "month_short", "quarter", "year", "year_month", "week_start", "day_of_week", "day_name", "is_weekend", "is_holiday", "holiday_name", "is_day_before_holiday", "is_trading_sunday", "is_closed", "academic_period"})
+				in
+				    Kolumny

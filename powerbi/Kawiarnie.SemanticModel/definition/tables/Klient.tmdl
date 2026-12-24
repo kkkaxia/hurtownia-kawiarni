@@ -1,0 +1,62 @@
+/// Członkowie programu lojalnościowego z historią poziomów (SCD typu 2). Wiersz z kluczem 0 oznacza klienta anonimowego.
+table Klient
+
+	/// Klucz techniczny
+	column 'Klucz klienta'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	/// Stały numer osoby. Osoby liczy się po tej kolumnie, a nie po kluczu wersji
+	column 'Numer klienta'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	/// Członek programu albo klient anonimowy
+	column 'Rodzaj klienta'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_type
+
+	/// Poziom w programie w chwili zakupu
+	column Poziom
+		dataType: string
+		summarizeBy: none
+		sourceColumn: level_label
+		sortByColumn: 'Kolejność poziomu'
+
+	column 'Kolejność poziomu'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: level_sort
+
+	column 'Grupa wieku'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: age_group
+
+	column 'Miasto klienta'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: city
+
+	column 'Bieżąca wersja'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_current
+
+	partition Klient = m
+		mode: import
+		source =
+				let
+				    Zrodlo = PostgreSQL.Database(Serwer, Baza),
+				    Tabela = Zrodlo{[Schema="dw", Item="dim_customer"]}[Data],
+				    Dodana1 = Table.AddColumn(Tabela, "level_label", each if [customer_key] = 0 then "anonimowy" else [loyalty_level], type text),
+				    Dodana2 = Table.AddColumn(Dodana1, "level_sort", each if [loyalty_level] = "brązowy" then 1 else if [loyalty_level] = "srebrny" then 2 else if [loyalty_level] = "złoty" then 3 else 0, Int64.Type),
+				    Kolumny = Table.SelectColumns(Dodana2, {"customer_key", "customer_id", "customer_type", "level_label", "level_sort", "age_group", "city", "is_current"})
+				in
+				    Kolumny

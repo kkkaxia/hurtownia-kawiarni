@@ -1,0 +1,77 @@
+/// Gdzie i kiedy wprowadzić zestaw oraz które surowce zamawiać z większym zapasem.
+table Rekomendacje
+
+	/// Klucz techniczny
+	column 'Numer rekomendacji'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: recommendation_id
+
+	/// Klucz techniczny
+	column 'Numer zestawu'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: set_id
+
+	column 'Typ lokalu rekomendacji'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: store_type
+
+	column 'Pora dnia rekomendacji'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: part_of_day
+
+	column 'Najlepsze godziny'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: best_hours
+
+	column 'Najlepsze dni'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: best_days
+
+	column 'Udział przypadków braku'
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: stockout_share
+
+	column 'Udział strat'
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: waste_share
+
+	/// Miesięczna dodatkowa marża, gdy 10% klientów z samą kawą dobierze dodatek
+	column 'Marża w scenariuszu'
+		dataType: decimal
+		formatString: 0.00 "zł"
+		summarizeBy: none
+		sourceColumn: scenario_margin_per_month
+
+	column 'Zalecenie zamówienia'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_advice
+
+	/// Surowiec, którego brakuje w ponad 5% przypadków, albo informacja, że zapas wystarcza
+	column 'Zamówić więcej'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: advice_short
+
+	partition Rekomendacje = m
+		mode: import
+		source =
+				let
+				    Zrodlo = PostgreSQL.Database(Serwer, Baza),
+				    Tabela = Zrodlo{[Schema="dw", Item="dm_recommendations"]}[Data],
+				    Dodana1 = Table.AddColumn(Tabela, "advice_short", each if Text.Contains([order_advice], ":") then Text.Replace(Text.AfterDelimiter([order_advice], ": "), " (porcja)", "") else "zapas wystarcza", type text),
+				    Kolumny = Table.SelectColumns(Dodana1, {"recommendation_id", "set_id", "store_type", "part_of_day", "best_hours", "best_days", "stockout_share", "waste_share", "scenario_margin_per_month", "order_advice", "advice_short"})
+				in
+				    Kolumny

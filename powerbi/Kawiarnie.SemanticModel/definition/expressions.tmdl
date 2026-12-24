@@ -1,0 +1,5 @@
+/// Adres serwera PostgreSQL z portem.
+expression Serwer = "localhost:5432" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+/// Nazwa bazy danych projektu.
+expression Baza = "kawiarnie" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]

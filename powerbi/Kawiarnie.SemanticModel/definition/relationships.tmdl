@@ -1,0 +1,75 @@
+relationship 35b1c4a9-c236-5732-8d8c-73b9f3c1050e
+	fromColumn: 'Sprzedaż'.'Klucz daty'
+	toColumn: Data.'Klucz daty'
+
+relationship 582795ef-310a-5ac2-82d8-e025c4e1f2da
+	fromColumn: 'Sprzedaż'.'Klucz godziny'
+	toColumn: Godzina.'Klucz godziny'
+
+relationship 86e635a9-267c-5c11-a88b-ca8aa3079ab0
+	fromColumn: 'Sprzedaż'.'Klucz lokalu'
+	toColumn: Lokal.'Klucz lokalu'
+
+relationship 88f1be35-eb71-5ef3-aa49-db991008a6b9
+	fromColumn: 'Sprzedaż'.'Klucz produktu'
+	toColumn: Produkt.'Klucz produktu'
+
+relationship a298e193-5273-58fe-b647-f7ccd94c92e8
+	fromColumn: 'Sprzedaż'.'Klucz klienta'
+	toColumn: Klient.'Klucz klienta'
+
+relationship a328a768-115d-5e58-a3f1-546b5ec7ab4b
+	fromColumn: 'Sprzedaż'.'Klucz sprzedawcy'
+	toColumn: Sprzedawca.'Klucz sprzedawcy'
+
+relationship 9ed85ae1-a208-5466-b2a3-4a7661df15f6
+	fromColumn: 'Sprzedaż'.'Klucz płatności'
+	toColumn: 'Płatność'.'Klucz płatności'
+
+relationship 1e763d9c-9401-50fa-997d-ab695a0345d6
+	fromColumn: 'Sprzedaż'.'Klucz kanału'
+	toColumn: 'Kanał'.'Klucz kanału'
+
+relationship 4f60bcd2-1ffd-5e93-addb-3b1624a6e679
+	fromColumn: 'Sprzedaż'.'Klucz promocji'
+	toColumn: Promocja.'Klucz promocji'
+
+relationship 2165dca0-8df8-5041-9abe-d2fa53325b0f
+	fromColumn: 'Sprzedaż'.'Klucz pogody'
+	toColumn: Pogoda.'Klucz pogody'
+
+relationship 582394ea-48df-5a0a-b233-e0cb88aa416b
+	fromColumn: Magazyn.'Klucz daty'
+	toColumn: Data.'Klucz daty'
+
+relationship a9590638-f05b-59aa-836a-7d853e3a9db5
+	fromColumn: Magazyn.'Klucz lokalu'
+	toColumn: Lokal.'Klucz lokalu'
+
+relationship b5db3695-d7e9-5292-a4af-d036bf7d8586
+	fromColumn: Magazyn.'Klucz surowca'
+	toColumn: Surowiec.'Klucz surowca'
+
+relationship 019906f5-f259-5457-9dbe-4ee9d7fb8890
+	fromColumn: 'Prognoza dzienna'.'Klucz daty'
+	toColumn: Data.'Klucz daty'
+
+relationship 7569f559-2e62-5ee6-bc9d-a3624b8d36f6
+	fromColumn: 'Prognoza dzienna'.'Klucz lokalu'
+	toColumn: Lokal.'Klucz lokalu'
+
+relationship 551a0aee-18ff-587d-8c47-99fba042f4a4
+	fromColumn: 'Symulacja zamówień'.'Klucz daty'
+	toColumn: Data.'Klucz daty'
+
+relationship 61c54b3f-4991-525b-9931-0ad32de1fe7c
+	fromColumn: 'Symulacja zamówień'.'Klucz lokalu'
+	toColumn: Lokal.'Klucz lokalu'
+
+relationship 2a6c1e99-dd60-51df-aaa3-e0bb97bd71c2
+	fromColumn: 'Symulacja zamówień'.'Klucz surowca'
+	toColumn: Surowiec.'Klucz surowca'
+
+relationship 18e6592e-835d-5646-b4bd-976876e43925
+	fromColumn: Rekomendacje.'Numer zestawu'
+	toColumn: Zestawy.'Numer zestawu'

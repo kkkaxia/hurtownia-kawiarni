@@ -1,0 +1,57 @@
+/// Rzeczywista pogoda z Open-Meteo: jeden wiersz na dzień i miasto.
+table Pogoda
+
+	/// Klucz techniczny
+	column 'Klucz pogody'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: weather_key
+
+	column 'Średnia temperatura'
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: temperature_mean
+
+	column 'Opady w mm'
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: precipitation_mm
+
+	/// Pięć przedziałów średniej temperatury dnia w stopniach Celsjusza
+	column 'Grupa temperatury'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: temperature_group
+		sortByColumn: 'Kolejność temperatury'
+
+	column 'Kolejność temperatury'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: temperature_sort
+
+	column 'Grupa opadów'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: precipitation_group
+		sortByColumn: 'Kolejność opadów'
+
+	column 'Kolejność opadów'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: precipitation_sort
+
+	partition Pogoda = m
+		mode: import
+		source =
+				let
+				    Zrodlo = PostgreSQL.Database(Serwer, Baza),
+				    Tabela = Zrodlo{[Schema="dw", Item="dim_weather"]}[Data],
+				    Wiersze = Table.SelectRows(Tabela, each [weather_key] > 0),
+				    Kolumny = Table.SelectColumns(Wiersze, {"weather_key", "temperature_mean", "precipitation_mm", "temperature_group", "temperature_sort", "precipitation_group", "precipitation_sort"})
+				in
+				    Kolumny

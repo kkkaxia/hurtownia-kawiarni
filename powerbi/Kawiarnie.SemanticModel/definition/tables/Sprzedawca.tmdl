@@ -1,0 +1,29 @@
+/// Pracownicy bez imion i nazwisk.
+table Sprzedawca
+
+	/// Klucz techniczny
+	column 'Klucz sprzedawcy'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: employee_key
+
+	column 'Numer sprzedawcy'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: employee_id
+
+	column Stanowisko
+		dataType: string
+		summarizeBy: none
+		sourceColumn: position
+
+	partition Sprzedawca = m
+		mode: import
+		source =
+				let
+				    Zrodlo = PostgreSQL.Database(Serwer, Baza),
+				    Tabela = Zrodlo{[Schema="dw", Item="dim_employee"]}[Data],
+				    Kolumny = Table.SelectColumns(Tabela, {"employee_key", "employee_id", "position"})
+				in
+				    Kolumny

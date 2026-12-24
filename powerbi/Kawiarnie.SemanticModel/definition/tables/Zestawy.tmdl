@@ -1,0 +1,71 @@
+/// Sześć zestawów kawa i dodatek wybranych na podstawie reguł, z progiem opłacalności rabatu.
+table Zestawy
+
+	/// Klucz techniczny
+	column 'Numer zestawu'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: set_id
+
+	column Zestaw
+		dataType: string
+		summarizeBy: none
+		sourceColumn: set_name
+
+	column 'Pora dnia zestawu'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: part_of_day
+
+	column 'Lift zestawu'
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: lift
+
+	column 'Rabat zestawu'
+		dataType: double
+		formatString: 0%
+		summarizeBy: none
+		sourceColumn: discount
+
+	column 'Cena osobno'
+		dataType: decimal
+		formatString: 0.00 "zł"
+		summarizeBy: none
+		sourceColumn: price_regular
+
+	column 'Cena zestawu'
+		dataType: decimal
+		formatString: 0.00 "zł"
+		summarizeBy: none
+		sourceColumn: price_set
+
+	column 'Marża zestawu'
+		dataType: decimal
+		formatString: 0.00 "zł"
+		summarizeBy: none
+		sourceColumn: margin_set
+
+	/// Jaka część klientów kupujących samą kawę musi dobrać dodatek, żeby rabat się zwrócił
+	column 'Próg opłacalności'
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: conversion_needed
+
+	column 'Surowce zestawu'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ingredients
+
+	partition Zestawy = m
+		mode: import
+		source =
+				let
+				    Zrodlo = PostgreSQL.Database(Serwer, Baza),
+				    Tabela = Zrodlo{[Schema="dw", Item="dm_promo_sets"]}[Data],
+				    Kolumny = Table.SelectColumns(Tabela, {"set_id", "set_name", "part_of_day", "lift", "discount", "price_regular", "price_set", "margin_set", "conversion_needed", "ingredients"})
+				in
+				    Kolumny

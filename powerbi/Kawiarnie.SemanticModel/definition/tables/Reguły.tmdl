@@ -1,0 +1,92 @@
+/// Reguły asocjacyjne z algorytmu FP-Growth dla całej sieci, osobno rano i po południu. Tabela nie ma relacji z wymiarami, dlatego filtry miasta i czasu jej nie zmieniają.
+table 'Reguły'
+
+	/// Klucz techniczny
+	column 'Numer reguły'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: rule_id
+
+	column 'Pora dnia'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: part_of_day
+
+	/// Produkt kupiony i produkt, który pojawia się razem z nim
+	column 'Reguła'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: rule_label
+
+	column 'Produkt kupiony'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: antecedent
+
+	column 'Produkt dokupiony'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: consequent
+
+	column 'Liczba paragonów'
+		dataType: int64
+		formatString: ### ### ##0
+		summarizeBy: none
+		sourceColumn: receipt_count
+
+	/// Udział paragonów z oboma produktami
+	column Support
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: support
+
+	/// Udział paragonów z produktem dokupionym wśród paragonów z produktem kupionym
+	column Confidence
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: confidence
+
+	/// Ile razy częściej produkty występują razem, niż wynikałoby z przypadku
+	column Lift
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: lift
+
+	/// Lift powyżej 1 w obu latach i w każdym typie lokalu
+	column Stabilna
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_stable
+
+	/// Tak, gdy kupiony produkt to kawa, a dokupiony to jedzenie
+	column 'Kawa i jedzenie' =
+			IF(
+			    LOOKUPVALUE('Produkt'[Kategoria], 'Produkt'[Produkt], 'Reguły'[Produkt kupiony]) = "Kawa"
+			        && LOOKUPVALUE('Produkt'[Kategoria], 'Produkt'[Produkt], 'Reguły'[Produkt dokupiony]) IN {"Pieczywo słodkie", "Śniadania", "Ciasta i desery", "Lunch"},
+			    "tak", "nie")
+		dataType: string
+		summarizeBy: none
+
+	/// Kolejność według liftu w tej samej porze dnia
+	column 'Miejsce w porze dnia' =
+			VAR Pora = 'Reguły'[Pora dnia]
+			VAR Rodzaj = 'Reguły'[Kawa i jedzenie]
+			RETURN
+			    RANKX(FILTER('Reguły', 'Reguły'[Pora dnia] = Pora && 'Reguły'[Kawa i jedzenie] = Rodzaj), 'Reguły'[Lift])
+		dataType: int64
+		summarizeBy: none
+
+	partition 'Reguły' = m
+		mode: import
+		source =
+				let
+				    Zrodlo = PostgreSQL.Database(Serwer, Baza),
+				    Tabela = Zrodlo{[Schema="dw", Item="dm_association_rules"]}[Data],
+				    Dodana1 = Table.AddColumn(Tabela, "rule_label", each [antecedent] & " + " & [consequent], type text),
+				    Kolumny = Table.SelectColumns(Dodana1, {"rule_id", "part_of_day", "rule_label", "antecedent", "consequent", "receipt_count", "support", "confidence", "lift", "is_stable"})
+				in
+				    Kolumny

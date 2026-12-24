@@ -1,0 +1,47 @@
+/// Promocje na kategorie i rabaty klubowe. Klucz 0 oznacza sprzedaż bez rabatu.
+table Promocja
+
+	/// Klucz techniczny
+	column 'Klucz promocji'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: promotion_key
+
+	column Promocja
+		dataType: string
+		summarizeBy: none
+		sourceColumn: promotion_name
+
+	column 'Rodzaj promocji'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: promotion_type
+
+	column 'Wysokość rabatu'
+		dataType: double
+		formatString: 0%
+		summarizeBy: none
+		sourceColumn: discount
+
+	column 'Obowiązuje od'
+		dataType: dateTime
+		formatString: d.MM.yyyy
+		summarizeBy: none
+		sourceColumn: valid_from
+
+	column 'Obowiązuje do'
+		dataType: dateTime
+		formatString: d.MM.yyyy
+		summarizeBy: none
+		sourceColumn: valid_to
+
+	partition Promocja = m
+		mode: import
+		source =
+				let
+				    Zrodlo = PostgreSQL.Database(Serwer, Baza),
+				    Tabela = Zrodlo{[Schema="dw", Item="dim_promotion"]}[Data],
+				    Kolumny = Table.SelectColumns(Tabela, {"promotion_key", "promotion_name", "promotion_type", "discount", "valid_from", "valid_to"})
+				in
+				    Kolumny

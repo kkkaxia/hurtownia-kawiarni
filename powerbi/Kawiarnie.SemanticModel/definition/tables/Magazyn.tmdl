@@ -1,0 +1,95 @@
+/// Tabela faktów magazynu. Ziarno: dzień, lokal i surowiec.
+table Magazyn
+
+	/// Klucz techniczny
+	column 'Klucz daty'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+
+	/// Klucz techniczny
+	column 'Klucz lokalu'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: location_key
+
+	/// Klucz techniczny
+	column 'Klucz surowca'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ingredient_key
+
+	column 'Ilość początkowa'
+		dataType: decimal
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: opening_qty
+
+	column 'Ilość dostarczona'
+		dataType: decimal
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: delivery_qty
+
+	column 'Ilość zużyta'
+		dataType: decimal
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: usage_qty
+
+	column 'Ilość wyrzucona'
+		dataType: decimal
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: waste_qty
+
+	column 'Ilość końcowa'
+		dataType: decimal
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: closing_qty
+
+	column 'Brak surowca'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: stockout_flag
+
+	column 'Wartość dostaw'
+		dataType: decimal
+		isHidden
+		formatString: 0.00 "zł"
+		summarizeBy: none
+		sourceColumn: delivery_value
+
+	column 'Wartość zużycia'
+		dataType: decimal
+		isHidden
+		formatString: 0.00 "zł"
+		summarizeBy: none
+		sourceColumn: usage_value
+
+	column 'Wartość strat'
+		dataType: decimal
+		isHidden
+		formatString: 0.00 "zł"
+		summarizeBy: none
+		sourceColumn: waste_value
+
+	partition Magazyn = m
+		mode: import
+		source =
+				let
+				    Zrodlo = PostgreSQL.Database(Serwer, Baza),
+				    Tabela = Zrodlo{[Schema="dw", Item="fact_stock_daily"]}[Data],
+				    Kolumny = Table.SelectColumns(Tabela, {"date_key", "location_key", "ingredient_key", "opening_qty", "delivery_qty", "usage_qty", "waste_qty", "closing_qty", "stockout_flag", "delivery_value", "usage_value", "waste_value"})
+				in
+				    Kolumny

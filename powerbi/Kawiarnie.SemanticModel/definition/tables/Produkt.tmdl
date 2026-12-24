@@ -1,0 +1,79 @@
+/// Produkty z historią cen i kosztów (SCD typu 2). Jeden produkt może mieć kilka wersji.
+table Produkt
+
+	/// Klucz techniczny
+	column 'Klucz produktu'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_key
+
+	/// Klucz techniczny
+	column 'Numer produktu'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column Produkt
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column Kategoria
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category_name
+
+	/// Ciepły, zimny albo nie dotyczy
+	column 'Temperatura napoju'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: temperature
+
+	column Sezonowy
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_seasonal
+
+	/// Cena sztuki w danej wersji produktu
+	column 'Cena w wersji'
+		dataType: decimal
+		formatString: 0.00 "zł"
+		summarizeBy: none
+		sourceColumn: unit_price
+
+	/// Koszt surowców na sztukę w danej wersji produktu
+	column 'Koszt w wersji'
+		dataType: decimal
+		formatString: 0.00 "zł"
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+	column 'Ważny od'
+		dataType: dateTime
+		formatString: d.MM.yyyy
+		summarizeBy: none
+		sourceColumn: valid_from
+
+	column 'Bieżąca wersja'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_current
+
+	hierarchy Asortyment
+		level Kategoria
+			column: Kategoria
+		level Produkt
+			column: Produkt
+
+	partition Produkt = m
+		mode: import
+		source =
+				let
+				    Zrodlo = PostgreSQL.Database(Serwer, Baza),
+				    Tabela = Zrodlo{[Schema="dw", Item="dim_product"]}[Data],
+				    Wiersze = Table.SelectRows(Tabela, each [product_key] > 0),
+				    Kolumny = Table.SelectColumns(Wiersze, {"product_key", "product_id", "product_name", "category_name", "temperature", "is_seasonal", "unit_price", "unit_cost", "valid_from", "is_current"})
+				in
+				    Kolumny

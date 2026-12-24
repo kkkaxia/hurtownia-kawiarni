@@ -1,0 +1,51 @@
+/// Surowce z terminem ważności i dniami dostaw.
+table Surowiec
+
+	/// Klucz techniczny
+	column 'Klucz surowca'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ingredient_key
+
+	column Surowiec
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ingredient_name
+
+	column 'Grupa surowca'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ingredient_group
+
+	column Jednostka
+		dataType: string
+		summarizeBy: none
+		sourceColumn: unit
+
+	column 'Termin ważności w dniach'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: shelf_life_days
+
+	/// Termin ważności do 7 dni
+	column 'Szybko psujący się'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_perishable
+
+	column 'Dni dostaw'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: delivery_days
+
+	partition Surowiec = m
+		mode: import
+		source =
+				let
+				    Zrodlo = PostgreSQL.Database(Serwer, Baza),
+				    Tabela = Zrodlo{[Schema="dw", Item="dim_ingredient"]}[Data],
+				    Wiersze = Table.SelectRows(Tabela, each [ingredient_key] > 0),
+				    Kolumny = Table.SelectColumns(Wiersze, {"ingredient_key", "ingredient_name", "ingredient_group", "unit", "shelf_life_days", "is_perishable", "delivery_days"})
+				in
+				    Kolumny
