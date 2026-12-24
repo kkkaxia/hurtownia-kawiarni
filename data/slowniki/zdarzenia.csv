@@ -1,0 +1,13 @@
+event_type,event_name,store_id,date_from,date_to,product_id,quantity,description
+remont,Remont lokalu w Gdańsku,L07,2025-02-03,2025-02-16,,,"Lokal zamknięty, brak sprzedaży, część zapasu trafia do strat"
+juwenalia,Juwenalia Kraków 2024,L05,2024-05-13,2024-05-19,,,Większy ruch wieczorem i większa sprzedaż napojów zimnych
+juwenalia,Juwenalia Kraków 2025,L05,2025-05-07,2025-05-17,,,Większy ruch wieczorem i większa sprzedaż napojów zimnych
+juwenalia,Juwenalia Lublin 2024,L02,2024-05-10,2024-05-11,,,Większy ruch wieczorem i większa sprzedaż napojów zimnych
+juwenalia,Juwenalia Lublin 2025,L02,2025-05-09,2025-05-10,,,Większy ruch wieczorem i większa sprzedaż napojów zimnych
+zamówienie firmowe,Zamówienie firmowe,L03,2024-03-14,2024-03-14,P027,40,Jedna pozycja na dużą liczbę sztuk zamówiona wcześniej przez firmę
+zamówienie firmowe,Zamówienie firmowe,L01,2024-06-05,2024-06-05,P035,35,Jedna pozycja na dużą liczbę sztuk zamówiona wcześniej przez firmę
+zamówienie firmowe,Zamówienie firmowe,L05,2024-10-17,2024-10-17,P030,50,Jedna pozycja na dużą liczbę sztuk zamówiona wcześniej przez firmę
+zamówienie firmowe,Zamówienie firmowe,L04,2024-12-10,2024-12-10,P036,30,Jedna pozycja na dużą liczbę sztuk zamówiona wcześniej przez firmę
+zamówienie firmowe,Zamówienie firmowe,L08,2025-03-20,2025-03-20,P027,60,Jedna pozycja na dużą liczbę sztuk zamówiona wcześniej przez firmę
+zamówienie firmowe,Zamówienie firmowe,L06,2025-05-27,2025-05-27,P035,45,Jedna pozycja na dużą liczbę sztuk zamówiona wcześniej przez firmę
+zamówienie firmowe,Zamówienie firmowe,L02,2025-10-09,2025-10-09,P028,55,Jedna pozycja na dużą liczbę sztuk zamówiona wcześniej przez firmę

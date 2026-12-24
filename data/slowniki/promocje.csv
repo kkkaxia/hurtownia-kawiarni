@@ -1,0 +1,18 @@
+promotion_id,promotion_name,promotion_type,valid_from,valid_to,discount,scope_products,scope_stores
+PR01,Tydzień latte 2024,rabat na kategorię,2024-02-12,2024-02-18,0.2,"P005,P006,P007,P008",wszystkie
+PR02,Studencki start semestru 2024,rabat na kategorię,2024-02-26,2024-03-10,0.15,kategoria:Kawa,typ:kampus
+PR03,Majówka z lemoniadą 2024,rabat na kategorię,2024-04-27,2024-05-05,0.15,kategoria:Napoje zimne,wszystkie
+PR04,Letnie orzeźwienie 2024,rabat na kategorię,2024-06-24,2024-07-21,0.2,"kategoria:Napoje zimne,P012,P013,P014",wszystkie
+PR05,Powrót na uczelnię 2024,rabat na kategorię,2024-09-30,2024-10-13,0.15,kategoria:Kawa,typ:kampus
+PR06,Słodki listopad 2024,rabat na kategorię,2024-11-04,2024-11-24,0.25,kategoria:Ciasta i desery,wszystkie
+PR07,Czarny piątek 2024,rabat na kategorię,2024-11-29,2024-12-01,0.3,kategoria:Do domu,wszystkie
+PR08,Zimowe śniadania 2025,rabat na kategorię,2025-01-13,2025-02-02,0.2,kategoria:Śniadania,wszystkie
+PR09,Tydzień latte 2025,rabat na kategorię,2025-02-10,2025-02-16,0.2,"P005,P006,P007,P008",wszystkie
+PR10,Studencki start semestru 2025,rabat na kategorię,2025-02-24,2025-03-09,0.15,kategoria:Kawa,typ:kampus
+PR11,Wiosna z croissantem 2025,rabat na kategorię,2025-04-07,2025-04-27,0.25,"P027,P028,P029",wszystkie
+PR12,Letnie orzeźwienie 2025,rabat na kategorię,2025-06-23,2025-07-20,0.2,"kategoria:Napoje zimne,P012,P013,P014",wszystkie
+PR13,Powrót na uczelnię 2025,rabat na kategorię,2025-09-29,2025-10-12,0.15,kategoria:Kawa,typ:kampus
+PR14,Słodki listopad 2025,rabat na kategorię,2025-11-03,2025-11-23,0.25,kategoria:Ciasta i desery,wszystkie
+PR15,Czarny piątek 2025,rabat na kategorię,2025-11-28,2025-11-30,0.3,kategoria:Do domu,wszystkie
+PL01,Rabat klubowy srebrny,program lojalnościowy,2024-01-01,2025-12-31,0.03,wszystkie,wszystkie
+PL02,Rabat klubowy złoty,program lojalnościowy,2024-01-01,2025-12-31,0.05,wszystkie,wszystkie

@@ -1,0 +1,38 @@
+ingredient_id,ingredient_name,ingredient_group,unit,unit_cost,shelf_life_days,delivery_days,pack_size
+S01,Kawa ziarnista,napoje,kg,88.0,120,pon,1.0
+S02,Mleko krowie,nabiał,l,4.2,6,"pon,śr,pt",10.0
+S03,Napój owsiany,nabiał,l,8.5,30,pon,1.0
+S04,Czekolada i kakao,dodatki,kg,62.0,120,pon,1.0
+S05,Syropy smakowe,dodatki,l,38.0,120,pon,0.7
+S06,Herbata w saszetkach,napoje,szt,0.8,180,pon,20.0
+S07,Matcha,napoje,kg,780.0,90,pon,0.1
+S08,Cytryny,owoce i warzywa,kg,8.5,10,"pon,czw",3.0
+S09,Owoce leśne i truskawki mrożone,owoce i warzywa,kg,24.0,60,pon,1.0
+S10,Mango mrożone,owoce i warzywa,kg,28.0,60,pon,1.0
+S11,Pomarańcze,owoce i warzywa,kg,6.5,10,"pon,czw",6.0
+S12,Woda butelkowana,napoje,szt,1.6,180,pon,12.0
+S13,Tonik,napoje,szt,3.2,180,pon,12.0
+S14,Croissant,pieczywo,szt,2.6,2,codziennie,8.0
+S15,Drożdżówka,pieczywo,szt,3.0,2,codziennie,5.0
+S16,Cynamonka,pieczywo,szt,3.6,2,codziennie,3.0
+S17,Muffin,pieczywo,szt,3.1,5,"pon,śr,pt",6.0
+S18,Pieczywo kanapkowe,pieczywo,szt,1.9,3,codziennie,8.0
+S19,Bajgiel,pieczywo,szt,2.4,4,codziennie,2.0
+S20,Ser żółty,nabiał,kg,34.0,14,pon,1.0
+S21,Szynka,mięso i ryby,kg,42.0,10,"pon,czw",0.4
+S22,Łosoś wędzony,mięso i ryby,kg,115.0,10,"pon,czw",0.3
+S23,Hummus,dodatki,kg,26.0,10,"pon,czw",0.5
+S24,Warzywa świeże,owoce i warzywa,kg,14.0,5,"pon,śr,pt",2.5
+S25,Kurczak pieczony,mięso i ryby,kg,36.0,5,"pon,śr,pt",0.8
+S26,Jogurt naturalny,nabiał,kg,9.5,12,"pon,czw",2.0
+S27,Granola i płatki owsiane,dodatki,kg,22.0,90,pon,1.0
+S28,Sernik (porcja),ciasta,szt,5.8,5,"pon,śr,pt",8.0
+S29,Szarlotka (porcja),ciasta,szt,4.6,5,"pon,śr,pt",6.0
+S30,Brownie (porcja),ciasta,szt,4.4,5,"pon,śr,pt",7.0
+S31,Ciasto marchewkowe (porcja),ciasta,szt,5.2,5,"pon,śr,pt",6.0
+S32,Tarta cytrynowa (porcja),ciasta,szt,5.4,5,"pon,śr,pt",5.0
+S33,Quiche (porcja),ciasta,szt,7.2,5,"pon,śr,pt",4.0
+S34,Kawa paczkowana 250 g,do domu,szt,24.0,180,pon,4.0
+S35,Kubek termiczny,do domu,szt,27.0,999,pon,2.0
+S36,Krem i płatki migdałowe,dodatki,kg,58.0,60,pon,0.25
+S37,Ser feta,nabiał,kg,38.0,12,"pon,czw",0.4

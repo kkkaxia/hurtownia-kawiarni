@@ -1,0 +1,9 @@
+store_id,store_name,city,region,district,store_type,open_from,open_to,avg_receipts_per_day
+L01,Kawiarnia Lublin Śródmieście,Lublin,lubelskie,Śródmieście,centrum,07:00,21:00,55
+L02,Kawiarnia Lublin Wieniawa,Lublin,lubelskie,Wieniawa,kampus,07:00,20:00,48
+L03,Kawiarnia Warszawa Ochota,Warszawa,mazowieckie,Ochota,dworzec,06:00,22:00,64
+L04,Kawiarnia Warszawa Mokotów,Warszawa,mazowieckie,Mokotów,galeria,09:00,21:00,54
+L05,Kawiarnia Kraków Krowodrza,Kraków,małopolskie,Krowodrza,kampus,07:00,20:00,50
+L06,Kawiarnia Kraków Stare Miasto,Kraków,małopolskie,Stare Miasto,dworzec,06:00,22:00,60
+L07,Kawiarnia Gdańsk Śródmieście,Gdańsk,pomorskie,Śródmieście,centrum,08:00,21:00,52
+L08,Kawiarnia Gdańsk Wrzeszcz,Gdańsk,pomorskie,Wrzeszcz Górny,galeria,09:00,21:00,48

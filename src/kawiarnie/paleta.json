@@ -1,0 +1,15 @@
+{
+  "opis": "Jedna paleta dla wykresów, dokumentacji PDF i raportu Power BI. Kolory kategorii sprawdzone pod kątem rozróżnialności (także przy daltonizmie).",
+  "kategorie": {"1_niebieski": "#2F6DB5", "2_bursztyn": "#E0982A", "3_morski": "#2A9D8F", "4_fiolet": "#8A5FBF"},
+  "typ_lokalu": {"centrum": "#2F6DB5", "kampus": "#E0982A", "galeria": "#2A9D8F", "dworzec": "#8A5FBF"},
+  "wyroznienie": "#E0982A",
+  "strata_lub_brak": "#B3392F",
+  "neutralne_dane": "#9AA5B1",
+  "naglowki": "#1F3A5F",
+  "tekst": "#1F2933",
+  "tekst_pomocniczy": "#5B6776",
+  "linie": "#D5DBE3",
+  "tlo_strony": "#F4F6F9",
+  "tlo_wykresu": "#FFFFFF",
+  "skala_niebieska": ["#EAF1F9", "#C9DCF0", "#A3C3E4", "#79A6D5", "#5188C4", "#2F6DB5", "#245591", "#1F3A5F"]
+}
