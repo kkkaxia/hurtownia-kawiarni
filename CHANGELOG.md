@@ -11,6 +11,7 @@ Code, data, the Power BI report and all results are the same as in 1.0.0.
 - README, licence, documentation and slides describe the work as a pair project.
 - Documentation and slides were built again from their LaTeX sources. The slides are now `docs/prezentacja/DM_ISI_2.5_prezentacja.pdf` and `.pptx`.
 - README in both languages starts with a new banner, which shows the revenue table from the Power BI report.
+- The placeholder password is `change_me` in `.env.example` and `postgres` in the CI database, which exists only during the run.
 
 ### Removed
 
