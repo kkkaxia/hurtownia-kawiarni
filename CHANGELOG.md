@@ -8,7 +8,9 @@ Code, data, the Power BI report and all results are the same as in 1.0.0.
 
 ### Added
 
-- README says how much the forecast results change on another computer.
+- README gives the spread of the ordering results for 11 random seeds of the forest and the values from another computer.
+- README says that the random forest is only slightly better than linear regression on the test period, that the model gets the actual weather, and which parts have no tests.
+- README shows how to turn on the environment before single steps and tests.
 
 ### Changed
 
@@ -21,6 +23,7 @@ Code, data, the Power BI report and all results are the same as in 1.0.0.
 
 - `Zespół.txt`. Its note about the AI assistant is now in the README.
 - The previous banner and its LaTeX source.
+- Speaker notes from the `.pptx` file. Slide pictures now have the slide title as their description.
 
 ## [1.0.0] - 2026-12-24
 
