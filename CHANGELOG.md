@@ -2,6 +2,17 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.0.2] - 2026-12-25
+
+Code of the pipeline, data, the Power BI report and all results are the same as in 1.0.1.
+
+### Added
+
+- `docs/symulacja.gif`: waste and shortages day by day for the two ways of ordering, in both README files.
+- README says when the differences appear. Ordering by the forecast has fewer shortages in total until early December and more from 5 December. Most of the saving on waste comes from the last eight days of the year.
+- `docs/symulacja_dzienna.csv`: daily sums of the order simulation, taken from the data in `powerbi/Kawiarnie.pbix`. Their totals are the same as in `docs/liczby.json`.
+- `python -m kawiarnie.animacja` draws the animation from this file. Tests compare the numbers in the GIF, in the file and in both README files.
+
 ## [1.0.1] - 2026-12-24
 
 Code, data, the Power BI report and all results are the same as in 1.0.0.
