@@ -89,6 +89,10 @@ Fikcyjna sieć ma kawiarnie w Lublinie, Warszawie, Krakowie i Gdańsku i chce sp
 
 **W czasie promocji częściej brakuje surowców, ale strat jest mniej.** Udział dni z brakiem surowca objętego promocją rośnie z 2,4% do 5,5%. Zamawianie według prognozy obniża straty o 9,6%, a przy tym samym zapasie zwiększa braki o 5,7% (ta druga liczba jest niedokładna, zob. [Ograniczenia](#ograniczenia)), dlatego razem z prognozą trzeba podnieść zapas.
 
+<img src="docs/symulacja.gif" alt="Animacja symulacji zamówień od 1 października do 31 grudnia 2025. Zamawianie według prognozy daje na koniec straty niższe o 9,6% i braki wyższe o 5,7%. Do początku grudnia braków było mniej niż przy obecnym sposobie, od 5 grudnia jest ich więcej" width="100%">
+
+Animacja sumuje wartość straconych i brakujących surowców dzień po dniu. W całym kwartale straty spadają z 12 217 do 11 042 zł, a braki rosną z 8 789 do 9 288 zł, ale przez pierwsze dwa miesiące było inaczej. Do 30 listopada zamawianie według prognozy zmniejszyło straty tylko o 141 zł, za to braków też było mniej, o 119 zł. W grudniu model [zaniża utarg w najlepsze dni](docs/wykresy/forecast_vs_actual.png) i od 5 grudnia braków jest już łącznie więcej. Większość oszczędności na stratach, 810 zł, powstała od 24 do 31 grudnia. Te daty i kwoty pochodzą z jednego uruchomienia, a przy innym ziarnie losowym mogą być inne.
+
 <p align="right">(<a href="#readme-top">powrót na górę</a>)</p>
 
 ## Model danych
@@ -142,6 +146,7 @@ source .venv/bin/activate      # macOS i Linux
 | `python -m kawiarnie analizy` | liczy reguły asocjacyjne, prognozę i rekomendacje |
 | `python -m kawiarnie olap` | wykonuje zapytania z `sql/olap` i zapisuje wyniki |
 | `python -m kawiarnie raporty` | tworzy wykresy, tabele i liczby do dokumentacji |
+| `python -m kawiarnie.animacja` | rysuje `docs/symulacja.gif` z zapisanych wyników symulacji, baza nie jest potrzebna |
 
 ### Testy
 
@@ -152,7 +157,7 @@ pip install -e ".[dev]"
 pytest
 ```
 
-Testy sprawdzają generator, reguły jakości, hurtownię, obliczenia dla zestawów (lift, próg opłacalności, wybór godzin) oraz partie magazynowe i wielkość zamówienia. Prognoza utargu i symulator zamówień testów nie mają. Te testy, które potrzebują bazy, korzystają z danych załadowanych przez skrypt.
+Testy sprawdzają generator, reguły jakości, hurtownię, obliczenia dla zestawów (lift, próg opłacalności, wybór godzin) oraz partie magazynowe i wielkość zamówienia. Prognoza utargu i symulator zamówień testów nie mają, sprawdzane są tylko liczby pokazane na animacji. Te testy, które potrzebują bazy, korzystają z danych załadowanych przez skrypt.
 
 <p align="right">(<a href="#readme-top">powrót na górę</a>)</p>
 
@@ -173,7 +178,7 @@ Raport ma pięć stron. Podgląd wszystkich jest w pliku [Kawiarnie_podglad.pdf]
 | `sql` | schemat staging, schemat hurtowni, ładowanie, kontrola spójności, `olap` |
 | `notebooks` | cztery notebooki: EDA, reguły, regresja, rekomendacje |
 | `powerbi` | raport Power BI i podgląd stron |
-| `docs` | dokumentacja, wykresy, diagram, wyniki zapytań, prezentacja |
+| `docs` | dokumentacja, wykresy, animacja, diagram, wyniki zapytań, prezentacja |
 | `tests` | testy generatora, ETL, hurtowni, obliczeń dla zestawów i magazynu |
 
 ## Ograniczenia
