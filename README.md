@@ -91,7 +91,7 @@ Fikcyjna sieć ma kawiarnie w Lublinie, Warszawie, Krakowie i Gdańsku i chce sp
 
 <img src="docs/symulacja.gif" alt="Animacja symulacji zamówień od 1 października do 31 grudnia 2025. Zamawianie według prognozy daje na koniec straty niższe o 9,6% i braki wyższe o 5,7%. Do początku grudnia braków było mniej niż przy obecnym sposobie, od 5 grudnia jest ich więcej" width="100%">
 
-Animacja sumuje wartość straconych i brakujących surowców dzień po dniu. W całym kwartale straty spadają z 12 217 do 11 042 zł, a braki rosną z 8 789 do 9 288 zł, ale przez pierwsze dwa miesiące było inaczej. Do 30 listopada zamawianie według prognozy zmniejszyło straty tylko o 141 zł, za to braków też było mniej, o 119 zł. W grudniu model [zaniża utarg w najlepsze dni](docs/wykresy/forecast_vs_actual.png) i od 5 grudnia braków jest już łącznie więcej. Większość oszczędności na stratach, 810 zł, powstała od 24 do 31 grudnia.
+Animacja sumuje wartość straconych i brakujących surowców dzień po dniu. W całym kwartale straty spadają z 12 217 do 11 042 zł, a braki rosną z 8 789 do 9 288 zł, ale przez pierwsze dwa miesiące było inaczej. Do 30 listopada zamawianie według prognozy zmniejszyło straty tylko o 141 zł, za to braków też było mniej, o 119 zł. W grudniu model [zaniża utarg w najlepsze dni](docs/wykresy/forecast_vs_actual.png) i od 5 grudnia braków jest już łącznie więcej. Większość oszczędności na stratach, 810 zł, powstała od 24 do 31 grudnia. Te daty i kwoty pochodzą z jednego uruchomienia, a przy innym ziarnie losowym mogą być inne.
 
 <p align="right">(<a href="#readme-top">powrót na górę</a>)</p>
 
