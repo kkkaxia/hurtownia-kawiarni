@@ -15,6 +15,7 @@ dependencies = [
     "numpy>=2.0",
     "psycopg[binary]>=3.2",
     "matplotlib>=3.9",
+    "pillow>=11",
     "scikit-learn>=1.5",
     "mlxtend>=0.23",
     "holidays>=0.60",
@@ -31,7 +32,7 @@ dev = ["ruff>=0.8", "pytest>=8"]
 where = ["src"]
 
 [tool.setuptools.package-data]
-kawiarnie = ["*.json"]
+kawiarnie = ["*.json", "fonts/*"]
 
 [tool.ruff]
 line-length = 110
